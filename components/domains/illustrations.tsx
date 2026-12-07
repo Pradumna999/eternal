@@ -3,6 +3,19 @@
 import type { DomainIllustration } from "@/content/domains";
 import { useSceneDraw } from "@/components/domains/use-scene-draw";
 
+/*
+ * Why the figures carry `suppressHydrationWarning` on their elements.
+ *
+ * These three drawings are server-rendered, deterministic SVG: the markup the
+ * browser receives is exactly the markup React expects. Extensions that
+ * restyle pages (Dark Reader and its relatives) run before hydration and write
+ * inline `style` and `data-darkreader-inline-*` attributes onto every painted
+ * SVG node. React 19 reports that as a hydration mismatch, one element at a
+ * time, even though nothing in our tree disagrees. Suppression here is scoped
+ * to presentational, static geometry, so the rest of the page still hydrates
+ * normally and real mismatches are still reported.
+ */
+
 /* ------------------------------------------------------------------ *
  * Shared helpers
  * ------------------------------------------------------------------ */
@@ -165,12 +178,14 @@ function OrbitDiagram() {
   return (
     <svg
       ref={ref}
+      suppressHydrationWarning
       viewBox="0 0 640 480"
       className="illustration-svg"
       role="img"
       aria-label="Diagram: an object on an elliptical orbit and a second object on a crossing path, with the miss distance between them marked."
     >
       <path
+        suppressHydrationWarning
         data-crossing
         d={pathFrom(crossing)}
         fill="none"
@@ -180,6 +195,7 @@ function OrbitDiagram() {
         strokeDasharray="3 5"
       />
       <path
+        suppressHydrationWarning
         data-orbit
         d={pathFrom(orbit, true)}
         fill="none"
@@ -188,17 +204,19 @@ function OrbitDiagram() {
         strokeWidth="1.15"
       />
 
-      <circle data-body cx={ORBIT_CENTRE[0]} cy={ORBIT_CENTRE[1]} r="17" fill="var(--starlight)" fillOpacity="0.16" stroke="var(--starlight)" strokeOpacity="0.7" strokeWidth="1" />
-      <circle cx={ORBIT_CENTRE[0]} cy={ORBIT_CENTRE[1]} r="5" fill="var(--starlight)" fillOpacity="0.9" />
+      <circle suppressHydrationWarning data-body cx={ORBIT_CENTRE[0]} cy={ORBIT_CENTRE[1]} r="17" fill="var(--starlight)" fillOpacity="0.16" stroke="var(--starlight)" strokeOpacity="0.7" strokeWidth="1" />
+      <circle suppressHydrationWarning cx={ORBIT_CENTRE[0]} cy={ORBIT_CENTRE[1]} r="5" fill="var(--starlight)" fillOpacity="0.9" />
 
-      <g data-miss-ticks opacity="1">
+      <g data-miss-ticks opacity="1" suppressHydrationWarning>
         <path
+          suppressHydrationWarning
           d={`M ${approachA[0] - 5} ${approachA[1] + 4} L ${approachA[0] + 5} ${approachA[1] - 4}`}
           stroke="var(--starlight)"
           strokeOpacity="0.75"
           strokeWidth="1"
         />
         <path
+          suppressHydrationWarning
           d={`M ${approachB[0] - 5} ${approachB[1] + 4} L ${approachB[0] + 5} ${approachB[1] - 4}`}
           stroke="var(--starlight)"
           strokeOpacity="0.75"
@@ -207,6 +225,7 @@ function OrbitDiagram() {
       </g>
 
       <path
+        suppressHydrationWarning
         data-miss
         d={pathFrom([approachA, approachB])}
         stroke="var(--starlight)"
@@ -216,13 +235,14 @@ function OrbitDiagram() {
       />
 
       <circle
+        suppressHydrationWarning
         data-object-a
         cx={approachA[0]}
         cy={approachA[1]}
         r="5.5"
         fill="var(--starlight)"
       />
-      <circle data-object-b cx={approachB[0]} cy={approachB[1]} r="5.5" fill="var(--foil)" />
+      <circle suppressHydrationWarning data-object-b cx={approachB[0]} cy={approachB[1]} r="5.5" fill="var(--foil)" />
 
     </svg>
   );
@@ -317,29 +337,31 @@ function LightCurve() {
   return (
     <svg
       ref={ref}
+      suppressHydrationWarning
       viewBox="0 0 640 480"
       className="illustration-svg"
       role="img"
       aria-label="Diagram: a noisy light curve with a small transit dip, and beneath it the same signal cleaned, with the dip marked."
     >
-      <line x1={PLOT_LEFT} x2={PLOT_LEFT + PLOT_WIDTH} y1={RAW_TOP + RAW_HEIGHT + 16} y2={RAW_TOP + RAW_HEIGHT + 16} stroke="var(--twilight)" strokeWidth="1" />
-      <line x1={PLOT_LEFT} x2={PLOT_LEFT + PLOT_WIDTH} y1={CLEAN_TOP + CLEAN_HEIGHT + 16} y2={CLEAN_TOP + CLEAN_HEIGHT + 16} stroke="var(--twilight)" strokeWidth="1" />
+      <line suppressHydrationWarning x1={PLOT_LEFT} x2={PLOT_LEFT + PLOT_WIDTH} y1={RAW_TOP + RAW_HEIGHT + 16} y2={RAW_TOP + RAW_HEIGHT + 16} stroke="var(--twilight)" strokeWidth="1" />
+      <line suppressHydrationWarning x1={PLOT_LEFT} x2={PLOT_LEFT + PLOT_WIDTH} y1={CLEAN_TOP + CLEAN_HEIGHT + 16} y2={CLEAN_TOP + CLEAN_HEIGHT + 16} stroke="var(--twilight)" strokeWidth="1" />
 
-      <g data-label>
-        <text x={PLOT_LEFT} y={RAW_TOP - 22} fill="var(--dust)" fontFamily="var(--font-plex)" fontSize="11">
+      <g data-label suppressHydrationWarning>
+        <text suppressHydrationWarning x={PLOT_LEFT} y={RAW_TOP - 22} fill="var(--dust)" fontFamily="var(--font-plex)" fontSize="11">
           raw signal
         </text>
-        <text x={PLOT_LEFT} y={CLEAN_TOP - 22} fill="var(--dust)" fontFamily="var(--font-plex)" fontSize="11">
+        <text suppressHydrationWarning x={PLOT_LEFT} y={CLEAN_TOP - 22} fill="var(--dust)" fontFamily="var(--font-plex)" fontSize="11">
           cleaned
         </text>
-        <text x={PLOT_LEFT + PLOT_WIDTH} y={RAW_TOP - 22} textAnchor="end" fill="var(--dust)" fontFamily="var(--font-plex)" fontSize="11">
+        <text suppressHydrationWarning x={PLOT_LEFT + PLOT_WIDTH} y={RAW_TOP - 22} textAnchor="end" fill="var(--dust)" fontFamily="var(--font-plex)" fontSize="11">
           time
         </text>
       </g>
 
-      <path data-raw d={pathFrom(rawPoints)} fill="none" stroke="var(--starlight)" strokeOpacity="0.55" strokeWidth="1" />
+      <path suppressHydrationWarning data-raw d={pathFrom(rawPoints)} fill="none" stroke="var(--starlight)" strokeOpacity="0.55" strokeWidth="1" />
 
       <rect
+        suppressHydrationWarning
         data-frame
         x={dipX - dipHalfWidth}
         y={RAW_TOP - 12}
@@ -351,6 +373,7 @@ function LightCurve() {
         strokeWidth="1"
       />
       <rect
+        suppressHydrationWarning
         x={dipX - dipHalfWidth}
         y={CLEAN_TOP - 12}
         width={dipHalfWidth * 2}
@@ -363,9 +386,9 @@ function LightCurve() {
         strokeDasharray="2 4"
       />
 
-      <path data-clean d={pathFrom(cleanPoints)} fill="none" stroke="var(--limb)" strokeWidth="1.4" strokeOpacity="0.95" />
+      <path suppressHydrationWarning data-clean d={pathFrom(cleanPoints)} fill="none" stroke="var(--limb)" strokeWidth="1.4" strokeOpacity="0.95" />
 
-      <circle data-marker cx={cleanMin[0]} cy={cleanMin[1] - 9} r="3.2" fill="var(--foil)" />
+      <circle suppressHydrationWarning data-marker cx={cleanMin[0]} cy={cleanMin[1] - 9} r="3.2" fill="var(--foil)" />
     </svg>
   );
 }
@@ -479,6 +502,7 @@ function CrystalLattice() {
   return (
     <svg
       ref={ref}
+      suppressHydrationWarning
       viewBox="0 0 640 480"
       className="illustration-svg"
       role="img"
@@ -487,6 +511,7 @@ function CrystalLattice() {
       <g>
         {latticeBonds.map((bond) => (
           <line
+            suppressHydrationWarning
             key={`${bond.from.id}-${bond.to.id}`}
             data-bond
             data-from={bond.from.id}
@@ -506,6 +531,7 @@ function CrystalLattice() {
           const [x, y] = projectLattice(node.i, node.j, node.k, -0.12);
           return (
             <circle
+              suppressHydrationWarning
               key={node.id}
               data-atom
               data-node={node.id}
