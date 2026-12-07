@@ -1,0 +1,189 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { PageHeader } from "@/components/site/page-header";
+import { EmptyState } from "@/components/ui/empty-state";
+import { domains } from "@/content/domains";
+import { site } from "@/content/site";
+import { eventsUpcoming } from "@/lib/content";
+import { formatDateTime } from "@/lib/format";
+import { communityUrl } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Community",
+  description:
+    "How collaboration works at Eternal Labs: open problems, working groups, online sessions and science events. Join as a young researcher or a curious collaborator.",
+  alternates: { canonical: "/community" },
+  openGraph: {
+    title: "Community — Eternal Labs",
+    description: "Open problems, working groups and online sessions.",
+    url: "/community",
+  },
+};
+
+export default function CommunityPage() {
+  return (
+    <>
+      <PageHeader
+        title="Community"
+        lede="A global lab needs people in every time zone. Here is how you can take part today, whether you have an afternoon or a year."
+        aside={
+          <p>
+            There is no application and no fee. Start by reading a project, then say what you can
+            do.
+          </p>
+        }
+      />
+
+      <section className="container-page py-[clamp(2.5rem,5vw,4rem)]" aria-labelledby="how">
+        <h2 id="how" className="h-section mb-8">
+          How collaboration works
+        </h2>
+        <dl className="grid gap-x-12 gap-y-0 sm:grid-cols-2">
+          {site.communityWays.map((way) => (
+            <div key={way.title} className="border-t border-twilight/70 py-7">
+              <dt className="h-sub">{way.title}</dt>
+              <dd className="mt-2 max-w-[46ch] text-[0.9375rem] leading-[1.7] text-dust">
+                {way.body}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="section--tight border-t border-twilight/70 bg-deep/55" aria-labelledby="space">
+        <div className="container-page grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <h2 id="space" className="h-section max-w-[16ch]">
+              The community space
+            </h2>
+            {communityUrl ? (
+              <p className="mt-4 max-w-[50ch] text-[0.9375rem] leading-[1.7] text-dust">
+                Projects, questions and sessions live in the community space. It is where work in
+                progress gets discussed between calls.
+              </p>
+            ) : (
+              <p className="mt-4 max-w-[50ch] text-[0.9375rem] leading-[1.7] text-dust">
+                The community space is being set up. The link will be posted here when it exists,
+                and the newsletter is the other way to hear about it first.
+              </p>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+            {communityUrl ? (
+              <a href={communityUrl} className="btn btn--primary" rel="noreferrer noopener">
+                Open the community space
+              </a>
+            ) : (
+              <Link href="/contact?interest=join" className="btn btn--primary">
+                Ask to be introduced
+              </Link>
+            )}
+            <Link href="/contact" className="btn btn--quiet">
+              Get in touch
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section container-page" aria-labelledby="working-groups">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="working-groups" className="h-section max-w-[12ch]">
+              Working groups
+            </h2>
+            <p className="mt-4 max-w-[32ch] text-[0.9375rem] leading-[1.7] text-dust">
+              One per domain. They meet when there is work to review, not to fill a calendar.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <ul className="border-t border-twilight/70">
+              {domains.map((domain) => (
+                <li key={domain.key} className="border-b border-twilight/60">
+                  <Link
+                    href={`/${domain.path}`}
+                    className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5"
+                  >
+                    <span className="font-display text-[1.3rem] leading-tight tracking-[-0.015em] text-starlight">
+                      {domain.name}
+                    </span>
+                    <span className="text-[0.875rem] text-dust">{domain.tagline}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="section border-t border-twilight/70 bg-deep/55"
+        aria-labelledby="events"
+      >
+        <div className="container-page grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="events" className="h-section">
+              Events
+            </h2>
+            <p className="mt-4 max-w-[32ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Online sessions and science events, open to anyone who wants to attend.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            {eventsUpcoming.length > 0 ? (
+              <ul className="border-t border-twilight/70">
+                {eventsUpcoming.map((event) => (
+                  <li key={event.slug} className="border-b border-twilight/60 py-6">
+                    <p className="data">{formatDateTime(event.date)}</p>
+                    <h3 className="mt-1 font-display text-[1.4rem] leading-tight tracking-[-0.015em]">
+                      {event.title}
+                    </h3>
+                    <p className="mt-2 text-[0.9375rem] text-dust">
+                      {event.topic}, with {event.speaker}
+                    </p>
+                    {event.registrationUrl ? (
+                      <a
+                        href={event.registrationUrl}
+                        className="link mt-3 inline-block text-[0.9375rem]"
+                        rel="noreferrer noopener"
+                      >
+                        Register
+                      </a>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState
+                action={
+                  <Link href="/contact?interest=join" className="link text-[0.9375rem]">
+                    Ask to be told
+                  </Link>
+                }
+              >
+                Our first event will be announced here. Join to be told first.
+              </EmptyState>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="section container-page" aria-labelledby="newsletter">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 id="newsletter" className="h-section max-w-[14ch]">
+              Hear when it starts
+            </h2>
+            <p className="mt-4 max-w-[38ch] text-[0.9375rem] leading-[1.7] text-dust">
+              A short note when the first project goes public, when there is an event, or when
+              something is worth reading. Nothing in between.
+            </p>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <NewsletterForm />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
