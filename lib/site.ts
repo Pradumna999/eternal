@@ -10,7 +10,8 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://loca
   "",
 );
 
-export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "";
+export const contactEmail =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "eternal.labs.official@gmail.com";
 
 export const communityUrl = process.env.NEXT_PUBLIC_COMMUNITY_URL?.trim() ?? "";
 

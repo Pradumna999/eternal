@@ -71,6 +71,7 @@ Everything editable lives in `/content`. It is typed TypeScript, validated by Zo
 | `domains.ts` | The three domains, their copy, data sources and illustration key |
 | `projects.ts` | Project records; bodies in `projects/*.mdx` |
 | `team.ts` | People |
+| `careers.ts` | Open roles on `/careers` |
 | `log.ts` | Milestones, publications, events, recognition |
 | `publications.ts` | Papers, preprints, notes |
 | `events.ts` | Community events |
@@ -89,7 +90,7 @@ Everything editable lives in `/content`. It is typed TypeScript, validated by Zo
      visibility: "draft",
      startedAt: "2026-12-01",
      tags: ["orbital mechanics"],
-     team: [{ memberSlug: "ernest", role: "Lead" }],
+     team: [{ memberSlug: "pradumna", role: "Lead" }],
      bodyPath: "content/projects/new-project.mdx",
    }
    ```
@@ -113,6 +114,10 @@ Everything editable lives in `/content`. It is typed TypeScript, validated by Zo
 ### Add a team member
 
 Add an entry to `content/team.ts` with `kind: "founder" | "cofounder" | "core" | "advisor" | "contributor"`. Founders and co-founders render larger; everyone else joins the grid below. The tile invites someone to join, so the layout reads correctly with one person, three, or twenty. Photos are optional: without one, a typographic monogram is drawn. Draft profiles are hidden in every environment until their fields are filled and `visibility` is `"public"`.
+
+### Add a role
+
+Add an entry to `content/careers.ts`. `status: "open"` renders the role on `/careers`; set it to `"closed"` to hide it without deleting the text. Each role needs a title, area, location, commitment, summary, at least two responsibilities and at least two requirements. Keep compensation and benefits out until they are real.
 
 ### Add a log entry
 
@@ -146,9 +151,13 @@ Copy `.env.example` to `.env.local`. Nothing here is required to run the site; e
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Address on `/contact` and in the footer | The page says the address is being set up |
 | `NEXT_PUBLIC_COMMUNITY_URL` | The community invite link | Buttons explain that the link is coming, and point at `/community` |
 | `NEWSLETTER_ENDPOINT` | Server-side URL that receives newsletter signups | The form returns a 503 and says the endpoint is not connected yet |
-| `CONTACT_ENDPOINT` | Server-side URL that receives contact and join enquiries | Same |
+| `RESEND_API_KEY` | Sends contact-form introductions by email | `/api/contact` returns a 503 and says the form is not connected |
+| `CONTACT_TO_EMAIL` | Inbox that receives introductions | `eternal.labs.official@gmail.com` |
+| `CONTACT_FROM_EMAIL` | Sender on those emails | `Eternal Labs <onboarding@resend.dev>` |
 
-The browser posts to `/api/newsletter` and `/api/contact`; those routes forward to the endpoints above, so the URLs stay private. Both accept JSON, validate the body with Zod, reject bots with a honeypot field, and return a message that says exactly what happened.
+The browser posts to `/api/newsletter` and `/api/contact`. The contact route validates the body with Zod, rejects bots with a honeypot field, and sends name, email, skills, introduction and fun fact through Resend with the submitter as `Reply-To`, so replying in Gmail answers them directly. Newsletter signups are forwarded to `NEWSLETTER_ENDPOINT`, so that URL stays private.
+
+Until a domain is verified in Resend, the default `onboarding@resend.dev` sender can only deliver to the address that owns the Resend account. Create the account with `eternal.labs.official@gmail.com`, or verify the real domain and set `CONTACT_FROM_EMAIL` to an address on it.
 
 ## Deploy
 
@@ -156,7 +165,7 @@ Vercel, or any host that runs Next.js:
 
 1. Push the repository and import it.
 2. Set `NEXT_PUBLIC_SITE_URL` to the real origin (canonical URLs and cards depend on it).
-3. Add the contact, community and endpoint variables.
+3. Add the contact, community, Resend and newsletter variables.
 4. Build with `npm run build`.
 
 The only server code is the two API routes and the generated Open Graph images. Everything else is statically generated, including one card per public project. `next build` on a machine with no network access to Google Fonts is fine: the fonts are downloaded into the build output at build time.

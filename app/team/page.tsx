@@ -100,9 +100,14 @@ export default function TeamPage() {
               We are looking for people who can work independently, write clearly, and show their
               reasoning.
             </p>
-            <Link href="/contact?interest=join" className="link mt-5 inline-block text-[0.9375rem]">
-              Introduce yourself
-            </Link>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/contact" className="link text-[0.9375rem]">
+                Introduce yourself
+              </Link>
+              <Link href="/careers" className="link text-[0.9375rem]">
+                Open positions
+              </Link>
+            </div>
           </div>
           <JoinTile className="sm:col-span-1" />
         </div>

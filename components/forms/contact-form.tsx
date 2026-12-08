@@ -3,28 +3,20 @@
 import { useId, useState } from "react";
 
 type State = { status: "idle" | "submitting" | "success" | "error"; message?: string };
-type Errors = { name?: string; email?: string; message?: string };
-
-const interests = [
-  { value: "join", label: "Join the community" },
-  { value: "collaborate", label: "Collaborate on research" },
-  { value: "partner", label: "Partner with the lab" },
-  { value: "other", label: "Something else" },
-];
+type Errors = {
+  name?: string;
+  email?: string;
+  skills?: string;
+  introduction?: string;
+  funFact?: string;
+};
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function ContactForm({
-  defaultInterest = "join",
-  submitLabel = "Send",
-}: {
-  defaultInterest?: string;
-  submitLabel?: string;
-}) {
+export function ContactForm({ submitLabel = "Send introduction" }: { submitLabel?: string }) {
   const id = useId();
   const [state, setState] = useState<State>({ status: "idle" });
   const [errors, setErrors] = useState<Errors>({});
-  const [interest, setInterest] = useState(defaultInterest);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,13 +24,17 @@ export function ContactForm({
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const skills = String(data.get("skills") ?? "").trim();
+    const introduction = String(data.get("introduction") ?? "").trim();
+    const funFact = String(data.get("funFact") ?? "").trim();
     const website = String(data.get("website") ?? "").trim();
 
     const nextErrors: Errors = {};
     if (name.length < 2) nextErrors.name = "Please add your name.";
     if (!emailPattern.test(email)) nextErrors.email = "That email address does not look complete.";
-    if (message.length < 10) nextErrors.message = "A sentence or two is enough to start.";
+    if (skills.length < 10) nextErrors.skills = "A sentence or two about what you can do.";
+    if (introduction.length < 20) nextErrors.introduction = "A short introduction, in your own words.";
+    if (funFact.length < 3) nextErrors.funFact = "One thing that is fun or unexpected about you.";
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -53,7 +49,7 @@ export function ContactForm({
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, email, interest, message, website }),
+        body: JSON.stringify({ name, email, skills, introduction, funFact, website }),
       });
       const payload = (await response.json().catch(() => ({}))) as { message?: string };
 
@@ -68,12 +64,11 @@ export function ContactForm({
       }
 
       form.reset();
-      setInterest(defaultInterest);
       setState({
         status: "success",
         message:
           payload.message ??
-          "Your message is on its way. Someone will read it, and you will get a reply at the address you gave.",
+          "Your introduction is on its way. You will get a reply at the address you gave.",
       });
     } catch {
       setState({
@@ -88,83 +83,115 @@ export function ContactForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6" aria-describedby={`${id}-status`}>
-      <div className="field">
-        <label className="field__label" htmlFor={`${id}-name`}>
-          Name
-        </label>
-        <input
-          id={`${id}-name`}
-          name="name"
-          type="text"
-          autoComplete="name"
-          className="field__control"
-          aria-invalid={error("name") ? true : undefined}
-          aria-describedby={error("name") ? `${id}-name-error` : undefined}
-        />
-        {error("name") ? (
-          <p id={`${id}-name-error`} className="field__error">
-            {error("name")}
-          </p>
-        ) : null}
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="field">
+          <label className="field__label" htmlFor={`${id}-name`}>
+            Name
+          </label>
+          <input
+            id={`${id}-name`}
+            name="name"
+            type="text"
+            autoComplete="name"
+            className="field__control"
+            aria-invalid={error("name") ? true : undefined}
+            aria-describedby={error("name") ? `${id}-name-error` : undefined}
+          />
+          {error("name") ? (
+            <p id={`${id}-name-error`} className="field__error">
+              {error("name")}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="field">
+          <label className="field__label" htmlFor={`${id}-email`}>
+            Email
+          </label>
+          <input
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            className="field__control"
+            aria-invalid={error("email") ? true : undefined}
+            aria-describedby={error("email") ? `${id}-email-error` : undefined}
+          />
+          {error("email") ? (
+            <p id={`${id}-email-error`} className="field__error">
+              {error("email")}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       <div className="field">
-        <label className="field__label" htmlFor={`${id}-email`}>
-          Email
-        </label>
-        <input
-          id={`${id}-email`}
-          name="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          className="field__control"
-          aria-invalid={error("email") ? true : undefined}
-          aria-describedby={error("email") ? `${id}-email-error` : undefined}
-        />
-        {error("email") ? (
-          <p id={`${id}-email-error`} className="field__error">
-            {error("email")}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="field">
-        <label className="field__label" htmlFor={`${id}-interest`}>
-          What brings you here
-        </label>
-        <select
-          id={`${id}-interest`}
-          name="interest"
-          className="field__control"
-          value={interest}
-          onChange={(event) => setInterest(event.target.value)}
-        >
-          {interests.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="field">
-        <label className="field__label" htmlFor={`${id}-message`}>
-          Message
+        <label className="field__label" htmlFor={`${id}-skills`}>
+          Your skills
         </label>
         <textarea
-          id={`${id}-message`}
-          name="message"
-          rows={4}
+          id={`${id}-skills`}
+          name="skills"
+          rows={3}
+          placeholder="Languages, tools, subjects, or whatever you are good at."
           className="field__control"
-          aria-invalid={error("message") ? true : undefined}
-          aria-describedby={error("message") ? `${id}-message-error` : undefined}
+          aria-invalid={error("skills") ? true : undefined}
+          aria-describedby={error("skills") ? `${id}-skills-error` : `${id}-skills-hint`}
         />
-        {error("message") ? (
-          <p id={`${id}-message-error`} className="field__error">
-            {error("message")}
+        {error("skills") ? (
+          <p id={`${id}-skills-error`} className="field__error">
+            {error("skills")}
+          </p>
+        ) : (
+          <p id={`${id}-skills-hint`} className="field__hint">
+            A brief description is enough. No list of certifications.
+          </p>
+        )}
+      </div>
+
+      <div className="field">
+        <label className="field__label" htmlFor={`${id}-introduction`}>
+          Introduction
+        </label>
+        <textarea
+          id={`${id}-introduction`}
+          name="introduction"
+          rows={5}
+          placeholder="Who you are, what you want to work on, and why this lab."
+          className="field__control"
+          aria-invalid={error("introduction") ? true : undefined}
+          aria-describedby={error("introduction") ? `${id}-introduction-error` : undefined}
+        />
+        {error("introduction") ? (
+          <p id={`${id}-introduction-error`} className="field__error">
+            {error("introduction")}
           </p>
         ) : null}
+      </div>
+
+      <div className="field">
+        <label className="field__label" htmlFor={`${id}-funFact`}>
+          Something fun about you
+        </label>
+        <textarea
+          id={`${id}-funFact`}
+          name="funFact"
+          rows={2}
+          placeholder="A hobby, a strange fact you know, a thing you built for no reason."
+          className="field__control"
+          aria-invalid={error("funFact") ? true : undefined}
+          aria-describedby={error("funFact") ? `${id}-funFact-error` : `${id}-funFact-hint`}
+        />
+        {error("funFact") ? (
+          <p id={`${id}-funFact-error`} className="field__error">
+            {error("funFact")}
+          </p>
+        ) : (
+          <p id={`${id}-funFact-hint`} className="field__hint">
+            The part that would not fit on a CV.
+          </p>
+        )}
       </div>
 
       {/* Honeypot: a person never fills this in. */}

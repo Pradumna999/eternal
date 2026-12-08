@@ -15,7 +15,7 @@ export const projects = [
     visibility: "draft",
     startedAt: "2026-10-01",
     tags: ["orbit determination", "conjunction screening"],
-    team: [{ memberSlug: "ernest", role: "Lead" }],
+    team: [{ memberSlug: "pradumna", role: "Lead" }],
     bodyPath: "projects/astral.mdx",
   },
   {
@@ -28,7 +28,7 @@ export const projects = [
     visibility: "draft",
     startedAt: "2026-11-01",
     tags: ["calibration", "time series"],
-    team: [{ memberSlug: "ernest", role: "Lead" }],
+    team: [{ memberSlug: "pradumna", role: "Lead" }],
     bodyPath: "projects/q-scout.mdx",
   },
 ] as const;

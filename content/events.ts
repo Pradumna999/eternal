@@ -9,7 +9,7 @@ export const events = [
   //   title: "An open session on close-approach screening",
   //   date: "2027-02-10T17:00:00Z",
   //   topic: "Orbital conjunction detection",
-  //   speaker: "Ernest",
+  //   speaker: "Pradumna",
   //   registrationUrl: "https://example.com/register",
   //   status: "open",
   // },

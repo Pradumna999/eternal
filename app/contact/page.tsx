@@ -7,11 +7,11 @@ import { communityUrl, contactEmail } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Eternal Labs about joining the community, collaborating on research, partnering, or anything else worth asking.",
+    "Introduce yourself to Eternal Labs: your name, your skills, a short introduction, and one thing that is fun or unexpected about you.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact — Eternal Labs",
-    description: "Join, collaborate, partner, or ask a question.",
+    description: "Tell us who you are and what you can do.",
     url: "/contact",
   },
 };
@@ -20,12 +20,12 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        title="Say something."
-        lede="Tell us what you are working on, what you want to learn, or what you think we are getting wrong. All of it is useful."
+        title="Introduce yourself."
+        lede="Tell us who you are, what you can do, and one thing that is fun or unexpected about you. Every introduction reaches a person."
         aside={
           <p>
-            For a specific project, mention it. For a dataset or paper, send the link. Do not send
-            anything confidential.
+            For a specific role, name it in the introduction. For a paper or dataset, send the link.
+            Do not send anything confidential.
           </p>
         }
       />
@@ -33,7 +33,7 @@ export default function ContactPage() {
       <section className="container-page py-[clamp(2.5rem,5vw,4rem)]">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <ContactForm submitLabel="Send message" />
+            <ContactForm submitLabel="Send introduction" />
           </div>
 
           <aside className="lg:col-span-4 lg:col-start-9" aria-labelledby="contact-details">
@@ -72,6 +72,12 @@ export default function ContactPage() {
                     </Link>
                   </span>
                 )}
+              </li>
+              <li>
+                <span className="block text-dust">Open roles</span>
+                <Link href="/careers" className="link">
+                  See what the lab is hiring for
+                </Link>
               </li>
               <li>
                 <span className="block text-dust">What happens next</span>

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/projects",
+    "/careers",
     ...domains.map((domain) => `/${domain.path}`),
     "/research",
     "/community",

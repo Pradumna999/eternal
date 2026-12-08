@@ -6,6 +6,7 @@ import { communityUrl, contactEmail } from "@/lib/site";
 
 const siteLinks = [
   { href: "/projects", label: "Projects" },
+  { href: "/careers", label: "Careers" },
   { href: "/research", label: "Research" },
   { href: "/community", label: "Community" },
   { href: "/team", label: "Team" },

@@ -138,6 +138,19 @@ export const logEntrySchema = z.object({
   link: z.string().optional(),
 });
 
+/* Careers ------------------------------------------------------------ */
+export const careerRoleSchema = z.object({
+  slug,
+  title: nonEmpty,
+  area: nonEmpty,
+  location: nonEmpty,
+  commitment: nonEmpty,
+  summary: z.string().trim().min(12).max(240),
+  responsibilities: z.array(nonEmpty).min(2).max(6),
+  requirements: z.array(nonEmpty).min(2).max(6),
+  status: z.enum(["open", "closed"]).default("open"),
+});
+
 /* Publications ------------------------------------------------------- */
 export const publicationSchema = z.object({
   slug,
@@ -179,6 +192,7 @@ export const siteEventSchema = z.object({
 export type Project = z.infer<typeof projectSchema>;
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 export type LogEntry = z.infer<typeof logEntrySchema>;
+export type CareerRole = z.infer<typeof careerRoleSchema>;
 export type Publication = z.infer<typeof publicationSchema>;
 export type SiteEvent = z.infer<typeof siteEventSchema>;
 export type DomainContent = z.infer<typeof domainContentSchema>;

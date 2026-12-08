@@ -10,6 +10,7 @@ import { communityUrl } from "@/lib/site";
 
 const siteLinks = [
   { href: "/projects", label: "Projects" },
+  { href: "/careers", label: "Careers" },
   { href: "/community", label: "Community" },
   { href: "/team", label: "Team" },
 ];
@@ -112,7 +113,7 @@ export function SiteHeader() {
         <div className="container-page flex h-[var(--nav-h)] items-center justify-between gap-6">
           <Logo />
 
-          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-8">
             {domainLinks.map((link) => (
               <Link
                 key={link.href}

@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { careers } from "@/content/careers";
 import { domains, type DomainKey } from "@/content/domains";
 import { events } from "@/content/events";
 import { log } from "@/content/log";
@@ -9,12 +10,14 @@ import { publications } from "@/content/publications";
 import { team } from "@/content/team";
 import { sortByDateDesc } from "@/lib/format";
 import {
+  careerRoleSchema,
   domainContentSchema,
   logEntrySchema,
   projectSchema,
   publicationSchema,
   siteEventSchema,
   teamMemberSchema,
+  type CareerRole,
   type DomainContent,
   type LogEntry,
   type Project,
@@ -73,6 +76,7 @@ const allTeam = parseEntries("content/team.ts", teamMemberSchema, team);
 const allLog = parseEntries("content/log.ts", logEntrySchema, log);
 const allPublications = parseEntries("content/publications.ts", publicationSchema, publications);
 const allEvents = parseEntries("content/events.ts", siteEventSchema, events);
+const allCareers = parseEntries("content/careers.ts", careerRoleSchema, careers);
 
 /* A missing MDX body is a build failure, not a 500 at runtime. */
 for (const project of allProjects) {
@@ -90,6 +94,14 @@ for (const project of allProjects) {
     throw new Error(`Invalid content: duplicate project slug "${project.slug}" in content/projects.ts.`);
   }
   projectSlugs.add(project.slug);
+}
+
+const careerSlugs = new Set<string>();
+for (const role of allCareers) {
+  if (careerSlugs.has(role.slug)) {
+    throw new Error(`Invalid content: duplicate role slug "${role.slug}" in content/careers.ts.`);
+  }
+  careerSlugs.add(role.slug);
 }
 
 const teamSlugs = new Set<string>();
@@ -131,6 +143,12 @@ export const teamAll: readonly TeamMember[] = allTeam;
 export const teamVisible: readonly TeamMember[] = allTeam.filter(
   (member) => member.visibility === "public",
 );
+
+export const careersAll: readonly CareerRole[] = allCareers;
+export const careersOpen: readonly CareerRole[] = allCareers.filter(
+  (role) => role.status === "open",
+);
+export const hasOpenRoles = careersOpen.length > 0;
 
 export const logEntries: readonly LogEntry[] = sortByDateDesc(allLog);
 

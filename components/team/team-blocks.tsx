@@ -98,7 +98,7 @@ export function JoinTile({ className = "" }: { className?: string }) {
       <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-relaxed text-dust">
         The team is forming now. People who start early shape what the lab becomes.
       </p>
-      <Link href="/contact?interest=join" className="link mt-4 inline-block text-[0.9375rem]">
+      <Link href="/contact" className="link mt-4 inline-block text-[0.9375rem]">
         Introduce yourself
       </Link>
     </div>

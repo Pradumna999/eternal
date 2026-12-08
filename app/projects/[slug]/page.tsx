@@ -167,7 +167,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               Projects are open to contributors. Start with a problem, or write to us with what you
               can do.
             </p>
-            <Link href="/contact?interest=collaborate" className="link mt-5 inline-block text-[0.9375rem]">
+            <Link href="/contact" className="link mt-5 inline-block text-[0.9375rem]">
               Get in touch
             </Link>
           </div>

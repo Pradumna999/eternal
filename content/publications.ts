@@ -8,7 +8,7 @@ export const publications = [
   // {
   //   slug: "example-paper",
   //   title: "A real title",
-  //   authors: [{ memberSlug: "ernest" }, { name: "A. Collaborator" }],
+  //   authors: [{ memberSlug: "pradumna" }, { name: "A. Collaborator" }],
   //   date: "2027-03-01",
   //   venue: "arXiv preprint",
   //   kind: "preprint",

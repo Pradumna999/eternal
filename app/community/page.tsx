@@ -75,7 +75,7 @@ export default function CommunityPage() {
                 Open the community space
               </a>
             ) : (
-              <Link href="/contact?interest=join" className="btn btn--primary">
+              <Link href="/contact" className="btn btn--primary">
                 Ask to be introduced
               </Link>
             )}
@@ -156,7 +156,7 @@ export default function CommunityPage() {
             ) : (
               <EmptyState
                 action={
-                  <Link href="/contact?interest=join" className="link text-[0.9375rem]">
+                  <Link href="/contact" className="link text-[0.9375rem]">
                     Ask to be told
                   </Link>
                 }

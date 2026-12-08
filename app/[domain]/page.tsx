@@ -284,7 +284,7 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Link href="/contact?interest=collaborate" className="btn btn--primary">
+            <Link href="/contact" className="btn btn--primary">
               Get in touch
             </Link>
             <Link href="/community" className="btn btn--quiet">
