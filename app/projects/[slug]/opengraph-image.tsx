@@ -1,17 +1,18 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
+import { getFontBytes } from "@/app/fonts/font-data";
 import { getDomainByKey } from "@/content/domains";
-import { getProject } from "@/lib/content";
+import { getProject, projectsVisible } from "@/lib/content";
 import { statusLabels } from "@/lib/content/status";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projectsVisible.map((project) => ({ slug: project.slug }));
+}
 
 export const alt = "An Eternal Labs project record";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
-async function font(file: string): Promise<Buffer> {
-  return readFile(path.join(process.cwd(), "app", "fonts", file));
-}
 
 export default async function ProjectOpenGraphImage({
   params,
@@ -21,11 +22,9 @@ export default async function ProjectOpenGraphImage({
   const { slug } = await params;
   const project = getProject(slug);
 
-  const [display, sans, mono] = await Promise.all([
-    font("Newsreader-Regular.woff"),
-    font("HankenGrotesk-Medium.woff"),
-    font("IBMPlexMono-Regular.woff"),
-  ]);
+  const display = getFontBytes("Newsreader-Regular.woff");
+  const sans = getFontBytes("HankenGrotesk-Medium.woff");
+  const mono = getFontBytes("IBMPlexMono-Regular.woff");
 
   if (!project) {
     return new ImageResponse(

@@ -1,21 +1,14 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
+import { getFontBytes } from "@/app/fonts/font-data";
 import { site } from "@/content/site";
 
 export const alt = "Eternal Labs — our future is bigger than one planet";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function font(file: string): Promise<Buffer> {
-  return readFile(path.join(process.cwd(), "app", "fonts", file));
-}
-
 export default async function OpenGraphImage() {
-  const [display, sans] = await Promise.all([
-    font("Newsreader-Regular.woff"),
-    font("HankenGrotesk-Medium.woff"),
-  ]);
+  const display = getFontBytes("Newsreader-Regular.woff");
+  const sans = getFontBytes("HankenGrotesk-Medium.woff");
 
   return new ImageResponse(
     (

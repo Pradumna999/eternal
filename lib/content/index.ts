@@ -1,10 +1,9 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { z } from "zod";
 import { careers } from "@/content/careers";
 import { domains, type DomainKey } from "@/content/domains";
 import { events } from "@/content/events";
 import { log } from "@/content/log";
+import { projectBodies } from "@/content/project-bodies";
 import { projects } from "@/content/projects";
 import { publications } from "@/content/publications";
 import { team } from "@/content/team";
@@ -80,8 +79,7 @@ const allCareers = parseEntries("content/careers.ts", careerRoleSchema, careers)
 
 /* A missing MDX body is a build failure, not a 500 at runtime. */
 for (const project of allProjects) {
-  const bodyPath = path.join(process.cwd(), "content", project.bodyPath);
-  if (!existsSync(bodyPath)) {
+  if (!Object.prototype.hasOwnProperty.call(projectBodies, project.bodyPath)) {
     throw new Error(
       `Invalid content: content/projects.ts → ${project.slug} → bodyPath: "${project.bodyPath}" does not exist.`,
     );

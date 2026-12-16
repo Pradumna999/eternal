@@ -63,9 +63,9 @@ export const site = {
       body: "Public sessions designed to ignite curiosity across the world — inviting students, founders, and dreamers into the wonder of cosmic discovery, matter, and intelligence.",
     },
   ],
-  joinHeading: "I cannot build this empire alone.",
+  joinHeading: "We need Young Talwnt",
   joinBody:
-    "I am assembling an intellectual army of young students, researchers, ex-founders, engineers, and strategists who want to collaborate across borders, learn deeply, build real products for humanity, and meet extraordinary souls from every corner of the world.",
+    "Assembling an intellectual army of young students, researchers, ex-founders, engineers, and strategists who want to collaborate across borders, learn deeply, build real products for humanity, and meet extraordinary souls from every corner of the world.",
   principles: [
     {
       title: "Credit every soul generously",

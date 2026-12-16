@@ -16,3 +16,11 @@ Thumbs.db
 *.log
 
 .screens/
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
