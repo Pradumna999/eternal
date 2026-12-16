@@ -9,12 +9,25 @@ import { projectsVisible } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Every public Eternal Labs project, with its status, its data and its limitations. Nothing here is finished.",
+    "Projects inside Eternal Labs — real milestones built to prove capability and designed to grow into standalone Space, Science & Materials, and AI products with our collaborators.",
+  keywords: [
+    "Eternal Labs projects",
+    "Astral conjunction screening",
+    "Chronos satellite change detection",
+    "LoRA quantization repair",
+    "space technology software",
+    "AI research projects",
+  ],
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects — Eternal Labs",
-    description: "Public projects, with status, data and limitations stated plainly.",
+    description: "Milestone projects and future products inside the Eternal Labs umbrella.",
     url: "/projects",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects — Eternal Labs",
+    description: "Explore Eternal Labs milestone projects in Space Technology and AI/ML.",
   },
 };
 
@@ -24,12 +37,12 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader
-        title="Projects"
-        lede="Every public project, recorded with its status, the data behind it, and what has not been tested yet."
+        title="Projects built to become products."
+        lede="Eternal Labs is an original parent foundry launching focused projects across Space, Science, and AI. These milestones prove what we can build — and stand open for ambitious minds to scale and deploy alongside us."
         aside={
           <p>
-            Projects start as ideas and move through development to something published. The status
-            on every entry is the honest one.
+            Every project keeps its truth intact — its methods, its progress, and its open
+            questions — while inviting co-builders to carry it into deployment.
           </p>
         }
       />

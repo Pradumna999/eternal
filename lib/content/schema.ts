@@ -46,9 +46,11 @@ export const domainContentSchema = z.object({
   name: nonEmpty,
   shortName: nonEmpty,
   emphasis: z.enum(["primary", "secondary", "tertiary"]),
+  roleLabel: nonEmpty,
   tagline: nonEmpty,
   summary: nonEmpty,
   illustration: z.enum(["orbit", "light-curve", "lattice"]),
+  highlights: z.array(nonEmpty).min(1),
   intro: z.array(nonEmpty).min(1).max(4),
   focus: z
     .array(z.object({ title: nonEmpty, body: nonEmpty }))
@@ -68,6 +70,8 @@ export const domainContentSchema = z.object({
 });
 
 /* Projects ----------------------------------------------------------- */
+export const projectVisuals = ["conjunction", "quantization", "change"] as const;
+
 export const projectSchema = z.object({
   slug,
   title: nonEmpty,
@@ -86,6 +90,7 @@ export const projectSchema = z.object({
       credit: z.string().optional(),
     })
     .optional(),
+  visual: z.enum(projectVisuals).optional(),
   team: z
     .array(z.object({ memberSlug: slug, role: nonEmpty }))
     .default([]),
@@ -139,13 +144,24 @@ export const logEntrySchema = z.object({
 });
 
 /* Careers ------------------------------------------------------------ */
+export const careerTracks = [
+  "leadership",
+  "engineering",
+  "research",
+  "growth",
+  "open-call",
+] as const;
+
 export const careerRoleSchema = z.object({
   slug,
   title: nonEmpty,
   area: nonEmpty,
+  track: z.enum(careerTracks).default("engineering"),
   location: nonEmpty,
   commitment: nonEmpty,
-  summary: z.string().trim().min(12).max(240),
+  openings: z.number().int().min(1).max(9).default(1),
+  backgrounds: z.array(nonEmpty).optional(),
+  summary: z.string().trim().min(12).max(280),
   responsibilities: z.array(nonEmpty).min(2).max(6),
   requirements: z.array(nonEmpty).min(2).max(6),
   status: z.enum(["open", "closed"]).default("open"),
@@ -190,6 +206,7 @@ export const siteEventSchema = z.object({
 });
 
 export type Project = z.infer<typeof projectSchema>;
+export type ProjectVisualKind = (typeof projectVisuals)[number];
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 export type LogEntry = z.infer<typeof logEntrySchema>;
 export type CareerRole = z.infer<typeof careerRoleSchema>;

@@ -12,16 +12,21 @@ export function TeamSection() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="team-title" className="h-section">
-              The team
+              The founding constellation
             </h2>
-            <p className="mt-4 max-w-[46ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Small on purpose, and still forming. Everyone here is named, and everyone&apos;s work
-              is visible.
+            <p className="mt-4 max-w-[54ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Built for young, ambitious students, researchers, and ex-founders who want to learn,
+              collaborate across borders, and deploy breakthroughs with full, permanent credit.
             </p>
           </div>
-          <Link href="/team" className="link text-[0.9375rem]">
-            Meet the team
-          </Link>
+          <div className="flex flex-wrap gap-6">
+            <Link href="/careers" className="link text-[0.9375rem]">
+              See open roles
+            </Link>
+            <Link href="/team" className="link text-[0.9375rem]">
+              Meet the team
+            </Link>
+          </div>
         </div>
 
         {leads.length > 0 ? (
@@ -52,7 +57,8 @@ export function TeamSection() {
         ) : (
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <p className="text-[0.9375rem] leading-[1.7] text-dust sm:col-span-1">
-              Core roles, advisors and contributors will be listed here as the lab grows.
+              From CS, ECE, Aerospace, Physics, and PhD researchers to BBA/MBA/MCA strategists and
+              ex-founders — every contributor who builds alongside us is credited here.
             </p>
             <JoinTile className="sm:col-span-1 lg:col-start-3" />
           </div>

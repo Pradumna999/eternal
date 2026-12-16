@@ -12,11 +12,11 @@ export function LogSection() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="log-title" className="h-section">
-              The log
+              The living log
             </h2>
-            <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Milestones, papers, events and recognition, kept in the order they happened. It is
-              short because the lab is new, not because work is hidden.
+            <p className="mt-4 max-w-[36ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Every breakthrough, paper, launch, and shared victory in the order it happened — an
+              honest chronicle of a team building from day one.
             </p>
           </div>
 
@@ -43,12 +43,13 @@ export function LogSection() {
             ) : (
               <EmptyState
                 action={
-                  <Link href="/projects" className="link text-[0.9375rem]">
-                    See what is being built
+                  <Link href="/careers" className="link text-[0.9375rem]">
+                    Help write the first chapter
                   </Link>
                 }
               >
-                The log opens with our first project.
+                Our first public milestones are already underway in Projects. Join us to co-author
+                what comes next.
               </EmptyState>
             )}
           </div>

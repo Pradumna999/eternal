@@ -12,8 +12,15 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="pt-[calc(var(--nav-h)+clamp(3.5rem,7vw,6rem))]">
-      <div className="container-page">
+    <header className="page-header relative overflow-hidden pt-[calc(var(--nav-h)+clamp(3.5rem,7vw,6rem))]">
+      <div className="page-cosmos" aria-hidden="true">
+        <span className="page-cosmos__ring page-cosmos__ring--outer" />
+        <span className="page-cosmos__ring page-cosmos__ring--inner" />
+        <span className="page-cosmos__dot page-cosmos__dot--a" />
+        <span className="page-cosmos__dot page-cosmos__dot--b" />
+        <span className="page-cosmos__dot page-cosmos__dot--c" />
+      </div>
+      <div className="container-page relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-8">
             <h1 className="h-page max-w-[18ch]">{title}</h1>

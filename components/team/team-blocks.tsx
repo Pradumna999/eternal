@@ -93,14 +93,20 @@ export function JoinTile({ className = "" }: { className?: string }) {
   return (
     <div className={`border-t border-foil/40 pt-5 ${className}`}>
       <p className="font-display text-[1.35rem] leading-[1.25] tracking-[-0.015em] text-starlight">
-        There is a seat for you here.
+        Your name belongs on what we build next.
       </p>
-      <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-relaxed text-dust">
-        The team is forming now. People who start early shape what the lab becomes.
+      <p className="mt-2 max-w-[36ch] text-[0.9375rem] leading-relaxed text-dust">
+        Every line of research, code, and strategy deployed at Eternal Labs carries full credit for
+        the minds who shaped it.
       </p>
-      <Link href="/contact" className="link mt-4 inline-block text-[0.9375rem]">
-        Introduce yourself
-      </Link>
+      <div className="mt-4 flex flex-wrap gap-5">
+        <Link href="/careers" className="link inline-block text-[0.9375rem]">
+          Explore open roles
+        </Link>
+        <Link href="/contact" className="link inline-block text-[0.9375rem]">
+          Introduce yourself
+        </Link>
+      </div>
     </div>
   );
 }

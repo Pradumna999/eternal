@@ -1,80 +1,87 @@
 /**
  * Site-level copy and configuration.
  *
- * Anything here is a deliberate editorial decision. Keep it plain and true;
- * the lab is at the beginning and the site says so.
+ * Eternal Labs is an original parent venture and unifying sanctuary: a home
+ * where disconnected thinkers, young builders, and independent researchers gather
+ * across borders to create technologies in Space, Science & Materials Discovery,
+ * and AI — with every project built to grow into its own standalone product.
  */
 export const site = {
   name: "Eternal Labs",
   /** Used as the default page title suffix and in structured data. */
-  tagline: "AI and science for a future beyond Earth",
+  tagline: "Where disconnected minds unite to build humanity's future beyond Earth",
   description:
-    "Eternal Labs builds AI and science to help humanity live beyond Earth, and brings young minds from everywhere to build it with us.",
-  /** The status line the brief requires on the home page and in the footer. */
+    "Eternal Labs is an original parent venture and research lab building software, models, and scientific tools across Space, Science & Materials Discovery, and AI — uniting ambitious young minds worldwide to uplift humanity.",
+  /** The founding call on the home page and in the footer. */
   statusLine:
-    "Eternal Labs is in its earliest stage. The founding team is forming and we are open to collaborators.",
-  missionLine: "Eternal Labs builds AI and science to help humanity live beyond Earth.",
-  visionHeading: "Humanity beyond Earth.",
-  visionBody:
-    "The long future of our species lies in the vast expanse of the universe. We want to help people reach it, by making real progress in science and space technology, and by helping more people see why it matters.",
+    "The founding constellation is forming. One mind sparked the vision; an intellectual army from everywhere will build the empire.",
+  missionLine:
+    "An original parent company for humanity's next frontier — turning bold work in Space, Science, and AI into living products.",
+  heroHeadline: "Our future is bigger than one planet.",
   heroSubline:
-    "Eternal Labs builds AI and science to help humanity live beyond Earth, and brings young minds from everywhere to build it with us.",
-  missionHeading: "What we are here to do.",
+    "Eternal Labs unites disconnected minds across the globe into one living laboratory — building space & astronomy software, materials & scientific research tools, and original AI models to uplift humanity.",
+  visionHeading: "Humanity deserves a grander horizon.",
+  visionBody:
+    "The long story of our species belongs among the stars — and on an Earth transformed by deeper science. Eternal Labs is an original architecture for the next century: a parent home where fearless projects in Space, Science, and AI grow into world-changing products, powered by brilliant young minds who refused to wait for permission.",
+  parentModelHeading: "An original home where ideas become worlds.",
+  parentModelBody:
+    "Eternal Labs is built as an original parent company and research foundry from first principles. Inside it, we launch focused projects across Space Technology and Science — powered by our AI core — each designed to mature into its own standalone product or venture, with every contributor's name carried proudly into the world.",
+  missionHeading: "Why we gather here.",
   commitments: [
     {
-      title: "Build",
-      body: "We use AI to turn data from space missions and scientific archives into discoveries and working tools. The work is public wherever it can be: code, methods, and the reasoning that led there.",
+      title: "Uplift & Build",
+      body: "We turn raw curiosity into deployed software, models, and research tools across Space, Science, and AI. Every breakthrough moves from early insight to real-world deployment — and every builder is visibly credited.",
     },
     {
-      title: "Research",
-      body: "We do independent research on core AI and machine-learning models, the methods science will increasingly depend on. Questions come first, and a paper follows when the evidence holds.",
+      title: "Unite Disconnected Minds",
+      body: "Genius is scattered across dorm rooms, late-night desks, and quiet cities everywhere. We bring isolated intellectuals, students, and builders into one warm, global, collaborative home where no brilliant mind has to build alone.",
     },
     {
-      title: "Gather",
-      body: "We run a global, collaborative environment where young people work on real problems together: open projects, working groups, and online science events. Curiosity is the only entry requirement.",
+      title: "Independent Research",
+      body: "We champion fearless, independent research in AI, Science, and Space — from exoplanets and Martian terrain to new ML architectures and materials discovery. Questions come first; truth comes before hype.",
     },
     {
-      title: "Inspire",
-      body: "We raise public awareness of space and science, and of why pursuing humanity's future beyond Earth is worth the effort. The case is made by showing the work, not by asserting it.",
+      title: "Launch Original Products",
+      body: "Every project inside Eternal Labs is a seed built to stand on its own. Our milestone prototypes already prove what focused builders can spark — now we invite co-builders to scale these seeds into products that serve humanity.",
     },
   ],
   communityWays: [
     {
-      title: "Open problems",
-      body: "Problems posted by projects, written so that someone outside the lab can start on one. Take one, work in the open, and be credited for it.",
+      title: "Open frontier problems",
+      body: "Real challenges from our active projects — across orbital triage, Kepler & Hubble data, Martian terrain, materials discovery, and AI models — written so anyone on Earth can step in and earn permanent credit.",
     },
     {
-      title: "Working groups",
-      body: "One per domain. Small, asynchronous, and led by whoever is doing the work that month rather than by seniority.",
+      title: "Global working circles",
+      body: "Focused groups across Space, Science & Materials, AI Research, and Growth. Small, warm, asynchronous, and led by passion and craftsmanship rather than titles or age.",
     },
     {
-      title: "Online sessions",
-      body: "Regular calls where work in progress is shown and argued with. Attending one is the fastest way to find out whether this is for you.",
+      title: "Live build & think sessions",
+      body: "Open calls where minds from every continent meet, challenge assumptions, share breakthroughs in progress, and form lifelong collaborations.",
     },
     {
-      title: "Science events",
-      body: "Larger open sessions with a topic, a speaker and time for questions, announced here and in the community space.",
+      title: "Science & wonder gatherings",
+      body: "Public sessions designed to ignite curiosity across the world — inviting students, founders, and dreamers into the wonder of cosmic discovery, matter, and intelligence.",
     },
   ],
-  joinHeading: "Work on something hard, in the open.",
+  joinHeading: "I cannot build this empire alone.",
   joinBody:
-    "If you are young, curious and willing to be wrong in public, there is a place for you here. Tell us what you know, or what you want to learn, and we will find something real to work on together.",
+    "I am assembling an intellectual army of young students, researchers, ex-founders, engineers, and strategists who want to collaborate across borders, learn deeply, build real products for humanity, and meet extraordinary souls from every corner of the world.",
   principles: [
     {
-      title: "Open by default",
-      body: "Code, data and reasoning are public unless there is a specific reason they cannot be. Work that cannot be inspected cannot be trusted.",
+      title: "Credit every soul generously",
+      body: "Young builders rarely get their names on the breakthroughs they carry. Here, every contributor, researcher, and strategist is named visibly. Your talent belongs in the spotlight.",
     },
     {
-      title: "Honest about uncertainty",
-      body: "Every claim carries what it rests on. A result with a caveat is worth more than a confident sentence with nothing behind it.",
+      title: "Borderless belonging",
+      body: "It does not matter what city, college, or background you come from. If your heart beats for Space, Science, AI, or bringing them to the world, you have a home here.",
     },
     {
-      title: "Credit everyone",
-      body: "Contributors are named, reviewers are named, and the people whose data we build on are cited. Early work deserves visible authorship.",
+      title: "Open truth, deep rigour",
+      body: "We celebrate ambition without ever faking results. We publish our code, our uncertainty, and our honest limitations — because humanity can only build on truth that holds.",
     },
     {
-      title: "Validate before claiming",
-      body: "Nothing is described as working until it has been tested in a way someone else could repeat. Until then it is an idea, and it says so.",
+      title: "Originality & real deployment",
+      body: "Eternal Labs strives to be genuinely original — building from first principles and shipping living software, models, and scientific tools that solve real problems for humanity.",
     },
   ],
 } as const;

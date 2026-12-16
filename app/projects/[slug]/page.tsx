@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { DraftMarker, StatusMarker } from "@/components/projects/status-marker";
 import { ProjectFactSheet } from "@/components/projects/project-fact-sheet";
 import { ProjectRow } from "@/components/projects/project-row";
+import { ProjectVisual } from "@/components/projects/project-visual";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getDomainByKey } from "@/content/domains";
 import {
@@ -16,6 +17,7 @@ import {
 import { isDraftVisible } from "@/lib/visibility";
 import { renderProjectBody } from "@/lib/content/mdx";
 import { sortByDateDesc } from "@/lib/format";
+import { absoluteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -35,6 +37,12 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
+    keywords: [
+      project.title,
+      "Eternal Labs",
+      ...project.tags,
+      ...(project.stack ?? []),
+    ],
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
@@ -62,10 +70,40 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const related = getRelatedProjects(project);
   const body = await renderProjectBody(project.bodyPath);
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: project.title,
+    description: project.summary,
+    datePublished: project.startedAt,
+    url: absoluteUrl(`/projects/${project.slug}`),
+    author: team.map((entry) => ({
+      "@type": "Person",
+      name: entry.member.name,
+    })),
+    publisher: {
+      "@type": "Organization",
+      name: "Eternal Labs",
+      url: absoluteUrl("/"),
+    },
+    keywords: [...project.tags, ...(project.stack ?? [])].join(", "),
+  };
+
   return (
     <>
-      <header className="pt-[calc(var(--nav-h)+clamp(3rem,6vw,5rem))]">
-        <div className="container-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
+      <header className="page-header relative overflow-hidden pt-[calc(var(--nav-h)+clamp(3rem,6vw,5rem))]">
+        <div className="page-cosmos" aria-hidden="true">
+          <span className="page-cosmos__ring page-cosmos__ring--outer" />
+          <span className="page-cosmos__ring page-cosmos__ring--inner" />
+          <span className="page-cosmos__dot page-cosmos__dot--a" />
+          <span className="page-cosmos__dot page-cosmos__dot--b" />
+          <span className="page-cosmos__dot page-cosmos__dot--c" />
+        </div>
+        <div className="container-page relative">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="lg:col-span-8">
               <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem] text-dust">
@@ -111,6 +149,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <hr className="rule mt-10" />
         </div>
       </header>
+
+      {project.visual ? (
+        <div className="container-page mt-8">
+          <ProjectVisual kind={project.visual} />
+        </div>
+      ) : null}
 
       <section className="container-page py-[clamp(2.5rem,5vw,4.5rem)]">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
@@ -160,16 +204,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="section container-page" aria-labelledby="contribute">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 id="contribute" className="h-section max-w-[12ch]">
-              Work on this
+            <h2 id="contribute" className="h-section max-w-[14ch]">
+              Co-build &amp; deploy this
             </h2>
-            <p className="mt-4 max-w-[32ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Projects are open to contributors. Start with a problem, or write to us with what you
-              can do.
+            <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Every project inside Eternal Labs is open to passionate builders and researchers.
+              Pick up a frontier problem, work alongside us, and earn permanent credit as we ship it
+              into the world.
             </p>
-            <Link href="/contact" className="link mt-5 inline-block text-[0.9375rem]">
-              Get in touch
-            </Link>
+            <div className="mt-5 flex flex-wrap gap-5">
+              <Link href={`/contact?role=${encodeURIComponent(`Contributor — ${project.title}`)}`} className="link inline-block text-[0.9375rem]">
+                Join this project
+              </Link>
+              <Link href="/careers" className="link inline-block text-[0.9375rem]">
+                Open roles
+              </Link>
+            </div>
           </div>
           <div className="lg:col-span-8">
             {project.openProblems && project.openProblems.length > 0 ? (

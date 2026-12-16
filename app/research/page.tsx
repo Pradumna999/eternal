@@ -8,12 +8,24 @@ import { formatDate } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Publications, preprints and research notes from Eternal Labs. Nothing has been published yet; the record is kept here when it exists.",
+    "Independent research in AI, Space Technology, and Science & Materials Discovery at Eternal Labs — honest inquiry driven by young and independent minds worldwide.",
+  keywords: [
+    "Eternal Labs research",
+    "independent AI research",
+    "space astronomy papers",
+    "materials discovery research",
+    "quantization and LoRA study",
+  ],
   alternates: { canonical: "/research" },
   openGraph: {
     title: "Research — Eternal Labs",
-    description: "Papers, preprints and notes from the lab.",
+    description: "Independent research in AI, Science, and Space.",
     url: "/research",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Research — Eternal Labs",
+    description: "Papers, preprints, and research notes from Eternal Labs.",
   },
 };
 
@@ -45,11 +57,12 @@ export default function ResearchPage() {
   return (
     <>
       <PageHeader
-        title="Research"
-        lede="Papers, preprints and research notes. This page is empty because nothing has been published yet, and we are not going to invent a publication to fill it."
+        title="Independent science, unafraid of hard questions."
+        lede="Real discovery should not belong solely to giant institutions. Here we foster independent research in AI, Science, and Space — and as our manuscripts survive review, every author and collaborator will be credited here."
         aside={
           <p>
-            Work in progress is visible on the project pages instead, with its status attached.
+            Active research — including our LoRA quantization-repair study and orbital triage work —
+            is already live on our project pages.
           </p>
         }
       />
@@ -92,13 +105,18 @@ export default function ResearchPage() {
         ) : (
           <EmptyState
             action={
-              <Link href="/projects" className="link text-[0.9375rem]">
-                See the projects
-              </Link>
+              <>
+                <Link href="/projects" className="link text-[0.9375rem]">
+                  Explore live research projects
+                </Link>
+                <Link href="/careers" className="link text-[0.9375rem]">
+                  Co-author with us
+                </Link>
+              </>
             }
           >
-            The first paper will appear here when it survives review. Until then, the work is on the
-            project pages with its limitations attached.
+            Our first manuscripts are currently in preparation. Explore our live research projects
+            or join us as a co-author to help bring them across the finish line.
           </EmptyState>
         )}
       </section>

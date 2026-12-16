@@ -57,7 +57,7 @@ export default async function OpenGraphImage() {
               maxWidth: 900,
             }}
           >
-            Our future is bigger than one planet.
+            {site.heroHeadline}
           </div>
           <div
             style={{

@@ -80,9 +80,10 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-twilight/50 pt-6 text-[0.8125rem] leading-relaxed text-dust sm:flex-row sm:items-start sm:justify-between">
           <p>© {new Date().getFullYear()} Eternal Labs</p>
-          <p className="max-w-[46ch]">
-            No agency imagery is used on this site. The star field, the horizon and the domain
-            diagrams are drawn in code; public datasets are credited where they are used.
+          <p className="max-w-[48ch]">
+            Every visual on this site — the star field, the horizon, and the domain diagrams — is
+            crafted in code; every open scientific dataset and every human contributor is credited
+            where their work shines.
           </p>
         </div>
       </div>

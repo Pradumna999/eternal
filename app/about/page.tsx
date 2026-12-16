@@ -6,12 +6,25 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The vision, mission and working principles behind Eternal Labs: a human future beyond Earth, built in the open by people who show their work.",
+    "Eternal Labs is an original parent company turning bold research in Space Technology, Science & Materials Discovery, and AI into standalone products — uniting disconnected young minds worldwide to uplift humanity.",
+  keywords: [
+    "About Eternal Labs",
+    "space technology startup",
+    "materials discovery lab",
+    "independent AI research",
+    "humanity future beyond Earth",
+    "global research collaboration",
+  ],
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About — Eternal Labs",
-    description: "Vision, mission and principles.",
+    description: "One parent home for Space, Science & Materials, AI, and global young minds.",
     url: "/about",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About — Eternal Labs",
+    description: "The vision and principles behind Eternal Labs.",
   },
 };
 
@@ -19,7 +32,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        title="A future that is not confined to one planet."
+        title="A home where bold ideas grow into worlds."
         lede={site.visionBody}
         aside={<p>{site.statusLine}</p>}
       />
@@ -27,19 +40,18 @@ export default function AboutPage() {
       <section className="container-page py-[clamp(2.5rem,5vw,4rem)]" aria-labelledby="vision">
         <div className="grid gap-10 lg:grid-cols-12">
           <h2 id="vision" className="h-section lg:col-span-4">
-            Vision
+            {site.parentModelHeading}
           </h2>
           <div className="space-y-6 lg:col-span-8">
             <p className="max-w-[60ch] text-[1.0625rem] leading-[1.72] text-starlight/85">
-              The long future of our species lies in the vast expanse of the universe. That is not a
-              slogan about escape; it is a description of where a civilization that survives long
-              enough ends up. Getting there is a scientific and engineering problem, and it is also a
-              problem of who gets to take part.
+              {site.parentModelBody}
             </p>
             <p className="max-w-[60ch] text-[0.9375rem] leading-[1.72] text-dust">
-              Eternal Labs is an attempt to work on both at once: serious technical work on space
-              technology, AI and materials, in an environment where young people can contribute to
-              real projects rather than admire them from outside.
+              Around the world, extraordinary young students, engineers, scientists, and thinkers
+              work in isolation — dreaming of breakthroughs in AI, materials, and spaceflight with
+              no unified home to build them together. Eternal Labs brings those disconnected
+              intellectuals into one borderless sanctuary where real milestones are shipped side by
+              side, deployed into products, and credited to every soul who built them.
             </p>
           </div>
         </div>
@@ -72,7 +84,8 @@ export default function AboutPage() {
               Principles
             </h2>
             <p className="mt-4 max-w-[32ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Four rules the lab is held to, including when they make the work slower.
+              The vows that keep Eternal Labs warm, fearless, honest, and worthy of the minds who
+              join it.
             </p>
           </div>
           <dl className="lg:col-span-8">
@@ -94,11 +107,11 @@ export default function AboutPage() {
             {site.statusLine}
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn--primary">
-              Work with us
+            <Link href="/careers" className="btn btn--primary">
+              Join the mission
             </Link>
             <Link href="/community" className="btn btn--quiet">
-              Join the community
+              Enter the community
             </Link>
           </div>
         </div>

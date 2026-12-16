@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./cosmic.css";
 
 /* ------------------------------------------------------------------ *
  * Design tokens. One place. Never hard-code a colour in a component.
@@ -379,6 +380,11 @@
       0.3rem 0.3rem,
       0.3rem 0.3rem;
     background-repeat: no-repeat;
+  }
+
+  select.field__control option {
+    background-color: var(--deep);
+    color: var(--starlight);
   }
 
   textarea.field__control {

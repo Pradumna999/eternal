@@ -1,12 +1,10 @@
 /**
- * Domains are data. The order of this array is the order on the site and the
- * order of importance: Space Technology is the main focus.
+ * Domains are data.
  *
- * To add a fourth domain: add an entry here (key, path, name, copy, data
- * sources, illustration), then reference the key from content/projects.ts.
- * Navigation, the home page bands, the footer and the domain route all read
- * from this array. If the new domain needs a new illustration, add one
- * component to components/domains/illustrations.tsx and name it below.
+ * Eternal Labs is structured around two main frontiers — Space Technology
+ * and Science (materials discovery & research tools) — powered and united by
+ * our AI & Machine Learning core, which both drives applied models across
+ * those domains and conducts independent foundational AI/ML research.
  */
 export const domains = [
   {
@@ -15,118 +13,89 @@ export const domains = [
     name: "Space Technology",
     shortName: "Space",
     emphasis: "primary",
-    tagline: "Understanding space, and building for it.",
+    roleLabel: "Main Frontier · 01",
+    tagline: "From orbital highways to exoplanets and Martian terrain.",
     summary:
-      "Orbits are crowded and getting busier. We work on the software that keeps track of what is up there: screening close approaches, reading mission data, and turning public agency archives into tools researchers can use.",
+      "Space at Eternal Labs spans both near-Earth protection and deep cosmic discovery: reading Kepler and Hubble telescope archives, discovering exoplanets, analyzing Martian terrain, and engineering orbital safety and Earth-observation software.",
     illustration: "orbit",
+    highlights: ["Kepler & Hubble", "Exoplanet Search", "Martian Terrain", "Orbital Safety"],
     intro: [
-      "Earth orbit is infrastructure now. Navigation, weather, communications, Earth observation and science all depend on objects whose numbers keep climbing, and whose positions are known with less precision than the stakes suggest. Keeping track of them is a software problem as much as an observational one.",
-      "We work at that layer: reading public tracking data and mission archives, screening for close approaches, and building the analysis tools that make the data usable for people who are not specialists in orbital mechanics.",
+      "Space is far bigger than tracking satellites in Earth orbit. Humanity is surrounded by cosmic archives from missions like Kepler and the Hubble Space Telescope, high-resolution surface imagery of Mars, and live orbital telemetry — oceans of scientific truth waiting for sharper software and custom models.",
+      "Inside Eternal Labs, Space Technology brings orbital engineers, astrophysicists, planetary scientists, and AI builders together: from protecting active spacecraft with Astral and decoding Earth imagery with Chronos, to hunting exoplanet transits and modeling Martian terrains for future exploration.",
     ],
     focus: [
       {
-        title: "Close approaches between objects",
-        body: "Tracking data describes where an object was, with uncertainty that grows with time. Deciding which pairs are worth a closer look, early enough to act on, is a filtering problem at scale.",
+        title: "Cosmic archives, Kepler & Hubble data",
+        body: "Decades of space-telescope observations sit in public archives like MAST and the NASA Exoplanet Archive. We build models and pipelines to isolate faint signals, clean stellar and instrument noise, and turn raw cosmic photons into new discoveries.",
       },
       {
-        title: "Mission and instrument data",
-        body: "Agency archives hold decades of observations in formats built for the institution that produced them. We build the extraction and analysis layers that make them usable outside it.",
+        title: "Exoplanet discovery & characterization",
+        body: "A world crossing its star dims light by a fraction of a percent. We build detection and validation models on Kepler and follow-on transit data to separate genuine exoplanets from stellar variability and instrumental drift.",
       },
       {
-        title: "Software for space systems",
-        body: "Tools that support spacecraft operations and mission planning, held to the standard of any critical system: tested, documented, and explicit about what they do not handle.",
+        title: "Martian terrain analysis & planetary models",
+        body: "Understanding Mars demands reading its surface at scale — craters, ridges, dust, and geological formations. We work on terrain-analysis models and planetary mapping software that turn raw Mars imagery into structured scientific insight.",
+      },
+      {
+        title: "Orbital safety & Earth observation",
+        body: "Through Astral and Chronos, we combine orbital mechanics with neural triage to guard crowded orbits and extract genuine planetary change from satellite imagery.",
       },
     ],
-    dataHeading: "Data and tools we work from",
+    dataHeading: "Cosmic & orbital archives we build from",
     dataNote:
-      "Public archives and open-source tools. Eternal Labs is not affiliated with these organisations, and listing them implies no endorsement.",
+      "Public scientific archives and open-source foundations. Eternal Labs is independent and unaffiliated with these organisations; we honour the openness that makes global discovery possible.",
     dataSources: [
+      { name: "MAST (Hubble & Kepler Archives)", url: "https://mast.stsci.edu" },
+      { name: "NASA Exoplanet Archive", url: "https://exoplanetarchive.ipac.caltech.edu" },
+      { name: "NASA Planetary Data System (Mars & Planetary)", url: "https://pds.nasa.gov" },
       { name: "NASA Open Data Portal", url: "https://data.nasa.gov" },
       { name: "NASA Earthdata", url: "https://www.earthdata.nasa.gov" },
       { name: "JPL Horizons", url: "https://ssd.jpl.nasa.gov/horizons/" },
       { name: "ESA Space Safety", url: "https://www.esa.int/Space_Safety" },
       { name: "CelesTrak", url: "https://celestrak.org" },
-      { name: "MAST, Space Telescope Science Institute", url: "https://mast.stsci.edu" },
-      { name: "NASA Astrophysics Data System", url: "https://ui.adsabs.harvard.edu" },
-      { name: "Canadian Space Agency", url: "https://www.asc-csa.gc.ca/eng/" },
     ],
     invitation:
-      "If you work with orbital data, instruments or flight software, there is a way in. Tell us what you know and what you would want to build.",
-  },
-  {
-    key: "ai-ml",
-    path: "ai-ml",
-    name: "AI and Machine Learning",
-    shortName: "AI and ML",
-    emphasis: "secondary",
-    tagline: "Intelligence for science, and research into intelligence itself.",
-    summary:
-      "Machine learning is becoming part of the scientific method. We apply it where faint signals hide in noise, and we study the models themselves: what they learn, where they fail, and how to measure both.",
-    illustration: "light-curve",
-    intro: [
-      "Scientific instruments produce more data than anyone can inspect, and the interesting part is usually small: a dip in a light curve, a shift in a spectrum, a handful of frames that do not fit. Machine learning is good at finding those, once someone has decided what fitting means.",
-      "The other half of the work is the model itself. A method that cannot be checked should not be used to make a scientific claim, so we spend time on evaluation, uncertainty and failure modes before we spend it on results.",
-    ],
-    sections: [
-      {
-        title: "AI for science",
-        body: "Observation data is noisy, unevenly sampled and often unlabelled. We work on detection and classification methods that keep the noise model explicit, so a detection can be traced back to the data that produced it rather than trusted as a score. The transit problem is a good example: a planet crossing its star dims it by a fraction of a percent, and the dip has to be separated from stellar variability, instrument drift and the way the observation was scheduled.",
-      },
-      {
-        title: "Core AI research",
-        body: "We do independent work on machine-learning methods: how models behave outside the distribution they were trained on, how their confidence can be measured rather than asserted, and what evaluation looks like when the ground truth is expensive. This is slow, unglamorous work, and it is the part that decides whether any of the rest can be believed.",
-      },
-    ],
-    dataHeading: "Data and tools we work from",
-    dataNote:
-      "Public archives and open-source tools. Eternal Labs is not affiliated with these organisations, and listing them implies no endorsement.",
-    dataSources: [
-      { name: "MAST, Space Telescope Science Institute", url: "https://mast.stsci.edu" },
-      {
-        name: "NASA Exoplanet Archive",
-        url: "https://exoplanetarchive.ipac.caltech.edu",
-      },
-      { name: "NASA Astrophysics Data System", url: "https://ui.adsabs.harvard.edu" },
-      { name: "arXiv, machine learning", url: "https://arxiv.org/list/cs.LG/recent" },
-      { name: "Astropy", url: "https://www.astropy.org" },
-      { name: "PyTorch", url: "https://pytorch.org" },
-    ],
-    invitation:
-      "If you want to work on methods that hold up under scrutiny, or you have a dataset that deserves a better question, write to us.",
+      "Whether you work on Kepler light curves, Hubble spectra, Martian terrain vision, orbital mechanics, or flight software — come co-build our Space frontier.",
   },
   {
     key: "materials",
     path: "materials",
     name: "Science and Materials Discovery",
-    shortName: "Materials",
-    emphasis: "tertiary",
-    tagline: "Finding what the data is hiding.",
+    shortName: "Science",
+    emphasis: "secondary",
+    roleLabel: "Main Frontier · 02",
+    tagline: "Materials discovery, computation, and the research tools science needs.",
     summary:
-      "Useful materials are usually found long after the physics says they should exist. We search computationally: predicting crystal structures, learning interatomic potentials, and looking for structure in datasets nobody has fully read.",
+      "Every leap in energy, medicine, and spaceflight rests on new matter and better instruments. We combine physics, mathematics, and computation to discover novel materials and build open research tools that accelerate scientific teams worldwide.",
     illustration: "lattice",
+    highlights: ["Materials Discovery", "Crystal Prediction", "Research Tools", "Quantum Potentials"],
     intro: [
-      "Materials discovery has traditionally run on intuition, patience and luck. Computation changes the order of operations: predict, rank, then test. The expensive part stops being the search and becomes deciding which few candidates deserve a laboratory.",
-      "Our work here is computational. We predict structures, approximate quantum-mechanical behaviour closely enough to search a larger space, and look for patterns in public materials data that survive a change of method.",
+      "For centuries, discovering a breakthrough material meant decades of slow trial and fortunate accidents. Physics-grounded computation changes the order: model atomic stability, predict crystal structures, rank the strongest candidates, and guide laboratories straight to what matters.",
+      "Alongside computational materials discovery, we build practical scientific research tools — software for dataset curation, reproducible simulation workflows, and calibration diagnostics — so independent and academic researchers everywhere can do world-class science without institutional gatekeeping.",
     ],
     focus: [
       {
         title: "Crystal structure prediction",
-        body: "Given a composition and a pressure, what will the atoms do? Prediction methods generate candidate structures and rank them by stability, then by whether they could plausibly be made.",
+        body: "Mapping how atoms arrange themselves under extreme temperatures and pressures, ranking promising candidates for clean energy, next-generation electronics, and radiation-hardened aerospace structures.",
       },
       {
         title: "Learned interatomic potentials",
-        body: "Quantum simulation is accurate and slow. Learned potentials approach that accuracy at a fraction of the cost, as long as you know where the approximation stops holding.",
+        body: "Bridging quantum-mechanical accuracy with computational speed so small, passionate teams can simulate complex matter at scales once reserved for national supercomputers.",
       },
       {
-        title: "Structure in scientific datasets",
-        body: "Materials datasets are large, uneven and partly wrong. Finding the pattern that is real, rather than an artefact of how the data was collected, is the research problem.",
+        title: "Open scientific research tools",
+        body: "Building clean, dependable software tools for researchers — from dataset auditing and molecular/crystal screening pipelines to experiment-monitoring utilities like calibration drift forecasting.",
+      },
+      {
+        title: "Truth inside messy scientific data",
+        body: "Public scientific repositories hold treasures buried beneath uneven labels and artefacts. We build transparent cleaning and validation layers so every discovery stands on solid ground.",
       },
     ],
     caveat:
-      "Our materials work is computational. Nothing we publish has been synthesised or experimentally validated by us. Experimental validation will come through laboratory partnerships, and we will state clearly when it has happened, with whom, and what was measured.",
-    dataHeading: "Data and tools we work from",
+      "Our materials work is computational first. We never claim experimental synthesis until a partner laboratory tests a prediction in physical matter — and when that happens, we will credit and celebrate those laboratory partners openly.",
+    dataHeading: "Open science archives we build from",
     dataNote:
-      "Public archives and open-source tools. Eternal Labs is not affiliated with these organisations, and listing them implies no endorsement.",
+      "Public scientific archives and open-source foundations. Eternal Labs is independent and unaffiliated with these organisations.",
     dataSources: [
       { name: "Materials Project", url: "https://materialsproject.org" },
       { name: "Open Quantum Materials Database", url: "https://oqmd.org" },
@@ -135,7 +104,50 @@ export const domains = [
       { name: "Inorganic Crystal Structure Database", url: "https://icsd.products.fiz-karlsruhe.de" },
     ],
     invitation:
-      "If you run a laboratory that can test a prediction, or you work on structure prediction and want a second pair of eyes, we would like to hear from you.",
+      "If you study physics, chemistry, materials science, or math — or build software tools that help scientists see farther — let us discover together.",
+  },
+  {
+    key: "ai-ml",
+    path: "ai-ml",
+    name: "AI and Machine Learning",
+    shortName: "AI & ML",
+    emphasis: "tertiary",
+    roleLabel: "Intelligence Core & Independent Research",
+    tagline: "Applied across Space and Science — and advancing original AI models of our own.",
+    summary:
+      "AI is both the engine we implement across every Space and Science project and an independent research frontier of its own — where we design new models, probe how intelligence learns and forgets, and publish open breakthroughs.",
+    illustration: "light-curve",
+    highlights: ["Space & Science AI", "New Model Research", "Quantization & LoRA", "Rigorous Evaluation"],
+    intro: [
+      "At Eternal Labs, AI plays two vital roles. First, it is the intelligence layer embedded directly inside our Space and Science frontiers — powering exoplanet transit detection on Kepler data, Martian terrain segmentation, orbital conjunction triage in Astral, satellite change detection in Chronos, and learned potentials for materials discovery.",
+      "Second, we conduct independent foundational AI/ML research to create new models, architectures, and evaluation methods from first principles. From studying per-fact quantization damage and LoRA repair to designing domain-grounded neural architectures, our AI team builds original intelligence worthy of scientific truth.",
+    ],
+    sections: [
+      {
+        title: "Implemented across Space & Science",
+        body: "We engineer domain-grounded AI directly into our Space and Science projects: neural-physics triage for crowded orbits, transit models for Kepler and Hubble light curves, vision models for Martian terrain and Earth observation, and surrogate models for crystal and materials discovery. Every model keeps physics and uncertainty in the driver's seat.",
+      },
+      {
+        title: "Independent AI/ML model research",
+        body: "Alongside applied systems, we run original research into machine learning itself — building new model architectures, studying how compressed models retain or lose factual knowledge, and establishing strict evaluation standards. Curious independent researchers can propose hypotheses, train models, and co-author open papers with full credit.",
+      },
+    ],
+    dataHeading: "Open archives & tooling we build from",
+    dataNote:
+      "Public scientific archives and open-source foundations. Eternal Labs is independent and unaffiliated with these organisations.",
+    dataSources: [
+      { name: "arXiv, machine learning", url: "https://arxiv.org/list/cs.LG/recent" },
+      { name: "MAST, Space Telescope Science Institute", url: "https://mast.stsci.edu" },
+      {
+        name: "NASA Exoplanet Archive",
+        url: "https://exoplanetarchive.ipac.caltech.edu",
+      },
+      { name: "NASA Planetary Data System", url: "https://pds.nasa.gov" },
+      { name: "Astropy", url: "https://www.astropy.org" },
+      { name: "PyTorch", url: "https://pytorch.org" },
+    ],
+    invitation:
+      "If you want to build original AI models — both deployed inside Space and Science products and pushed forward as independent ML research — your desk is waiting.",
   },
 ] as const;
 
@@ -154,9 +166,11 @@ export type DomainEntry = {
   readonly name: string;
   readonly shortName: string;
   readonly emphasis: "primary" | "secondary" | "tertiary";
+  readonly roleLabel: string;
   readonly tagline: string;
   readonly summary: string;
   readonly illustration: DomainIllustration;
+  readonly highlights: readonly string[];
   readonly intro: readonly string[];
   readonly focus?: readonly { readonly title: string; readonly body: string }[];
   readonly sections?: readonly { readonly title: string; readonly body: string }[];

@@ -11,7 +11,7 @@ export const team = [
     name: "Pradumna",
     role: "Founder",
     kind: "founder",
-    bio: "An ambitious, highly technical builder who loves solving problems and cares more about the work than the pitch. His interests sit where AI, space and science meet, and Eternal Labs is where he is turning that into a lab.",
+    bio: "Founder of Eternal Labs. A relentless builder whose heart lives where AI, space, and scientific discovery collide. Having proven early prototypes across orbital triage and AI reliability, he is now gathering an intellectual army of young students, researchers, and founders worldwide to build technology that uplifts humanity.",
     domains: ["ai-ml", "space"],
     visibility: "public",
   },

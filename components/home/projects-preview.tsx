@@ -15,16 +15,22 @@ export function ProjectsPreview() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="projects-title" className="h-section">
-              Projects
+              Projects built to become products
             </h2>
-            <p className="mt-4 max-w-[48ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Each project is recorded with its status, what has been tested, and what has not.
-              Nothing is described as finished before it is.
+            <p className="mt-4 max-w-[56ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Every milestone below was built from scratch to prove capability before asking anyone
+              to believe. Inside Eternal Labs, projects like these are future products waiting for
+              co-builders to scale and deploy them together.
             </p>
           </div>
-          <Link href="/projects" className="link text-[0.9375rem]">
-            All projects
-          </Link>
+          <div className="flex flex-wrap gap-6">
+            <Link href="/careers" className="link text-[0.9375rem]">
+              Co-build a project
+            </Link>
+            <Link href="/projects" className="link text-[0.9375rem]">
+              All projects
+            </Link>
+          </div>
         </div>
 
         {projects.length > 0 ? (

@@ -9,17 +9,18 @@ export function MissionSection() {
             <h2 id="mission-title" className="h-section max-w-[14ch]">
               {site.missionHeading}
             </h2>
-            <p className="mt-5 max-w-[34ch] text-[0.9375rem] leading-relaxed text-dust">
-              Four commitments. They describe how the lab works today, not a programme we have
-              already delivered.
+            <p className="mt-5 max-w-[36ch] text-[0.9375rem] leading-relaxed text-dust">
+              Eternal Labs is the parent company where fearless research in Space, Materials, and AI
+              becomes standalone products — built by an open, global family of young minds.
             </p>
           </div>
 
           <div className="lg:col-span-8">
             <div className="grid gap-x-10 sm:grid-cols-2">
-              {site.commitments.map((commitment) => (
+              {site.commitments.map((commitment, index) => (
                 <div key={commitment.title} className="border-t border-twilight/70 py-7">
-                  <h3 className="h-sub text-starlight">{commitment.title}</h3>
+                  <p className="data text-foil/90">{String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="h-sub mt-2 text-starlight">{commitment.title}</h3>
                   <p className="mt-3 max-w-[42ch] text-[0.9375rem] leading-[1.7] text-dust">
                     {commitment.body}
                   </p>

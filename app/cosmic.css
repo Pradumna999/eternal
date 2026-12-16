@@ -1,0 +1,591 @@
+/* ------------------------------------------------------------------ *
+ * Cosmic surfaces.
+ *
+ * Restrained on purpose: faint star-chart geometry, slow orbital motion and
+ * drawn figures. No glow behind text, no floating cards, no neon.
+ * ------------------------------------------------------------------ */
+
+/* Page headers ------------------------------------------------------ */
+.page-cosmos {
+  position: absolute;
+  top: -20rem;
+  right: -13rem;
+  width: min(54rem, 88vw);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.page-cosmos__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--starlight) 6%, transparent);
+  border-radius: 50%;
+}
+
+.page-cosmos__ring--outer {
+  transform: rotate(-24deg) scaleY(0.42);
+  animation: cosmos-turn 180s linear infinite;
+}
+
+.page-cosmos__ring--inner {
+  inset: 17%;
+  border-color: color-mix(in oklab, var(--limb) 16%, transparent);
+  transform: rotate(28deg) scaleY(0.5);
+  animation: cosmos-turn-reverse 140s linear infinite;
+}
+
+.page-cosmos__dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--starlight);
+  opacity: 0.5;
+  animation: cosmos-breathe 9s ease-in-out infinite alternate;
+}
+
+.page-cosmos__dot--a {
+  top: 21%;
+  left: 27%;
+}
+
+.page-cosmos__dot--b {
+  top: 34%;
+  left: 58%;
+  width: 2px;
+  height: 2px;
+  animation-delay: -3s;
+}
+
+.page-cosmos__dot--c {
+  top: 48%;
+  left: 43%;
+  width: 2px;
+  height: 2px;
+  background-color: var(--foil);
+  animation-delay: -5s;
+}
+
+@keyframes cosmos-turn {
+  from {
+    transform: rotate(-24deg) scaleY(0.42);
+  }
+  to {
+    transform: rotate(336deg) scaleY(0.42);
+  }
+}
+
+@keyframes cosmos-turn-reverse {
+  from {
+    transform: rotate(28deg) scaleY(0.5);
+  }
+  to {
+    transform: rotate(-332deg) scaleY(0.5);
+  }
+}
+
+@keyframes cosmos-breathe {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 0.65;
+  }
+}
+
+/* Project figure shell --------------------------------------------- */
+.project-visual {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background:
+    radial-gradient(80% 120% at 76% 0%, color-mix(in oklab, var(--limb) 9%, transparent), transparent 62%),
+    color-mix(in oklab, var(--deep) 62%, transparent);
+  overflow: hidden;
+}
+
+.project-visual__caption {
+  padding: 0.85rem clamp(1rem, 2.4vw, 1.6rem);
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--dust);
+}
+
+/* Orbital figure --------------------------------------------------- */
+.orbital {
+  position: relative;
+  height: clamp(20rem, 38vw, 30rem);
+  overflow: hidden;
+  background:
+    radial-gradient(52% 64% at 22% 44%, color-mix(in oklab, var(--limb) 13%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 80% 18%, color-mix(in oklab, var(--twilight) 45%, transparent), transparent 72%);
+}
+
+.orbital::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 14% 22%, rgba(236, 232, 223, 0.5) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 72% 12%, rgba(236, 232, 223, 0.4) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 86% 62%, rgba(236, 232, 223, 0.35) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 34% 78%, rgba(236, 232, 223, 0.3) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 54% 30%, rgba(236, 232, 223, 0.25) 0 1px, transparent 1.3px);
+  pointer-events: none;
+}
+
+.orbital__globe {
+  position: absolute;
+  left: 9%;
+  top: 22%;
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    #2b3d61 0%,
+    #1a2745 34%,
+    #0d1528 68%,
+    #070a14 100%
+  );
+  box-shadow:
+    inset -22px -16px 44px rgba(0, 0, 0, 0.6),
+    0 0 60px color-mix(in oklab, var(--limb) 18%, transparent);
+  z-index: 1;
+}
+
+.orbital__globe::after {
+  content: "";
+  position: absolute;
+  inset: -2.2%;
+  border: 1px solid color-mix(in oklab, var(--limb) 46%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 26px color-mix(in oklab, var(--limb) 26%, transparent);
+}
+
+.orbital__grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0.55;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 8.2%,
+      color-mix(in oklab, var(--starlight) 10%, transparent) 8.2% calc(8.2% + 1px)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 9.5%,
+      color-mix(in oklab, var(--starlight) 9%, transparent) 9.5% calc(9.5% + 1px)
+    );
+  mask-image: radial-gradient(circle at 46% 42%, #000 38%, transparent 86%);
+}
+
+.orbital__plane {
+  position: absolute;
+  left: 59%;
+  top: 50%;
+  width: 74%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.orbital__plane--a {
+  transform: translate(-50%, -50%) rotateX(74deg) rotateZ(-18deg);
+}
+
+.orbital__plane--b {
+  width: 58%;
+  transform: translate(-50%, -50%) rotateX(66deg) rotateZ(38deg);
+}
+
+.orbital__plane--c {
+  width: 88%;
+  transform: translate(-50%, -50%) rotateX(80deg) rotateZ(8deg);
+  opacity: 0.38;
+}
+
+.orbital__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--limb) 55%, transparent);
+  border-radius: 50%;
+  box-shadow: inset 0 0 30px color-mix(in oklab, var(--limb) 6%, transparent);
+  animation: orbit-spin 46s linear infinite;
+}
+
+.orbital__ring--b {
+  border-color: color-mix(in oklab, var(--starlight) 38%, transparent);
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+
+.orbital__ring--c {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--starlight) 26%, transparent);
+  animation-duration: 78s;
+}
+
+.orbital__sat {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: var(--starlight);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--starlight) 65%, transparent);
+}
+
+.orbital__sat--b {
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  background-color: var(--foil);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--foil) 55%, transparent);
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbital__encounter {
+  position: absolute;
+  left: 62%;
+  top: 30%;
+  display: flex;
+  align-items: center;
+  transform: rotate(14deg);
+  z-index: 3;
+}
+
+.orbital__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--starlight);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--starlight) 16%, transparent);
+  animation: encounter-pulse 5.5s ease-in-out infinite alternate;
+}
+
+.orbital__dot--b {
+  background-color: var(--foil);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--foil) 14%, transparent);
+  animation-delay: -2.6s;
+}
+
+.orbital__miss {
+  width: clamp(3.5rem, 8vw, 6rem);
+  height: 1px;
+  margin-inline: 0.35rem;
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--starlight) 85%, transparent) 0 4px,
+    transparent 4px 7px
+  );
+}
+
+.orbital__tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-14deg);
+  font-family: var(--font-plex);
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+  color: var(--dust);
+  white-space: nowrap;
+}
+
+@keyframes encounter-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.orbital__note {
+  position: absolute;
+  left: clamp(1rem, 2.4vw, 1.6rem);
+  bottom: 0.9rem;
+  font-family: var(--font-plex);
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+  color: color-mix(in oklab, var(--dust) 80%, transparent);
+}
+
+/* Quantization figure ---------------------------------------------- */
+.quant {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+  align-items: stretch;
+  padding: clamp(1.25rem, 3.6vw, 2.75rem);
+}
+
+.quant__panel {
+  border: 1px solid var(--rule);
+  padding: clamp(0.8rem, 1.6vw, 1.25rem);
+  background-color: color-mix(in oklab, var(--void) 40%, transparent);
+}
+
+.quant__label {
+  font-family: var(--font-plex);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--dust);
+}
+
+.quant__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3px, 0.5vw, 6px);
+  margin-block: clamp(0.9rem, 2vw, 1.4rem);
+}
+
+.quant__fact {
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background-color: var(--starlight);
+  opacity: 0.72;
+}
+
+.quant__fact--fragile {
+  opacity: 0.3;
+}
+
+.quant__fact--broken {
+  background-color: transparent;
+  border-color: color-mix(in oklab, var(--foil) 82%, transparent);
+  opacity: 0.9;
+}
+
+.quant__fact--fixed {
+  background-color: var(--limb);
+  border-color: var(--limb);
+  opacity: 1;
+  animation: fact-repair 6s ease-in-out infinite alternate;
+}
+
+@keyframes fact-repair {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.quant__metric {
+  font-family: var(--font-plex);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--dust);
+}
+
+.quant__flow,
+.change__flow {
+  position: relative;
+  align-self: center;
+  height: 1px;
+  margin-inline: 0.65rem;
+  background-color: color-mix(in oklab, var(--starlight) 18%, transparent);
+}
+
+.quant__flow::after,
+.change__flow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid var(--dust);
+  border-right: 1px solid var(--dust);
+  transform: rotate(45deg);
+}
+
+/* Change figure ---------------------------------------------------- */
+.change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+  padding: clamp(1.25rem, 3.6vw, 2.75rem);
+}
+
+.change__frame {
+  border: 1px solid var(--rule);
+  padding: clamp(0.7rem, 1.4vw, 1rem);
+  background-color: color-mix(in oklab, var(--void) 40%, transparent);
+}
+
+.change__label {
+  font-family: var(--font-plex);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: var(--dust);
+  margin-bottom: 0.7rem;
+}
+
+.change__tile {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+  background-color: color-mix(in oklab, var(--deep) 70%, transparent);
+  padding: 2px;
+}
+
+.change__cell {
+  aspect-ratio: 1;
+  background-color: var(--starlight);
+  border: 1px solid transparent;
+}
+
+.change__cell--changed {
+  background-color: var(--foil);
+  opacity: 0.9 !important;
+  animation: change-pulse 4.5s ease-in-out infinite alternate;
+}
+
+.change__cell--masked {
+  background-color: color-mix(in oklab, var(--foil) 55%, transparent);
+  border-color: color-mix(in oklab, var(--foil) 70%, transparent);
+  animation: change-pulse 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes change-pulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* Fallback star field ---------------------------------------------- */
+.sky__fallback {
+  animation: sky-drift 180s ease-in-out infinite alternate;
+}
+
+.sky__stars {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sky__stars--far {
+  animation: star-breathe 16s ease-in-out infinite alternate;
+}
+
+.sky__stars--mid {
+  animation: star-breathe 12s ease-in-out infinite alternate;
+  animation-delay: -4s;
+}
+
+.sky__stars--near {
+  animation: star-breathe 9s ease-in-out infinite alternate;
+  animation-delay: -7s;
+}
+
+@keyframes sky-drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1.1%, -0.7%, 0);
+  }
+}
+
+@keyframes star-breathe {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* Responsive -------------------------------------------------------- */
+@media (max-width: 767px) {
+  .page-cosmos {
+    top: -12rem;
+    right: -11rem;
+    width: 32rem;
+    opacity: 0.5;
+  }
+
+  .orbital {
+    height: 19rem;
+  }
+
+  .orbital__globe {
+    left: 2%;
+    top: 26%;
+    width: 46%;
+  }
+
+  .orbital__plane {
+    left: 67%;
+    width: 88%;
+  }
+
+  .orbital__plane--b {
+    width: 72%;
+  }
+
+  .orbital__encounter {
+    left: 58%;
+    top: 26%;
+  }
+
+  .quant,
+  .change {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .quant__flow,
+  .change__flow {
+    width: 1px;
+    height: 1.35rem;
+    margin: 0.45rem auto;
+    background-color: color-mix(in oklab, var(--starlight) 18%, transparent);
+  }
+
+  .quant__flow::after,
+  .change__flow::after {
+    right: -2.5px;
+    top: auto;
+    bottom: 0;
+    transform: rotate(135deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-cosmos__ring,
+  .page-cosmos__dot,
+  .orbital__ring,
+  .orbital__dot,
+  .quant__fact--fixed,
+  .change__cell--changed,
+  .change__cell--masked,
+  .sky__fallback,
+  .sky__stars {
+    animation: none !important;
+  }
+
+  .page-cosmos__ring--outer {
+    transform: rotate(-24deg) scaleY(0.42);
+  }
+
+  .page-cosmos__ring--inner {
+    transform: rotate(28deg) scaleY(0.5);
+  }
+}

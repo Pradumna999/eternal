@@ -16,15 +16,55 @@ import { absoluteUrl, communityUrl } from "@/lib/site";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   description: site.description,
+  keywords: [
+    "Eternal Labs",
+    "space technology",
+    "Kepler and Hubble astronomy",
+    "exoplanet detection AI",
+    "Martian terrain analysis",
+    "orbital safety software",
+    "materials discovery",
+    "scientific research tools",
+    "independent AI research",
+    "remote science and AI careers",
+  ],
 };
 
-const organisation = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: absoluteUrl("/"),
-  description: site.description,
-  ...(communityUrl ? { sameAs: [communityUrl] } : {}),
+  "@graph": [
+    {
+      "@type": ["Organization", "ResearchOrganization"],
+      "@id": absoluteUrl("/#organization"),
+      name: site.name,
+      url: absoluteUrl("/"),
+      description: site.description,
+      founder: {
+        "@type": "Person",
+        name: "Pradumna",
+      },
+      knowsAbout: [
+        "Space Technology",
+        "Orbital Mechanics & Conjunction Screening",
+        "Kepler & Hubble Space Telescope Data",
+        "Exoplanet Discovery",
+        "Martian Terrain Analysis",
+        "Materials Discovery",
+        "Crystal Structure Prediction",
+        "Scientific Research Tools",
+        "Artificial Intelligence & Machine Learning",
+      ],
+      ...(communityUrl ? { sameAs: [communityUrl] } : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      name: site.name,
+      url: absoluteUrl("/"),
+      description: site.description,
+      publisher: { "@id": absoluteUrl("/#organization") },
+    },
+  ],
 };
 
 export default function HomePage() {
@@ -32,7 +72,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Sky />
       <AscentScroll />

@@ -34,9 +34,17 @@ const farStars = buildStars(150, 20261, 0.55);
 const midStars = buildStars(70, 40263, 0.8);
 const nearStars = buildStars(22, 80264, 1.15);
 
-function StarGroup({ stars, opacity }: { stars: Star[]; opacity: number }) {
+function StarGroup({
+  stars,
+  opacity,
+  className,
+}: {
+  stars: Star[];
+  opacity: number;
+  className: string;
+}) {
   return (
-    <g fill="#ece8df" opacity={opacity}>
+    <g fill="#ece8df" opacity={opacity} className={className}>
       {stars.map((star, index) => (
         <circle
           key={`${star.x}-${star.y}-${index}`}
@@ -60,9 +68,9 @@ export function StarField() {
         preserveAspectRatio="xMidYMid slice"
         className="h-full w-full"
       >
-        <StarGroup stars={farStars} opacity={0.7} />
-        <StarGroup stars={midStars} opacity={0.9} />
-        <StarGroup stars={nearStars} opacity={1} />
+        <StarGroup stars={farStars} opacity={0.7} className="sky__stars sky__stars--far" />
+        <StarGroup stars={midStars} opacity={0.9} className="sky__stars sky__stars--mid" />
+        <StarGroup stars={nearStars} opacity={1} className="sky__stars sky__stars--near" />
       </svg>
     </div>
   );

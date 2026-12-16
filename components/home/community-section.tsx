@@ -10,15 +10,16 @@ export function CommunitySection() {
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 id="community-title" className="h-section max-w-[12ch]">
-              Take part.
+            <h2 id="community-title" className="h-section max-w-[14ch]">
+              No mind left isolated.
             </h2>
-            <p className="mt-5 max-w-[40ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Eternal Labs is an open lab rather than a membership tier. You can start with a
-              problem, a dataset or a question, and work where people will read what you write.
+            <p className="mt-5 max-w-[42ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Too many brilliant thinkers work in isolation without peers who share their fire.
+              Eternal Labs gathers disconnected students, researchers, and builders across every
+              continent into one warm, global sanctuary.
             </p>
             <Link href="/community" className="link mt-6 inline-block text-[0.9375rem]">
-              How collaboration works
+              Enter our global community
             </Link>
           </div>
 

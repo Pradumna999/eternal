@@ -38,7 +38,7 @@ export function JoinSection() {
             </p>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-7 lg:col-start-6">
             <ContactForm />
           </div>
         </div>

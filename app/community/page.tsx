@@ -12,12 +12,24 @@ import { communityUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Community",
   description:
-    "How collaboration works at Eternal Labs: open problems, working groups, online sessions and science events. Join as a young researcher or a curious collaborator.",
+    "Eternal Labs unites disconnected intellectuals, young students, and independent researchers across borders into one warm, global collaborative environment for Space, Science, and AI.",
+  keywords: [
+    "Eternal Labs community",
+    "global student researchers",
+    "open space and AI collaboration",
+    "science working groups",
+    "independent researcher community",
+  ],
   alternates: { canonical: "/community" },
   openGraph: {
     title: "Community — Eternal Labs",
-    description: "Open problems, working groups and online sessions.",
+    description: "Uniting disconnected minds across borders to build for humanity.",
     url: "/community",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Community — Eternal Labs",
+    description: "Global collaboration across Space, Science, and AI.",
   },
 };
 
@@ -25,12 +37,12 @@ export default function CommunityPage() {
   return (
     <>
       <PageHeader
-        title="Community"
-        lede="A global lab needs people in every time zone. Here is how you can take part today, whether you have an afternoon or a year."
+        title="No brilliant mind should build in the dark alone."
+        lede="Genius lives in every city, campus, and time zone — often disconnected and waiting for peers who care just as deeply. Eternal Labs is our shared home to connect, collaborate, and create wonders together."
         aside={
           <p>
-            There is no application and no fee. Start by reading a project, then say what you can
-            do.
+            No paywalls, no gatekeeping, and no elitist doors. Bring curiosity, kindness, and hunger
+            to solve what matters.
           </p>
         }
       />
@@ -157,11 +169,12 @@ export default function CommunityPage() {
               <EmptyState
                 action={
                   <Link href="/contact" className="link text-[0.9375rem]">
-                    Ask to be told
+                    Be the first to know
                   </Link>
                 }
               >
-                Our first event will be announced here. Join to be told first.
+                Our inaugural global science and build gathering is coming soon — join our circle so
+                you do not miss the room when the doors open.
               </EmptyState>
             )}
           </div>

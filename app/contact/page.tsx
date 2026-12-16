@@ -5,14 +5,26 @@ import { PageHeader } from "@/components/site/page-header";
 import { communityUrl, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact & Apply",
   description:
-    "Introduce yourself to Eternal Labs: your name, your skills, a short introduction, and one thing that is fun or unexpected about you.",
+    "Apply or introduce yourself to Eternal Labs — share your background, domains (Space, Science & Materials, AI), skills, hobbies, and optional PDF/DOCX resume directly with our team.",
+  keywords: [
+    "Apply to Eternal Labs",
+    "Contact Eternal Labs",
+    "space technology startup application",
+    "AI research application",
+    "STEM student collaboration",
+  ],
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact — Eternal Labs",
-    description: "Tell us who you are and what you can do.",
+    title: "Contact & Apply — Eternal Labs",
+    description: "Take your seat in Eternal Labs. One click sends everything directly to our team.",
     url: "/contact",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact & Apply — Eternal Labs",
+    description: "Introduce yourself and apply to co-build Space, Science, and AI at Eternal Labs.",
   },
 };
 
@@ -20,23 +32,23 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        title="Introduce yourself."
-        lede="Tell us who you are, what you can do, and one thing that is fun or unexpected about you. Every introduction reaches a person."
+        title="Come build something eternal."
+        lede="Tell us who you are, what you love building or exploring, and one unexpected spark about yourself. Every single note is read by a real person."
         aside={
           <p>
-            For a specific role, name it in the introduction. For a paper or dataset, send the link.
-            Do not send anything confidential.
+            Applying for a role or wanting to co-build a project? Name it in your introduction, or
+            share links to anything you have created.
           </p>
         }
       />
 
       <section className="container-page py-[clamp(2.5rem,5vw,4rem)]">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <ContactForm submitLabel="Send introduction" />
+          <div className="lg:col-span-8">
+            <ContactForm submitLabel="Send application & introduction" />
           </div>
 
-          <aside className="lg:col-span-4 lg:col-start-9" aria-labelledby="contact-details">
+          <aside className="lg:col-span-3 lg:col-start-10" aria-labelledby="contact-details">
             <h2 id="contact-details" className="meta text-starlight/80">
               Direct
             </h2>
@@ -82,7 +94,8 @@ export default function ContactPage() {
               <li>
                 <span className="block text-dust">What happens next</span>
                 <span className="text-starlight/85">
-                  A person reads it. If there is a fit, you get a reply from that person.
+                  No automated rejections. A human reads your note, and if our sparks align, we
+                  reply directly to start building together.
                 </span>
               </li>
             </ul>

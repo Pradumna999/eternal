@@ -8,12 +8,47 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { domains, getDomainByPath } from "@/content/domains";
 import { getOpenProblems, getProjectsInDomain, projectsVisible } from "@/lib/content";
 import type { Project } from "@/lib/content/schema";
+import { absoluteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return domains.map((domain) => ({ domain: domain.path }));
 }
+
+const domainKeywords: Record<string, string[]> = {
+  space: [
+    "space technology",
+    "Kepler exoplanet data",
+    "Hubble Space Telescope archives",
+    "exoplanet discovery AI",
+    "Martian terrain analysis",
+    "Mars imagery models",
+    "orbital conjunction screening",
+    "satellite close approach prediction",
+    "Earth observation change detection",
+    "space software Eternal Labs",
+  ],
+  materials: [
+    "materials discovery AI",
+    "computational materials science",
+    "crystal structure prediction",
+    "learned interatomic potentials",
+    "scientific research tools",
+    "open science software",
+    "physics and chemistry computation",
+    "Materials Project NOMAD",
+  ],
+  "ai-ml": [
+    "AI and machine learning research",
+    "independent AI research lab",
+    "AI for space and science",
+    "custom ML models",
+    "quantization and LoRA repair",
+    "scientific machine learning",
+    "model reliability and evaluation",
+  ],
+};
 
 export async function generateMetadata({
   params,
@@ -27,11 +62,17 @@ export async function generateMetadata({
   return {
     title: domain.name,
     description: `${domain.tagline} ${domain.summary}`,
+    keywords: [domain.name, ...domain.highlights, ...(domainKeywords[domain.key] ?? [])],
     alternates: { canonical: `/${domain.path}` },
     openGraph: {
       title: `${domain.name} — Eternal Labs`,
-      description: domain.tagline,
+      description: `${domain.tagline} ${domain.summary}`,
       url: `/${domain.path}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${domain.name} — Eternal Labs`,
+      description: domain.tagline,
     },
   };
 }
@@ -74,19 +115,52 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
   const openProblems = getOpenProblems(domain.key);
   const totalVisible = projectsVisible.filter((project) => project.domain === domain.key).length;
 
+  const domainJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${domain.name} — Eternal Labs`,
+    description: domain.summary,
+    url: absoluteUrl(`/${domain.path}`),
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: domain.name, item: absoluteUrl(`/${domain.path}`) },
+      ],
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(domainJsonLd) }}
+      />
       <PageHeader
         title={domain.name}
         lede={domain.tagline}
         aside={
-          <p>
-            {totalVisible > 0
-              ? `${totalVisible} ${totalVisible === 1 ? "project" : "projects"} listed, with status and limitations.`
-              : "No public projects yet. The first one will be posted here with its status and its limitations."}
-          </p>
+          <div className="space-y-3">
+            <p className="data text-foil/90 uppercase">{domain.roleLabel}</p>
+            <p>
+              {totalVisible > 0
+                ? `${totalVisible} ${totalVisible === 1 ? "project" : "projects"} listed, with status and limitations.`
+                : "No public projects yet. The first one will be posted here with its status and its limitations."}
+            </p>
+          </div>
         }
-      />
+      >
+        <ul className="mt-7 flex flex-wrap gap-2" aria-label="Domain capabilities">
+          {domain.highlights.map((item) => (
+            <li
+              key={item}
+              className="border border-twilight/80 bg-deep/65 px-2.5 py-1 font-mono text-[0.75rem] text-starlight/85"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </PageHeader>
 
       <section className="container-page pt-[clamp(2.5rem,5vw,4rem)]">
         <DomainIllustration name={domain.illustration} className="max-w-[940px]" />
@@ -278,17 +352,17 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
       <section className="section--tight border-t border-twilight/70 bg-deep/55">
         <div className="container-page grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <h2 className="h-section max-w-[16ch]">Work on this with us.</h2>
+            <h2 className="h-section max-w-[16ch]">Co-build this frontier with us.</h2>
             <p className="mt-4 max-w-[54ch] text-[0.9375rem] leading-[1.7] text-dust">
               {domain.invitation}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Link href="/contact" className="btn btn--primary">
-              Get in touch
+            <Link href="/careers" className="btn btn--primary">
+              Explore open roles
             </Link>
-            <Link href="/community" className="btn btn--quiet">
-              Join the community
+            <Link href="/contact" className="btn btn--quiet">
+              Introduce yourself
             </Link>
           </div>
         </div>
