@@ -1,60 +1,88 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { careersOpen } from "@/lib/content";
 import type { CareerRole } from "@/lib/content/schema";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Careers",
+  title: {
+    absolute: "Space, Science & AI Careers for Youth — Eternal Labs",
+  },
   description:
-    "Join Eternal Labs — remote global roles for CS, ECE, Aerospace, Physics, B.Tech, B.Sc, Master's, PhD, BBA, MBA, MCA, ex-student founders, CTOs, and independent researchers building Space, Science, Materials & AI products.",
+    "Apply to Eternal Labs across 18 roles: CTO, AI/ML, Aerospace, Full Stack, Physics/Math, Analysts, Testers, Social Media & Student Pathways. Join today.",
   keywords: [
     "Eternal Labs careers",
-    "space technology jobs",
-    "aerospace engineering remote jobs",
-    "AI ML research engineer",
-    "materials discovery researcher",
-    "student research fellowship",
-    "independent AI researcher",
-    "BTech BSc MSc PhD tech jobs",
-    "BBA MBA MCA startup strategy roles",
-    "ex student founder fellowship",
-    "CTO startup opportunity",
-    "remote science jobs",
+    "CTO Space AI startup",
+    "AI ML Researcher",
+    "Aerospace Engineer remote",
+    "AI ML Engineer",
+    "Full Stack Developer website",
+    "Physics Mathematics Quantum Physics student research",
+    "Software Engineer",
+    "Research Analyst Product Analyst",
+    "QA Testers",
+    "Materials Researcher",
+    "Project Heads",
+    "Community Builders Event Host Social Media",
+    "School and Fresher College Student Research",
+    "Commerce Science Arts Humanities Equal Opportunity",
   ],
   alternates: { canonical: "/careers" },
   openGraph: {
     title: "Careers — Eternal Labs",
     description:
-      "I cannot build this empire alone. Join our global team across Space, Science & Materials, AI Research, and Growth.",
+      "Built for the next generation of young innovative minds — welcoming school, college, working professionals, and independent innovators across 18 specialized roles.",
     url: "/careers",
   },
   twitter: {
     card: "summary_large_image",
     title: "Careers — Eternal Labs",
     description:
-      "Open remote roles for engineers, scientists, independent researchers, strategists, and ex-founders in Space, Science, and AI.",
+      "Structured roles across Leadership, Science & Research, Engineering, Analytics, Community, and Equal-Opportunity Student Pathways.",
   },
 };
 
-const talentPillars = [
+const operatingPrinciples = [
   {
-    headline: "Your degree isn't your ceiling.",
-    body: "Whether you are in B.Tech, B.Sc, M.Sc, MCA, BBA, MBA, PhD, or self-taught at 2 a.m. — we measure you by curiosity, heart, and what you build with us.",
+    headline: "Built for young innovative minds.",
+    body: "The next generation carries the imagination to reframe problems older institutions treat as settled. We give young thinkers real responsibility early — not passive observation.",
   },
   {
-    headline: "Work alongside the founder. Ship to the world.",
-    body: "No fetching coffee or watching from the sidelines. You co-build real Space, Materials, and AI projects directly with us and take them all the way to deployment.",
+    headline: "Core Team projects, clear role alignment.",
+    body: "Projects are defined and guided by our Core Team, and every contributor is assigned to a structured role matched to their title — ensuring focus, mentorship, and shared accountability.",
   },
   {
-    headline: "Every contribution carries your name.",
-    body: "Young builders deserve visible authorship. Every line of code, paper, architecture, and market breakthrough is permanently credited to the people who made it real.",
+    headline: "Every stage of life is welcome.",
+    body: "Whether you are in high school, a fresher in college, a graduate scholar, a working professional, or an independent innovator — your commitment and craft define your place here.",
   },
   {
-    headline: "An original parent home. Products inside.",
-    body: "Eternal Labs is an original parent venture where every project — from cosmic and orbital software to materials tools and AI models — can grow into its own standalone product.",
+    headline: "Equal opportunity & permanent credit.",
+    body: "Science, Engineering, Commerce, Arts, and Humanities each hold essential weight. Every paper, line of code, analysis, and creative contribution carries the names of those who built it.",
+  },
+];
+
+const studentStreams = [
+  {
+    stream: "Commerce Students",
+    slug: "commerce-students-pathway",
+    headline: "Business potential & engineering support",
+    body: "Study the real-world commercial and societal potential of Eternal Labs' technologies, conduct market comparisons, and directly assist engineers with planning, documentation, and operations.",
+  },
+  {
+    stream: "Science Students",
+    slug: "science-students-pathway",
+    headline: "Research, publish & launch independent projects",
+    body: "Conduct serious research across physics, mathematics, astronomy, materials, or AI — publish co-authored or independent findings under Eternal Labs, and launch your own scientific initiatives.",
+  },
+  {
+    stream: "Arts & Humanities Students",
+    slug: "arts-humanities-students-pathway",
+    headline: "Creative ideas, design & human perspective",
+    body: "Shape visual design, creative concepts, ethics, and public storytelling — ensuring our scientific breakthroughs speak to human dignity, culture, and imagination.",
   },
 ];
 
@@ -67,37 +95,44 @@ const trackMeta: {
   {
     key: "leadership",
     anchor: "leadership",
-    headline: "Founding Leadership",
+    headline: "Executive & Project Leadership",
     subline:
-      "For technical architects, ex-student founders, and ex-R&D / space leaders ready to co-command the mission.",
-  },
-  {
-    key: "engineering",
-    anchor: "engineering",
-    headline: "Engineering, Space & Cosmic Systems",
-    subline:
-      "For CS, ECE, Aerospace, B.Tech, M.Tech, MCA, and ex-space company builders working on orbital systems, Kepler/Hubble data, Martian terrain, and deployed products.",
+      "Technical architects and Project Heads guiding Core Team initiatives and mentoring cross-disciplinary teams.",
   },
   {
     key: "research",
     anchor: "research",
-    headline: "Frontier Science, Materials & Independent AI Research",
+    headline: "Science & Frontier Research",
     subline:
-      "For Physics, Chemistry, Math, B.Sc, Master's, PhD & self-driven researchers advancing materials discovery, research tools, and original AI models.",
+      "AI/ML Researchers, Materials Researchers, and Science Students & Graduates in Physics, Mathematics, and Quantum Physics.",
   },
   {
-    key: "growth",
-    anchor: "growth",
-    headline: "Business, Market Intelligence & Global Awareness",
+    key: "engineering",
+    anchor: "engineering",
+    headline: "Engineering, Web & Quality Verification",
     subline:
-      "For BBA, MBA, MCA, economics, and strategic communicators comparing markets for our products and awakening the world to our vision.",
+      "Aerospace Engineers, AI/ML Engineers, Full Stack Website Developers, Software Engineers, and Testers turning research into reliable systems.",
   },
   {
-    key: "open-call",
-    anchor: "open-call",
-    headline: "Ex-Founders & Wildcard Builders",
+    key: "analytics",
+    anchor: "analytics",
+    headline: "Research & Product Intelligence",
     subline:
-      "For former student founders, polymaths, and anyone deeply drawn to Space, Science, and AI whose talent refuses a single box.",
+      "Research Analysts and Product Analysts connecting scientific literature, market truth, and real user needs.",
+  },
+  {
+    key: "community",
+    anchor: "community",
+    headline: "Community, Events & Social Media",
+    subline:
+      "Community Builders, Event Hosts, and our Social Media Head & Team uniting global minds and sharing real milestones.",
+  },
+  {
+    key: "students",
+    anchor: "students",
+    headline: "School & Fresher College Pathways (Equal Opportunity)",
+    subline:
+      "Dedicated pathways for Commerce, Science, and Arts & Humanities students stepping into frontier science and engineering early.",
   },
 ];
 
@@ -132,11 +167,11 @@ function RoleCard({ role }: { role: CareerRole }) {
         </ul>
       ) : null}
 
-      <p className="mt-4 max-w-[60ch] text-[1rem] leading-[1.7] text-starlight/85">{role.summary}</p>
+      <p className="mt-4 max-w-[62ch] text-[1rem] leading-[1.7] text-starlight/85">{role.summary}</p>
 
       <div className="mt-6 grid gap-8 sm:grid-cols-2">
         <div>
-          <h5 className="meta text-starlight/80">What you will co-build</h5>
+          <h5 className="meta text-starlight/80">Role &amp; Responsibilities</h5>
           <ul className="mt-3 flex flex-col gap-2.5">
             {role.responsibilities.map((item) => (
               <li key={item} className="max-w-[44ch] text-[0.9375rem] leading-[1.65] text-dust">
@@ -146,7 +181,7 @@ function RoleCard({ role }: { role: CareerRole }) {
           </ul>
         </div>
         <div>
-          <h5 className="meta text-starlight/80">Who thrives here</h5>
+          <h5 className="meta text-starlight/80">Expectations</h5>
           <ul className="mt-3 flex flex-col gap-2.5">
             {role.requirements.map((item) => (
               <li key={item} className="max-w-[44ch] text-[0.9375rem] leading-[1.65] text-dust">
@@ -162,15 +197,41 @@ function RoleCard({ role }: { role: CareerRole }) {
           href={`/contact?role=${encodeURIComponent(role.title)}`}
           className="link inline-block text-[0.9375rem]"
         >
-          Step into this role
+          Apply for {role.title} &rarr;
         </Link>
-        <Link href="/projects" className="text-[0.875rem] text-dust transition-colors hover:text-starlight">
-          See the milestone projects you&apos;ll build on
+        <Link
+          href="/projects"
+          className="text-[0.875rem] text-dust transition-colors hover:text-starlight"
+        >
+          Explore Core Team projects
         </Link>
       </div>
     </article>
   );
 }
+
+const careersFaqs: readonly FaqItem[] = [
+  {
+    question: "Who is eligible to apply for roles at Eternal Labs?",
+    answer:
+      "Everyone is welcome — including high school students, fresher college students (across Science, Commerce, and Arts & Humanities), university graduates, working professionals, and independent innovators worldwide.",
+  },
+  {
+    question: "How are projects and responsibilities assigned?",
+    answer:
+      "Projects are initiated and directed by our Core Team, and contributors are assigned structured responsibilities matched directly to their title (such as Aerospace Engineer, AI/ML Researcher, Full Stack Developer, Research Analyst, Tester, or Student Researcher).",
+  },
+  {
+    question: "What equal opportunities exist for school and fresher college students?",
+    answer:
+      "Commerce students assist with business potential and support engineers; Science students conduct research, publish work, and launch independent projects; and Arts & Humanities students contribute creative ideas, design, and storytelling.",
+  },
+  {
+    question: "Is a resume mandatory when applying to Eternal Labs?",
+    answer:
+      "No. You can upload a PDF or DOCX resume as an optional bonus, or simply introduce yourself with your skills, interests, hobbies, and what you want to build. Every submission goes directly to our team inbox.",
+  },
+];
 
 export default function CareersPage() {
   const groupedTracks = trackMeta
@@ -185,8 +246,10 @@ export default function CareersPage() {
     "@graph": careersOpen.map((role) => ({
       "@type": "JobPosting",
       title: role.title,
-      description: `${role.summary} Responsibilities: ${role.responsibilities.join(" ")}`,
-      employmentType: role.commitment.toUpperCase().includes("PART-TIME") ? "PART_TIME" : "FULL_TIME",
+      description: `${role.summary} Role & Responsibilities: ${role.responsibilities.join(" ")}`,
+      employmentType: role.commitment.toUpperCase().includes("PART-TIME")
+        ? "PART_TIME"
+        : "FULL_TIME",
       jobLocationType: "TELECOMMUTE",
       hiringOrganization: {
         "@type": "Organization",
@@ -197,6 +260,10 @@ export default function CareersPage() {
       industry: role.area,
     })),
   };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Careers", path: "/careers" },
+  ]);
 
   return (
     <>
@@ -204,29 +271,40 @@ export default function CareersPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jobsJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <PageHeader
-        title="Don't just study the future. Co-author it."
-        lede="I alone cannot build this empire. Eternal Labs is assembling a global intellectual army of young students, researchers, ex-founders, engineers, and strategists to collaborate across borders, deploy real products, and uplift humanity."
+        title="Where the next generation steps into real discovery."
+        lede="Eternal Labs is built for young innovative minds — because tomorrow's breakthroughs belong to those bold enough to question today. Everyone is welcome: school students, fresher college students, working professionals, and independent innovators."
         aside={
-          <p>
-            No cold HR portals. No invisible labour. Every person who builds here gets full credit,
-            mentorship, and extraordinary peers from around the world.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Projects are directed by our Core Team, and every member is assigned a clear role
+              matched to their title — with full attribution for every contribution.
+            </p>
+            <p className="data">
+              Last updated: <time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time>
+            </p>
+          </div>
         }
       >
         <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-twilight/70 pt-6 sm:grid-cols-3">
           <div>
-            <dt className="meta">Open roles</dt>
+            <dt className="meta">Structured roles</dt>
             <dd className="mt-1 font-mono text-[1.125rem] text-starlight">
-              {careersOpen.length} tracks
+              {careersOpen.length} positions
             </dd>
           </div>
           <div>
-            <dt className="meta">Collaboration</dt>
-            <dd className="mt-1 font-mono text-[1.125rem] text-starlight">Global · Remote</dd>
+            <dt className="meta">Open to</dt>
+            <dd className="mt-1 font-mono text-[1.125rem] text-starlight">
+              School · College · Pros
+            </dd>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <dt className="meta">Authorship</dt>
+            <dt className="meta">Recognition</dt>
             <dd className="mt-1 font-mono text-[1.125rem] text-foil">100% credited</dd>
           </div>
         </dl>
@@ -236,15 +314,15 @@ export default function CareersPage() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="why-eternal" className="h-section max-w-[14ch]">
-              A home for restless minds.
+              How work is structured here.
             </h2>
             <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Too many brilliant people sit disconnected in different cities, waiting for a real
-              mission. This is where we find each other.
+              Purposeful ambition paired with clarity: our Core Team defines each mission, assigns
+              structured roles, and ensures every voice contributes meaningfully.
             </p>
           </div>
           <div className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
-            {talentPillars.map((pillar) => (
+            {operatingPrinciples.map((pillar) => (
               <div key={pillar.headline} className="border-t border-twilight/70 py-6">
                 <h3 className="h-sub text-starlight">{pillar.headline}</h3>
                 <p className="mt-2.5 max-w-[44ch] text-[0.9375rem] leading-[1.7] text-dust">
@@ -257,7 +335,47 @@ export default function CareersPage() {
       </section>
 
       <section
-        className="section border-t border-twilight/70 bg-deep/40"
+        className="section border-t border-twilight/70 bg-deep/55"
+        aria-labelledby="equal-opportunity"
+      >
+        <div className="container-page">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="data text-foil/95 uppercase">Equal Opportunity Program</p>
+              <h2 id="equal-opportunity" className="h-section mt-3 max-w-[18ch]">
+                For school &amp; fresher college students.
+              </h2>
+            </div>
+            <p className="max-w-[54ch] text-[0.9375rem] leading-[1.7] text-dust lg:col-span-6">
+              Talent does not wait for graduation. Whether your strength lies in Science, Commerce,
+              or Arts &amp; Humanities, Eternal Labs gives young minds an equal seat at the table.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {studentStreams.map((item) => (
+              <article
+                key={item.stream}
+                className="flex flex-col justify-between border border-twilight/80 bg-void/50 p-6"
+              >
+                <div>
+                  <p className="data text-foil/95 uppercase">{item.stream}</p>
+                  <h3 className="h-sub mt-2.5 text-starlight">{item.headline}</h3>
+                  <p className="mt-3 text-[0.9375rem] leading-[1.7] text-dust">{item.body}</p>
+                </div>
+                <div className="mt-6 border-t border-twilight/60 pt-4">
+                  <a href={`#${item.slug}`} className="link text-[0.875rem]">
+                    View role expectations &rarr;
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="section border-t border-twilight/70 bg-deep/30"
         aria-labelledby="open-roles"
       >
         <div className="container-page">
@@ -265,22 +383,26 @@ export default function CareersPage() {
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
                 <h2 id="open-roles" className="h-section">
-                  Open positions
+                  All open roles
                 </h2>
                 <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-[1.7] text-dust">
-                  Global, remote, and deeply collaborative. Roles across STEM engineering, pure
-                  science, independent research, business strategy, and founding leadership.
+                  Global, remote, and structured around real Core Team initiatives across Space,
+                  Science, AI, Analytics, Community, and Student Pathways.
                 </p>
                 <p className="mt-4 max-w-[34ch] border-l border-foil/40 pl-4 text-[0.9375rem] leading-[1.7] text-starlight/85">
-                  Already proven in public: explore{" "}
+                  Inspect active initiatives like{" "}
                   <Link href="/projects/astral" className="link">
                     Astral
-                  </Link>{" "}
-                  and{" "}
+                  </Link>
+                  ,{" "}
+                  <Link href="/projects/chronos" className="link">
+                    Chronos
+                  </Link>
+                  , and{" "}
                   <Link href="/projects/lora-repair" className="link">
                     LoRA Repair
                   </Link>{" "}
-                  to see the standard of work you will scale alongside us.
+                  before introducing yourself.
                 </p>
 
                 {groupedTracks.length > 0 ? (
@@ -329,8 +451,8 @@ export default function CareersPage() {
                     </Link>
                   }
                 >
-                  Even when no formal listing matches, our doors are never closed to curious,
-                  passionate minds. Write to us with what you want to build.
+                  Our doors remain open to curious minds. Write to us with your discipline and what
+                  you wish to build.
                 </EmptyState>
               )}
             </div>
@@ -338,30 +460,36 @@ export default function CareersPage() {
         </div>
       </section>
 
+      <FaqSection
+        id="careers-faq"
+        heading="Careers & pathways FAQ."
+        items={careersFaqs}
+        surface="plain"
+      />
+
       <section className="section border-t border-twilight/70 bg-deep/65" aria-labelledby="apply">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="apply" className="h-section max-w-[14ch]">
-              Come as you are. Build what lasts.
+              Bring curiosity. Earn your place.
             </h2>
           </div>
           <div className="space-y-5 lg:col-span-8">
             <p className="max-w-[60ch] text-[1.0625rem] leading-[1.72] text-starlight/85">
-              You do not need a glossy resume or connections at a famous institution. Send your
-              name, what excites you most, what you bring — whether that is code, physics, orbital
-              math, market insight, or sheer relentless energy — and one unexpected spark about who
-              you are.
+              School students, fresher college students, working professionals, and independent
+              innovators all apply through the same human-first introduction. Tell us your chosen
+              role, your domains, your skills, and what drives you.
             </p>
             <p className="max-w-[60ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Every single note is read by a real human being who wants to discover the next great
-              collaborator. If your heart resonates with Space, Science, and AI, let us talk.
+              Every introduction is reviewed personally by our team — never discarded by an
+              automated filter.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link href="/contact" className="btn btn--primary">
                 Send your introduction
               </Link>
               <Link href="/projects" className="btn btn--quiet">
-                Inspect our milestones
+                Explore active projects
               </Link>
             </div>
           </div>

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getFontBytes } from "@/app/fonts/font-data";
 import { site } from "@/content/site";
 
-export const alt = "Eternal Labs — our future is bigger than one planet";
+export const alt = "Eternal Labs — Space, Science, and AI with the Next Generation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

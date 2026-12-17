@@ -12,11 +12,12 @@ export function TeamSection() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="team-title" className="h-section">
-              The founding constellation
+              Leadership &amp; Collaborators
             </h2>
-            <p className="mt-4 max-w-[54ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Built for young, ambitious students, researchers, and ex-founders who want to learn,
-              collaborate across borders, and deploy breakthroughs with full, permanent credit.
+            <p className="mt-4 max-w-[56ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Our Core Team sets project direction and assigns structured roles across engineering,
+              science, analytics, community, and design — uniting school, college, professional,
+              and independent talent with visible authorship.
             </p>
           </div>
           <div className="flex flex-wrap gap-6">
@@ -57,8 +58,9 @@ export function TeamSection() {
         ) : (
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <p className="text-[0.9375rem] leading-[1.7] text-dust sm:col-span-1">
-              From CS, ECE, Aerospace, Physics, and PhD researchers to BBA/MBA/MCA strategists and
-              ex-founders — every contributor who builds alongside us is credited here.
+              From CTOs, Aerospace, AI/ML, Software, and Materials Researchers to Physics &amp; Math
+              scholars, Analysts, Testers, Community &amp; Social Media teams, and Student Pathways —
+              every contributor is named here.
             </p>
             <JoinTile className="sm:col-span-1 lg:col-start-3" />
           </div>

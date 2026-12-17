@@ -2,42 +2,66 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageHeader } from "@/components/site/page-header";
-import { communityUrl, contactEmail } from "@/lib/site";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
+import { absoluteUrl, communityUrl, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact & Apply",
+  title: {
+    absolute: "Apply & Collaborate with Eternal Labs — Contact Us",
+  },
   description:
-    "Apply or introduce yourself to Eternal Labs — share your background, domains (Space, Science & Materials, AI), skills, hobbies, and optional PDF/DOCX resume directly with our team.",
+    "Apply to Eternal Labs or introduce yourself to founder Pradumna Singh. Choose your Space, Science, or AI role and upload an optional resume in one click.",
   keywords: [
     "Apply to Eternal Labs",
     "Contact Eternal Labs",
+    "Pradumna Singh contact",
     "space technology startup application",
     "AI research application",
     "STEM student collaboration",
   ],
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact & Apply — Eternal Labs",
+    title: "Apply & Collaborate with Eternal Labs — Contact Us",
     description: "Take your seat in Eternal Labs. One click sends everything directly to our team.",
     url: "/contact",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact & Apply — Eternal Labs",
+    title: "Apply & Collaborate with Eternal Labs — Contact Us",
     description: "Introduce yourself and apply to co-build Space, Science, and AI at Eternal Labs.",
   },
 };
 
 export default function ContactPage() {
+  const contactJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Apply & Collaborate with Eternal Labs",
+    url: absoluteUrl("/contact"),
+    dateModified: SITE_LAST_UPDATED,
+  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <PageHeader
-        title="Come build something eternal."
-        lede="Tell us who you are, what you love building or exploring, and one unexpected spark about yourself. Every single note is read by a real person."
+        title="Take your seat in Eternal Labs."
+        lede="School student, college fresher, working professional, or independent innovator — tell us who you are, which role speaks to your strengths, and what you hope to build for humanity."
         aside={
           <p>
-            Applying for a role or wanting to co-build a project? Name it in your introduction, or
-            share links to anything you have created.
+            Projects are directed by our Core Team and matched to your chosen role. Every note is
+            read personally by our team.
           </p>
         }
       />

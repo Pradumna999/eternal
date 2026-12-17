@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DomainIllustration } from "@/components/domains/illustrations";
 import { ProjectRow } from "@/components/projects/project-row";
+import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { domains, getDomainByPath } from "@/content/domains";
 import { getOpenProblems, getProjectsInDomain, projectsVisible } from "@/lib/content";
 import type { Project } from "@/lib/content/schema";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -16,38 +18,88 @@ export function generateStaticParams() {
   return domains.map((domain) => ({ domain: domain.path }));
 }
 
-const domainKeywords: Record<string, string[]> = {
-  space: [
-    "space technology",
-    "Kepler exoplanet data",
-    "Hubble Space Telescope archives",
-    "exoplanet discovery AI",
-    "Martian terrain analysis",
-    "Mars imagery models",
-    "orbital conjunction screening",
-    "satellite close approach prediction",
-    "Earth observation change detection",
-    "space software Eternal Labs",
-  ],
-  materials: [
-    "materials discovery AI",
-    "computational materials science",
-    "crystal structure prediction",
-    "learned interatomic potentials",
-    "scientific research tools",
-    "open science software",
-    "physics and chemistry computation",
-    "Materials Project NOMAD",
-  ],
-  "ai-ml": [
-    "AI and machine learning research",
-    "independent AI research lab",
-    "AI for space and science",
-    "custom ML models",
-    "quantization and LoRA repair",
-    "scientific machine learning",
-    "model reliability and evaluation",
-  ],
+const domainSeo: Record<
+  string,
+  { title: string; description: string; keywords: string[]; faqs: readonly FaqItem[] }
+> = {
+  space: {
+    title: "Space Tech, Exoplanets & Orbital AI — Eternal Labs",
+    description:
+      "Explore Space Technology at Eternal Labs: orbital safety with Astral, Kepler and Hubble cosmic data, exoplanet detection, and Mars terrain models. Join us.",
+    keywords: [
+      "space technology",
+      "Kepler exoplanet data",
+      "Hubble Space Telescope archives",
+      "exoplanet discovery AI",
+      "Martian terrain analysis",
+      "orbital conjunction screening",
+      "Astral satellite triage",
+      "Chronos Earth observation",
+    ],
+    faqs: [
+      {
+        question: "What does Space Technology cover at Eternal Labs?",
+        answer:
+          "Space Technology at Eternal Labs covers orbital conjunction screening (Astral), Earth-observation change detection (Chronos), cosmic telescope analysis from Kepler and Hubble archives, exoplanet transit detection, and Martian terrain modeling.",
+      },
+      {
+        question: "Can students and aerospace engineers join Space projects?",
+        answer:
+          "Yes. Aerospace engineers, physics and math students, AI/ML engineers, and curious school or college freshers can apply for structured Space roles or contribute directly to open problems with full attribution.",
+      },
+    ],
+  },
+  materials: {
+    title: "Materials Discovery & Research Tools — Eternal Labs",
+    description:
+      "Computational materials discovery, crystal structure prediction, interatomic potentials, and open research tools at Eternal Labs. Join our science team.",
+    keywords: [
+      "materials discovery AI",
+      "computational materials science",
+      "crystal structure prediction",
+      "learned interatomic potentials",
+      "open scientific research tools",
+      "physics and quantum science",
+      "Materials Project NOMAD",
+    ],
+    faqs: [
+      {
+        question: "Are Eternal Labs materials discoveries computational or synthesized?",
+        answer:
+          "Our materials discovery work is computational first: predicting crystal structures, benchmarking learned interatomic potentials, and auditing open materials databases. Experimental synthesis is pursued only with accredited partner laboratories and reported plainly.",
+      },
+      {
+        question: "What kinds of scientific research tools does Eternal Labs build?",
+        answer:
+          "We build reproducible dataset curation pipelines, structure-screening workflows, and hardware-drift diagnostic software designed so independent researchers and science students can test ideas without institutional barriers.",
+      },
+    ],
+  },
+  "ai-ml": {
+    title: "Independent AI & Machine Learning Lab — Eternal Labs",
+    description:
+      "Applied AI for Space and Science alongside original ML research on quantization and LoRA repair at Eternal Labs. Explore open problems or apply today.",
+    keywords: [
+      "independent AI research lab",
+      "AI and machine learning research",
+      "LoRA quantization repair",
+      "scientific machine learning",
+      "AI for space and science",
+      "model reliability and evaluation",
+    ],
+    faqs: [
+      {
+        question: "How is AI used across Eternal Labs?",
+        answer:
+          "AI serves two roles at Eternal Labs: applied models integrated directly into Space and Science projects (Astral, Chronos, exoplanet transits, Mars terrain, and materials screening) and independent core ML research into model compression, calibration, and new architectures.",
+      },
+      {
+        question: "What did Eternal Labs find in its quantization and LoRA study?",
+        answer:
+          "Led by Pradumna Singh across 14,263 PopQA questions, the study showed that 4-bit quantization can lower aggregate accuracy by just 1.64 points while silently breaking 18.3% of stably known facts — and compared text-only versus fact-specific LoRA repair against strict controls.",
+      },
+    ],
+  },
 };
 
 export async function generateMetadata({
@@ -59,20 +111,24 @@ export async function generateMetadata({
   const domain = getDomainByPath(path);
   if (!domain) return {};
 
+  const seo = domainSeo[domain.key];
+  const title = seo?.title ?? `${domain.name} — Eternal Labs`;
+  const description = seo?.description ?? `${domain.tagline} ${domain.summary}`;
+
   return {
-    title: domain.name,
-    description: `${domain.tagline} ${domain.summary}`,
-    keywords: [domain.name, ...domain.highlights, ...(domainKeywords[domain.key] ?? [])],
+    title: { absolute: title },
+    description,
+    keywords: [domain.name, ...domain.highlights, ...(seo?.keywords ?? [])],
     alternates: { canonical: `/${domain.path}` },
     openGraph: {
-      title: `${domain.name} — Eternal Labs`,
-      description: `${domain.tagline} ${domain.summary}`,
+      title,
+      description,
       url: `/${domain.path}`,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${domain.name} — Eternal Labs`,
-      description: domain.tagline,
+      title,
+      description,
     },
   };
 }
@@ -114,27 +170,30 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
   const projects = getProjectsInDomain(domain.key);
   const openProblems = getOpenProblems(domain.key);
   const totalVisible = projectsVisible.filter((project) => project.domain === domain.key).length;
+  const faqs = domainSeo[domain.key]?.faqs ?? [];
 
   const domainJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `${domain.name} — Eternal Labs`,
     description: domain.summary,
+    dateModified: SITE_LAST_UPDATED,
     url: absoluteUrl(`/${domain.path}`),
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-        { "@type": "ListItem", position: 2, name: domain.name, item: absoluteUrl(`/${domain.path}`) },
-      ],
-    },
   };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: domain.name, path: `/${domain.path}` },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(domainJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
       <PageHeader
         title={domain.name}
@@ -146,6 +205,9 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
               {totalVisible > 0
                 ? `${totalVisible} ${totalVisible === 1 ? "project" : "projects"} listed, with status and limitations.`
                 : "No public projects yet. The first one will be posted here with its status and its limitations."}
+            </p>
+            <p className="data">
+              Last updated: <time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time>
             </p>
           </div>
         }
@@ -348,6 +410,15 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
           </div>
         </div>
       </section>
+
+      {faqs.length > 0 ? (
+        <FaqSection
+          id="domain-faq"
+          heading={`${domain.shortName} FAQ.`}
+          items={faqs}
+          surface="plain"
+        />
+      ) : null}
 
       <section className="section--tight border-t border-twilight/70 bg-deep/55">
         <div className="container-page grid gap-8 lg:grid-cols-12 lg:items-end">

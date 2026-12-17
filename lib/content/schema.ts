@@ -146,10 +146,11 @@ export const logEntrySchema = z.object({
 /* Careers ------------------------------------------------------------ */
 export const careerTracks = [
   "leadership",
-  "engineering",
   "research",
-  "growth",
-  "open-call",
+  "engineering",
+  "analytics",
+  "community",
+  "students",
 ] as const;
 
 export const careerRoleSchema = z.object({
@@ -159,9 +160,9 @@ export const careerRoleSchema = z.object({
   track: z.enum(careerTracks).default("engineering"),
   location: nonEmpty,
   commitment: nonEmpty,
-  openings: z.number().int().min(1).max(9).default(1),
+  openings: z.number().int().min(1).max(25).default(1),
   backgrounds: z.array(nonEmpty).optional(),
-  summary: z.string().trim().min(12).max(280),
+  summary: z.string().trim().min(12).max(320),
   responsibilities: z.array(nonEmpty).min(2).max(6),
   requirements: z.array(nonEmpty).min(2).max(6),
   status: z.enum(["open", "closed"]).default("open"),

@@ -8,10 +8,10 @@
 export const team = [
   {
     slug: "pradumna",
-    name: "Pradumna",
-    role: "Founder",
+    name: "Pradumna Singh",
+    role: "Founder & Independent Researcher",
     kind: "founder",
-    bio: "Founder of Eternal Labs. A relentless builder whose heart lives where AI, space, and scientific discovery collide. Having proven early prototypes across orbital triage and AI reliability, he is now gathering an intellectual army of young students, researchers, and founders worldwide to build technology that uplifts humanity.",
+    bio: "Founder of Eternal Labs. An independent builder, problem solver, and researcher working across Space Technology, Science, and Artificial Intelligence. He built Astral for neural-physics satellite close-approach triage, authored the per-fact study on whether LoRA repairs quantization damage, and leads Chronos — building platforms where the next generation of minds can collaborate on real breakthroughs.",
     domains: ["ai-ml", "space"],
     visibility: "public",
   },

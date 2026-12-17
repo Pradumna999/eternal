@@ -33,7 +33,11 @@ export function Hero() {
             </div>
 
             <div className="col-span-12 xl:col-span-11">
-              <h1 id="hero-title" className="h-display hero__settle max-w-[14ch] text-starlight" style={delay(380)}>
+              <h1
+                id="hero-title"
+                className="h-display hero__settle max-w-[16ch] text-[clamp(2.4rem,6vw,4.9rem)] text-starlight"
+                style={delay(380)}
+              >
                 {site.heroHeadline}
               </h1>
             </div>

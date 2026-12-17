@@ -560,7 +560,7 @@ export function ContactForm({
               In School, College, or University
             </span>
             <span className="mt-1 block text-[0.8125rem] text-dust">
-              B.Tech, B.Sc, Master&apos;s, PhD, BBA, MBA, MCA, or high school
+              High school (Science/Commerce/Arts), B.Tech, B.Sc, B.Com, B.A., Master&apos;s, PhD, BBA, MBA, MCA
             </span>
           </button>
 
@@ -578,7 +578,7 @@ export function ContactForm({
               Independent / Not in School or College
             </span>
             <span className="mt-1 block text-[0.8125rem] text-dust">
-              Independent researcher, ex-founder, working engineer, or self-taught builder
+              Working professional, independent researcher, or independent innovator
             </span>
           </button>
         </div>
@@ -637,7 +637,7 @@ export function ContactForm({
                 id={`${id}-major`}
                 name="major"
                 type="text"
-                placeholder="e.g. CS, ECE, Aerospace, Physics, BBA, MBA, MCA"
+                placeholder="e.g. Physics, Mathematics, Commerce, Arts, CS, Aerospace, Design"
                 className="field__control"
                 aria-invalid={error("major") ? true : undefined}
                 aria-describedby={error("major") ? `${id}-major-error` : undefined}

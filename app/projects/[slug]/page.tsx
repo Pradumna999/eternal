@@ -17,6 +17,7 @@ import {
 import { isDraftVisible } from "@/lib/visibility";
 import { renderProjectBody } from "@/lib/content/mdx";
 import { sortByDateDesc } from "@/lib/format";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -34,26 +35,30 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
 
+  const fullTitle = `${project.title} — Eternal Labs`;
+
   return {
     title: project.title,
     description: project.summary,
     keywords: [
       project.title,
       "Eternal Labs",
+      "Pradumna Singh",
       ...project.tags,
       ...(project.stack ?? []),
     ],
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.title} — Eternal Labs`,
+      title: fullTitle,
       description: project.summary,
       url: `/projects/${project.slug}`,
       publishedTime: project.startedAt,
+      authors: ["Pradumna Singh"],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — Eternal Labs`,
+      title: fullTitle,
       description: project.summary,
     },
   };
@@ -69,6 +74,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const updates = sortByDateDesc(project.updates ?? []);
   const related = getRelatedProjects(project);
   const body = await renderProjectBody(project.bodyPath);
+  const lastUpdated = updates[0]?.date ?? project.startedAt ?? SITE_LAST_UPDATED;
 
   const projectJsonLd = {
     "@context": "https://schema.org",
@@ -76,10 +82,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     headline: project.title,
     description: project.summary,
     datePublished: project.startedAt,
+    dateModified: lastUpdated,
     url: absoluteUrl(`/projects/${project.slug}`),
     author: team.map((entry) => ({
       "@type": "Person",
       name: entry.member.name,
+      url: absoluteUrl(`/team#${entry.member.slug}`),
     })),
     publisher: {
       "@type": "Organization",
@@ -88,12 +96,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     },
     keywords: [...project.tags, ...(project.stack ?? [])].join(", "),
   };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: project.title, path: `/projects/${project.slug}` },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
       <header className="page-header relative overflow-hidden pt-[calc(var(--nav-h)+clamp(3rem,6vw,5rem))]">
         <div className="page-cosmos" aria-hidden="true">
@@ -120,7 +137,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
               <p className="meta">
-                Started <span className="data">{project.startedAt}</span>
+                Started <span className="data">{project.startedAt}</span> · Updated{" "}
+                <time dateTime={lastUpdated} className="data">
+                  {lastUpdated}
+                </time>
               </p>
               <p className="meta mt-1">
                 {team.length > 0

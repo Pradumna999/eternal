@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { domains } from "@/content/domains";
 import { site } from "@/content/site";
 import { eventsUpcoming } from "@/lib/content";
 import { formatDateTime } from "@/lib/format";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
 import { communityUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Community",
+  title: {
+    absolute: "Global Science, Space & AI Youth Community — Eternal Labs",
+  },
   description:
-    "Eternal Labs unites disconnected intellectuals, young students, and independent researchers across borders into one warm, global collaborative environment for Space, Science, and AI.",
+    "Connect with young innovators, school and college students, and researchers across Space, Science, and AI in Eternal Labs' global collaborative community.",
   keywords: [
     "Eternal Labs community",
     "global student researchers",
@@ -22,28 +26,55 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/community" },
   openGraph: {
-    title: "Community — Eternal Labs",
-    description: "Uniting disconnected minds across borders to build for humanity.",
+    title: "Global Science, Space & AI Youth Community — Eternal Labs",
+    description: "Uniting the next generation across borders to build for humanity.",
     url: "/community",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Community — Eternal Labs",
+    title: "Global Science, Space & AI Youth Community — Eternal Labs",
     description: "Global collaboration across Space, Science, and AI.",
   },
 };
 
+const communityFaqs: readonly FaqItem[] = [
+  {
+    question: "Is there any fee to join the Eternal Labs community?",
+    answer:
+      "No. Collaboration at Eternal Labs is completely free and open across every time zone. Curiosity, integrity, and willingness to learn or contribute are the only entry requirements.",
+  },
+  {
+    question: "How do I start collaborating today?",
+    answer:
+      "Explore our active projects (Astral, Chronos, and LoRA quantization research), review open roles on the Careers page, and submit an introduction on our Contact page with your chosen domains and interests.",
+  },
+];
+
 export default function CommunityPage() {
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Community", path: "/community" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <PageHeader
-        title="No brilliant mind should build in the dark alone."
-        lede="Genius lives in every city, campus, and time zone — often disconnected and waiting for peers who care just as deeply. Eternal Labs is our shared home to connect, collaborate, and create wonders together."
+        title="A global sanctuary for the next generation of minds."
+        lede="Innovation does not belong exclusively to elite institutions. Eternal Labs welcomes school students, fresher college students, working professionals, and independent innovators into disciplined, collaborative circles across Space, Science, and AI."
         aside={
-          <p>
-            No paywalls, no gatekeeping, and no elitist doors. Bring curiosity, kindness, and hunger
-            to solve what matters.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Equal opportunity across Science, Commerce, Engineering, Arts, and Humanities — united
+              by curiosity and integrity.
+            </p>
+            <p className="data">
+              Last updated: <time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time>
+            </p>
+          </div>
         }
       />
 
@@ -180,6 +211,13 @@ export default function CommunityPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        id="community-faq"
+        heading="Community FAQ."
+        items={communityFaqs}
+        surface="deep"
+      />
 
       <section className="section container-page" aria-labelledby="newsletter">
         <div className="grid gap-10 lg:grid-cols-12">

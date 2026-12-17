@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import Script from "next/script";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { StarField } from "@/components/sky/star-field";
@@ -30,56 +31,56 @@ const mono = IBM_Plex_Mono({
   preload: false,
 });
 
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+
+const defaultTitle = "Space, Science & AI Research Lab for Youth — Eternal Labs";
+const defaultDescription =
+  "Eternal Labs, founded by Pradumna Singh, advances Space, Materials Discovery, and AI with young innovators worldwide. Explore projects or join a team today.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl + "/"),
   title: {
-    default: `${site.name} — Space Technology, Science & Materials Discovery, and AI`,
+    default: defaultTitle,
     template: `%s — ${site.name}`,
   },
-  description: site.description,
+  description: defaultDescription,
   applicationName: site.name,
-  authors: [{ name: "Pradumna", url: siteUrl }, { name: site.name, url: siteUrl }],
-  creator: site.name,
+  authors: [{ name: "Pradumna Singh", url: `${siteUrl}/team#pradumna` }, { name: site.name, url: siteUrl }],
+  creator: "Pradumna Singh",
   publisher: site.name,
   category: "Science & Technology",
   keywords: [
     "Eternal Labs",
-    "space technology startup",
-    "astronomy data science",
+    "Pradumna Singh",
+    "Pradumna Singh Eternal Labs",
+    "space technology research lab",
+    "Astral satellite conjunction screening",
+    "LoRA quantization repair research",
     "Kepler exoplanet discovery",
     "Hubble Space Telescope data",
     "Martian terrain analysis",
-    "orbital conjunction screening",
-    "satellite tracking software",
-    "Earth observation change detection",
-    "materials discovery AI",
-    "computational materials science",
-    "crystal structure prediction",
-    "learned interatomic potentials",
+    "Chronos Earth observation",
+    "computational materials discovery",
     "scientific research tools",
     "independent AI research lab",
-    "machine learning models",
-    "AI for space and science",
-    "LoRA quantization repair",
     "student research fellowship",
-    "remote STEM careers",
-    "aerospace engineering jobs",
-    "AI ML engineer roles",
-    "global scientific collaboration",
+    "young innovators space and AI",
   ],
   alternates: { canonical: "/" },
+  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — Space Technology, Science & Materials Discovery, and AI`,
-    description: site.description,
+    title: defaultTitle,
+    description: defaultDescription,
     url: "/",
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Space, Science & AI`,
-    description: site.description,
+    title: defaultTitle,
+    description: defaultDescription,
   },
   robots: {
     index: true,
@@ -117,6 +118,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        {gaMeasurementId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ${JSON.stringify(gaMeasurementId)});`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

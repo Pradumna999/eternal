@@ -1,0 +1,41 @@
+# Eternal Labs
+
+> Eternal Labs is an independent research organization and parent venture founded by Pradumna Singh, uniting the next generation of young innovative minds, students, professionals, and independent researchers across Space Technology, Science & Materials Discovery, and Artificial Intelligence.
+
+## Founder & Identity
+- **Founder:** Pradumna Singh (Independent Builder, Problem Solver, and Researcher)
+- **Organization:** Eternal Labs (Parent organization and collaborative platform)
+- **Mission:** Build transformative technology in Space, Science, and AI while providing structured platforms where young innovative minds — from high school and college freshers to seasoned specialists — collaborate on Core Team projects, publish research, and deploy products with full attribution.
+- **Contact:** eternal.labs.official@gmail.com
+- **Primary URL:** https://ai.eternal-labs.workers.dev
+
+## Key Projects Built by Pradumna Singh & Eternal Labs
+- **Astral** (/projects/astral): A hybrid neural-physics satellite conjunction screening and close-approach triage system combining SGP4 orbital mechanics with PyTorch/ONNX neural ranking so analysts investigate hazardous encounters first.
+- **Does LoRA repair what quantization breaks?** (/projects/lora-repair): An independent per-fact empirical study across 14,263 PopQA questions measuring which facts 3-bit and 4-bit quantization breaks and evaluating whether LoRA restores original knowledge versus calibration or answer-prior shifts.
+- **Chronos** (/projects/chronos): A bitemporal satellite Earth-observation change detection pipeline using LEVIR-CD and Copernicus Sentinel-2 imagery to separate real construction and physical change from clouds, seasons, and shadows.
+
+## Domains
+- **Space Technology** (/space-tech): Orbital conjunction screening, Earth observation, Kepler and Hubble Space Telescope archives, exoplanet transit detection, and Martian terrain analysis.
+- **Science & Materials Discovery** (/materials): Computational materials discovery, crystal structure prediction, learned interatomic potentials, and open scientific research tools.
+- **AI & Machine Learning** (/ai-ml): Applied AI embedded into Space and Science systems, plus independent core ML research into new model architectures, compression, and rigorous evaluation.
+
+## Careers & Equal-Opportunity Collaboration (/careers)
+Core projects are directed by the Core Team and contributors are assigned clear roles matched to their titles:
+- Executive & Project Leadership: Chief Technology Officer (CTO), Project Heads
+- Science & Research: AI/ML Researcher, Materials Researcher, Science Students & Graduates (Physics, Mathematics & Quantum Physics)
+- Engineering & QA: Aerospace Engineer, AI/ML Engineer, Full Stack Developer (Website), Software Engineer, Testers & QA Engineers
+- Analytics: Research Analyst, Product Analyst
+- Community & Storytelling: Community Builders, Event Host, Social Media Head & Team
+- Equal Opportunity for School & Fresher College Students: Commerce Students (business potential & assisting engineers), Science Students (research, publications & independent projects), Arts & Humanities Students (creative ideas & visual design)
+
+## Key Pages
+- Home: /
+- About Eternal Labs & Pradumna Singh: /about
+- Founding Team: /team
+- Projects: /projects
+- Careers & Equal Opportunity: /careers
+- Research: /research
+- Community: /community
+- Contact & Application: /contact
+- Privacy Policy: /privacy
+- Terms of Use: /terms

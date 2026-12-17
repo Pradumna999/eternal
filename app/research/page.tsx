@@ -1,33 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { publicationsAll, teamAll } from "@/lib/content";
 import { formatDate } from "@/lib/format";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Research",
+  title: {
+    absolute: "Independent AI, Space & Materials Research — Eternal Labs",
+  },
   description:
-    "Independent research in AI, Space Technology, and Science & Materials Discovery at Eternal Labs — honest inquiry driven by young and independent minds worldwide.",
+    "Explore independent research by Pradumna Singh and Eternal Labs across AI quantization, LoRA repair, orbital triage, and materials science. Join today.",
   keywords: [
     "Eternal Labs research",
+    "Pradumna Singh research",
     "independent AI research",
+    "quantization and LoRA study",
     "space astronomy papers",
     "materials discovery research",
-    "quantization and LoRA study",
   ],
   alternates: { canonical: "/research" },
   openGraph: {
-    title: "Research — Eternal Labs",
-    description: "Independent research in AI, Science, and Space.",
+    title: "Independent AI, Space & Materials Research — Eternal Labs",
+    description: "Papers, preprints, and active empirical studies at Eternal Labs.",
     url: "/research",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Research — Eternal Labs",
+    title: "Independent AI, Space & Materials Research — Eternal Labs",
     description: "Papers, preprints, and research notes from Eternal Labs.",
   },
 };
+
+const researchFaqs: readonly FaqItem[] = [
+  {
+    question: "Can science students publish research at Eternal Labs?",
+    answer:
+      "Yes. Science students and researchers can conduct guided or independent studies in physics, mathematics, astronomy, materials discovery, or AI, publish notes and preprints, and receive full visible authorship.",
+  },
+  {
+    question: "Where can I read Eternal Labs' current LoRA quantization study?",
+    answer:
+      "Full methodology, findings across 14,263 PopQA questions, and open limitations are documented on the Does LoRA repair what quantization breaks? project page while the manuscript is prepared for review.",
+  },
+];
 
 const kinds = [
   {
@@ -54,16 +73,41 @@ function authorName(author: { memberSlug?: string; name?: string }): {
 }
 
 export default function ResearchPage() {
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Independent AI, Space & Materials Research — Eternal Labs",
+    url: absoluteUrl("/research"),
+    dateModified: SITE_LAST_UPDATED,
+  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Research", path: "/research" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <PageHeader
         title="Independent science, unafraid of hard questions."
         lede="Real discovery should not belong solely to giant institutions. Here we foster independent research in AI, Science, and Space — and as our manuscripts survive review, every author and collaborator will be credited here."
         aside={
-          <p>
-            Active research — including our LoRA quantization-repair study and orbital triage work —
-            is already live on our project pages.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Active research — including our LoRA quantization-repair study and orbital triage work
+              — is already live on our project pages.
+            </p>
+            <p className="data">
+              Last updated: <time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time>
+            </p>
+          </div>
         }
       />
 
@@ -138,6 +182,12 @@ export default function ResearchPage() {
           </dl>
         </div>
       </section>
+      <FaqSection
+        id="research-faq"
+        heading="Research & publishing FAQ."
+        items={researchFaqs}
+        surface="plain"
+      />
     </>
   );
 }

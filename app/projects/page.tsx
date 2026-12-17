@@ -3,47 +3,86 @@ import Link from "next/link";
 import { ProjectsExplorer } from "@/components/projects/projects-explorer";
 import { PageHeader } from "@/components/site/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
-import { domains } from "@/content/domains";
+import { domains, getDomainByKey } from "@/content/domains";
 import { projectsVisible } from "@/lib/content";
+import { statusLabels } from "@/lib/content/status";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: {
+    absolute: "Open Space, AI & Science Projects — Eternal Labs",
+  },
   description:
-    "Projects inside Eternal Labs — real milestones built to prove capability and designed to grow into standalone Space, Science & Materials, and AI products with our collaborators.",
+    "Explore Eternal Labs projects built with founder Pradumna Singh: Astral orbital triage, LoRA quantization research, and Chronos satellite vision. Join today.",
   keywords: [
     "Eternal Labs projects",
     "Astral conjunction screening",
     "Chronos satellite change detection",
     "LoRA quantization repair",
-    "space technology software",
-    "AI research projects",
+    "Pradumna Singh projects",
+    "open space and AI software",
   ],
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects — Eternal Labs",
-    description: "Milestone projects and future products inside the Eternal Labs umbrella.",
+    title: "Open Space, AI & Science Projects — Eternal Labs",
+    description: "Milestone projects and future products led by our Core Team.",
     url: "/projects",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projects — Eternal Labs",
-    description: "Explore Eternal Labs milestone projects in Space Technology and AI/ML.",
+    title: "Open Space, AI & Science Projects — Eternal Labs",
+    description: "Explore Astral, LoRA quantization repair, and Chronos at Eternal Labs.",
   },
 };
 
 export default function ProjectsPage() {
   const projects = [...projectsVisible];
 
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Open Space, AI & Science Projects — Eternal Labs",
+    url: absoluteUrl("/projects"),
+    dateModified: SITE_LAST_UPDATED,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.title,
+        url: absoluteUrl(`/projects/${project.slug}`),
+      })),
+    },
+  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <PageHeader
         title="Projects built to become products."
-        lede="Eternal Labs is an original parent foundry launching focused projects across Space, Science, and AI. These milestones prove what we can build — and stand open for ambitious minds to scale and deploy alongside us."
+        lede="Eternal Labs is an original parent foundry launching focused projects across Space, Science, and AI. Core initiatives are guided by our Core Team and stand open for ambitious minds to scale and deploy alongside us."
         aside={
-          <p>
-            Every project keeps its truth intact — its methods, its progress, and its open
-            questions — while inviting co-builders to carry it into deployment.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Every project keeps its truth intact — its methods, its progress, and its open
+              questions — while inviting co-builders to carry it into deployment.
+            </p>
+            <p className="data">
+              Last updated: <time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time>
+            </p>
+          </div>
         }
       />
 
@@ -71,6 +110,48 @@ export default function ProjectsPage() {
           </EmptyState>
         )}
       </section>
+
+      {projects.length > 0 ? (
+        <section
+          className="section border-t border-twilight/70 bg-deep/45"
+          aria-labelledby="project-matrix"
+        >
+          <div className="container-page">
+            <p className="data text-foil/95 uppercase">Quick Comparison</p>
+            <h2 id="project-matrix" className="h-section mt-3">
+              Active initiatives at a glance
+            </h2>
+            <div className="mt-8 overflow-x-auto border-t border-twilight/70">
+              <table className="w-full min-w-[640px] border-collapse text-left text-[0.9375rem]">
+                <thead>
+                  <tr className="border-b border-twilight/70 text-[0.8125rem] text-dust">
+                    <th className="py-3.5 pr-6 font-medium">Project</th>
+                    <th className="py-3.5 pr-6 font-medium">Frontier</th>
+                    <th className="py-3.5 pr-6 font-medium">Status</th>
+                    <th className="py-3.5 font-medium">Primary Stack</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {projects.map((project) => (
+                    <tr key={project.slug} className="border-b border-twilight/50">
+                      <td className="py-4 pr-6">
+                        <Link href={`/projects/${project.slug}`} className="link font-medium">
+                          {project.title}
+                        </Link>
+                      </td>
+                      <td className="py-4 pr-6 text-dust">
+                        {getDomainByKey(project.domain)?.name ?? project.domain}
+                      </td>
+                      <td className="data py-4 pr-6">{statusLabels[project.status]}</td>
+                      <td className="py-4 text-dust">{project.stack?.join(", ") ?? "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

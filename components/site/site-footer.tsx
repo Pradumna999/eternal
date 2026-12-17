@@ -12,6 +12,8 @@ const siteLinks = [
   { href: "/team", label: "Team" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Use" },
 ];
 
 export function SiteFooter() {
@@ -79,7 +81,20 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-twilight/50 pt-6 text-[0.8125rem] leading-relaxed text-dust sm:flex-row sm:items-start sm:justify-between">
-          <p>© {new Date().getFullYear()} Eternal Labs</p>
+          <p>
+            © {new Date().getFullYear()} Eternal Labs · Founded by{" "}
+            <Link href="/team#pradumna" className="link">
+              Pradumna Singh
+            </Link>{" "}
+            ·{" "}
+            <Link href="/privacy" className="link">
+              Privacy
+            </Link>{" "}
+            ·{" "}
+            <Link href="/terms" className="link">
+              Terms
+            </Link>
+          </p>
           <p className="max-w-[48ch]">
             Every visual on this site — the star field, the horizon, and the domain diagrams — is
             crafted in code; every open scientific dataset and every human contributor is credited

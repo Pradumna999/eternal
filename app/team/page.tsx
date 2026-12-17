@@ -3,28 +3,33 @@ import Link from "next/link";
 import { PageHeader } from "@/components/site/page-header";
 import { JoinTile, LeadMember, MemberTile } from "@/components/team/team-blocks";
 import { leadTeam, teamGroups } from "@/lib/content";
+import { breadcrumbJsonLd, founderEntity, SITE_LAST_UPDATED } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Team",
+  title: {
+    absolute: "Pradumna Singh & Eternal Labs Founding Team — Builders",
+  },
   description:
-    "The young builders, researchers, ex-founders, and strategists uniting under Eternal Labs. Everyone who builds is named, and every contribution is credited.",
+    "Meet founder Pradumna Singh and the team behind Eternal Labs — uniting young innovators, students, and researchers across Space, Science, and AI. Join today.",
   keywords: [
+    "Pradumna Singh",
+    "Pradumna Singh Eternal Labs",
     "Eternal Labs team",
-    "Pradumna Eternal Labs",
-    "young space engineers",
-    "independent AI researchers",
-    "student founders collective",
+    "Astral creator",
+    "LoRA quantization researcher",
+    "student and independent innovators",
   ],
   alternates: { canonical: "/team" },
   openGraph: {
-    title: "Team — Eternal Labs",
-    description: "The people uniting under Eternal Labs.",
+    title: "Pradumna Singh & Eternal Labs Founding Team",
+    description: "Meet founder Pradumna Singh and the collaborators building Eternal Labs.",
     url: "/team",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Team — Eternal Labs",
-    description: "The founding constellation behind Eternal Labs.",
+    title: "Pradumna Singh & Eternal Labs Founding Team",
+    description: "Founder Pradumna Singh and the structured teams building Eternal Labs.",
   },
 };
 
@@ -34,22 +39,47 @@ export default function TeamPage() {
     (group) => group.key !== "founders" && group.members.length > 0,
   );
 
+  const profileJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    dateModified: SITE_LAST_UPDATED,
+    url: absoluteUrl("/team"),
+    mainEntity: founderEntity(false),
+  };
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Team", path: "/team" },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
       <PageHeader
-        title="One spark. An intellectual army forming."
-        lede="Eternal Labs is built to be powered by ambitious young students, independent researchers, ex-founders, and strategists worldwide — working side by side, deploying real products, and sharing every ounce of credit."
+        title="Structured around purpose. Built by the next generation."
+        lede="Core projects at Eternal Labs are defined by our Core Team, and contributors step into dedicated roles matched to their titles — uniting young students, researchers, working professionals, and independent innovators with visible authorship."
         aside={
-          <p>
-            One mind cannot build an empire alone. Every collaborator who ships with us takes their
-            rightful place on this page.
-          </p>
+          <div className="space-y-2">
+            <p>
+              Every discipline matters: from physicists, aerospace and AI engineers to analysts,
+              testers, commerce strategists, community builders, and creative minds.
+            </p>
+            <p className="data">
+              Last updated: <time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time>
+            </p>
+          </div>
         }
       />
 
       <section className="container-page py-[clamp(2.5rem,5vw,4rem)]" aria-labelledby="founders">
         <h2 id="founders" className="h-section mb-8">
-          Founding team
+          Founding leadership
         </h2>
 
         {leads.length > 0 ? (
@@ -71,6 +101,39 @@ export default function TeamPage() {
             The founding team is forming. Names appear here as they join, not before.
           </p>
         )}
+
+        <div className="mt-10 border-t border-twilight/60 pt-7">
+          <h3 className="h-sub text-starlight">Selected foundational work by Pradumna Singh</h3>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+            <li className="border border-twilight/75 bg-deep/45 p-4">
+              <p className="data text-foil/90">Space &amp; Neural Physics</p>
+              <Link href="/projects/astral" className="link mt-1 inline-block font-semibold">
+                Astral Conjunction Screening
+              </Link>
+              <p className="mt-2 text-[0.875rem] leading-relaxed text-dust">
+                Hybrid SGP4 + neural triage ranking dangerous satellite close approaches first.
+              </p>
+            </li>
+            <li className="border border-twilight/75 bg-deep/45 p-4">
+              <p className="data text-foil/90">AI &amp; Model Reliability</p>
+              <Link href="/projects/lora-repair" className="link mt-1 inline-block font-semibold">
+                Quantization &amp; LoRA Repair Study
+              </Link>
+              <p className="mt-2 text-[0.875rem] leading-relaxed text-dust">
+                14,263-fact empirical audit measuring factual damage under 3- and 4-bit compression.
+              </p>
+            </li>
+            <li className="border border-twilight/75 bg-deep/45 p-4">
+              <p className="data text-foil/90">Earth Observation</p>
+              <Link href="/projects/chronos" className="link mt-1 inline-block font-semibold">
+                Chronos Satellite Vision
+              </Link>
+              <p className="mt-2 text-[0.875rem] leading-relaxed text-dust">
+                Bitemporal change detection separating real construction from clouds and seasons.
+              </p>
+            </li>
+          </ul>
+        </div>
       </section>
 
       {otherGroups.length > 0 ? (
@@ -99,9 +162,10 @@ export default function TeamPage() {
             Waiting for its co-builders
           </h2>
           <p className="max-w-[58ch] border-t border-twilight/70 pt-6 text-[0.9375rem] leading-[1.7] text-dust">
-            Engineers from CS, ECE, and Aerospace; physicists and PhD or B.Sc researchers; BBA, MBA,
-            and MCA market strategists; and ex-student founders — as you step in to co-build and
-            deploy Eternal Labs products, your name and story belong right here.
+            We welcome contributors from high school, college, industry, and independent research —
+            including CTOs, Project Heads, AI/ML &amp; Aerospace Engineers, Science &amp; Materials
+            Researchers, Full Stack Developers, Analysts, Testers, Community &amp; Event Leads, and
+            Social Media, Commerce, and Arts/Humanities contributors.
           </p>
         </section>
       )}

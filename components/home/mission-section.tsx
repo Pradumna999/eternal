@@ -10,8 +10,10 @@ export function MissionSection() {
               {site.missionHeading}
             </h2>
             <p className="mt-5 max-w-[36ch] text-[0.9375rem] leading-relaxed text-dust">
-              Eternal Labs is the parent company where fearless research in Space, Materials, and AI
-              becomes standalone products — built by an open, global family of young minds.
+              {site.parentModelBody}
+            </p>
+            <p className="mt-4 max-w-[36ch] border-l border-foil/45 pl-4 text-[0.9375rem] leading-relaxed text-starlight/85">
+              {site.nextGenBody}
             </p>
           </div>
 

@@ -46,7 +46,7 @@ function _createMdxContent(props) {
     }), "\n", _jsx(_components.h2, {
       children: "Team"
     }), "\n", _jsx(_components.p, {
-      children: "The project is led by Pradumna. Five other people work on it, and their profiles will be added when they are ready."
+      children: "The project is led by Pradumna Singh. Five other people work on it, and their profiles will be added when they are ready."
     }), "\n", _jsx(_components.h2, {
       children: "Data and sources"
     }), "\n", _jsx(_components.p, {

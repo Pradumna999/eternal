@@ -55,7 +55,7 @@ export const domains = [
       { name: "CelesTrak", url: "https://celestrak.org" },
     ],
     invitation:
-      "Whether you work on Kepler light curves, Hubble spectra, Martian terrain vision, orbital mechanics, or flight software — come co-build our Space frontier.",
+      "Whether you work on Kepler light curves, Hubble archives, Martian terrain vision, orbital mechanics, or flight software — step into a structured role on our Space frontier.",
   },
   {
     key: "materials",
@@ -104,7 +104,7 @@ export const domains = [
       { name: "Inorganic Crystal Structure Database", url: "https://icsd.products.fiz-karlsruhe.de" },
     ],
     invitation:
-      "If you study physics, chemistry, materials science, or math — or build software tools that help scientists see farther — let us discover together.",
+      "If you study physics, mathematics, quantum science, chemistry, or materials — or build software tools that empower scientists — let us discover and publish together.",
   },
   {
     key: "ai-ml",
@@ -147,7 +147,7 @@ export const domains = [
       { name: "PyTorch", url: "https://pytorch.org" },
     ],
     invitation:
-      "If you want to build original AI models — both deployed inside Space and Science products and pushed forward as independent ML research — your desk is waiting.",
+      "If you want to engineer original AI models — both deployed inside our Space and Science frontiers and pursued through independent ML research — your seat awaits.",
   },
 ] as const;
 

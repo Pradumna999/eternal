@@ -15,12 +15,12 @@ export function ProjectsPreview() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="projects-title" className="h-section">
-              Projects built to become products
+              Milestone projects &amp; future products
             </h2>
-            <p className="mt-4 max-w-[56ch] text-[0.9375rem] leading-[1.7] text-dust">
-              Every milestone below was built from scratch to prove capability before asking anyone
-              to believe. Inside Eternal Labs, projects like these are future products waiting for
-              co-builders to scale and deploy them together.
+            <p className="mt-4 max-w-[58ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Core initiatives are defined by our Core Team, with contributors assigned to clear
+              roles matched to their titles. Every project here stands open for young innovators,
+              students, and professionals to advance and deploy with full attribution.
             </p>
           </div>
           <div className="flex flex-wrap gap-6">
