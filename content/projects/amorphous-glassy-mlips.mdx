@@ -1,0 +1,97 @@
+Amorphous and glassy materials hold a quiet problem.
+
+Crystals repeat. Their atoms sit in a pattern that can be described by a small unit cell and extended in every direction. Glasses do not repeat. Their atoms form a disordered network with no long-range order, and their properties depend on how that network formed and how it relaxes. Understanding and predicting those properties is computationally demanding, especially across large systems and many configurations.
+
+Machine-learning interatomic potentials (MLIPs) offer a promising direction. An MLIP learns atomic interactions from reference calculations and then accelerates atomistic simulation. Eternal Labs intends to explore this intersection of computational materials science, atomistic simulation and machine learning.
+
+## Problem
+
+First-principles calculations can be accurate and expensive. Exploring a large disordered cell, or many candidate structures, quickly becomes a computational problem rather than only a scientific one. An MLIP can lower that cost, but only if it keeps the physics that matters.
+
+Glasses are a hard test. They have no long-range order, relax slowly and depend on thermal history. A potential trained mostly on crystals can fit ordered structures well and still fail in the disordered state. The question is not only whether a model runs quickly, but whether it reproduces local environments, structure, mechanical response and thermal behaviour closely enough to be useful.
+
+This is a proposed research direction. The Core Team has not opened the project. There are no data, code, trained models, results, partner laboratories or team assignments yet.
+
+## Status
+
+**Proposed research / future scope — not active.**
+
+This record describes an intended programme and an initial research framework. It is not a finished design. Candidate material families and model architectures listed below are directions to evaluate, not commitments.
+
+## Research objectives
+
+If approved, the programme would aim to:
+
+1. Investigate suitable machine-learning interatomic potential architectures for amorphous and glassy systems.
+2. Explore generation and preparation of representative amorphous atomic structures.
+3. Identify suitable computational reference datasets and, where feasible, generate reference calculations.
+4. Train and evaluate potential models on relevant atomic configurations.
+5. Study whether models generalise across different local atomic environments and structural configurations.
+6. Investigate structural and physical-property predictions.
+7. Evaluate model uncertainty and out-of-distribution behaviour.
+8. Develop reproducible workflows for computational materials discovery.
+
+## Proposed technical workflow
+
+The following is an initial framework, not a finalised implementation.
+
+### Stage 1 — Material and research selection
+
+Identify suitable material families and narrow the initial scientific problem. Candidate areas to evaluate include amorphous silicon, oxide glasses, chalcogenide glasses and metallic glasses. These are candidate directions, not confirmed commitments. Selection would depend on scientific relevance, available reference data, computational feasibility and team expertise.
+
+### Stage 2 — Atomic structure generation
+
+Investigate techniques for creating representative disordered structures, potentially including molecular dynamics melt-quench simulations and other suitable structure-generation methods. Record how each structure was prepared, because thermal history can change the structure that is studied.
+
+### Stage 3 — Reference calculations and dataset preparation
+
+Investigate available datasets and reference calculations, potentially using density functional theory (DFT). Prepare atomic configurations with appropriate metadata, energies, forces and stress information where available. Check dataset licensing and redistribution limits before any public release.
+
+### Stage 4 — MLIP development
+
+Evaluate suitable machine-learning potential architectures. Possible architectures to investigate include MACE, NequIP and Allegro, subject to compatibility, scientific suitability and licensing review. The project would not commit to a specific architecture before that review.
+
+### Stage 5 — Training and validation
+
+Investigate energy prediction errors, force prediction errors, stress prediction errors where applicable, structural descriptors, radial distribution functions, coordination environments, molecular dynamics stability, and transferability and generalisation.
+
+### Stage 6 — Scientific evaluation
+
+Assess whether the resulting potentials reproduce relevant material structures and properties against suitable reference calculations and scientific literature. Report failures and out-of-distribution behaviour, not only average error.
+
+### Stage 7 — Reproducibility
+
+Develop documented workflows, evaluation scripts, datasets and research reports so that another person can repeat the work and check the conclusions.
+
+## Potential research deliverables
+
+These are intended deliverables, not existing achievements:
+
+- Reproducible dataset preparation workflows.
+- Documented atomic structure generation procedures.
+- Baseline MLIP training and evaluation pipelines.
+- Scientific validation reports.
+- Visualisation tools for amorphous structures.
+- Research notebooks and technical documentation.
+- Potential future research publications, subject to meaningful results.
+
+## Who can contribute
+
+This direction would welcome people with interests or skills in materials science, computational chemistry, computational physics, molecular dynamics, machine learning and deep learning, scientific computing, Python and numerical programming, and scientific visualisation.
+
+A contributor does not need expertise in every area. Curiosity, careful work and willingness to document limitations matter more than a long list of skills.
+
+## Limitations and open questions
+
+- No work has started. Nothing on this page is a result, a benchmark or a performance claim.
+- Candidate material systems are possibilities only, not confirmed commitments.
+- Reference calculations are expensive; compute availability and data licensing could limit scope.
+- MLIP architectures have different data needs, licensing terms and hardware requirements. None has been selected.
+- Transfer from crystals to disordered structures is unproven for this intended use and must be measured.
+- Uncertainty and out-of-distribution behaviour are hard to estimate reliably and need explicit evaluation.
+- There is no partner laboratory. Any experimental comparison would require a separate, documented arrangement.
+- The scope may change after the Core Team reviews feasibility and available contributors.
+
+## How to get involved
+
+Bring your interest and relevant background through the [contact page](/contact) or review [open roles](/careers). Projects and research directions are decided by the Core Team, and accepted contributors receive a defined role before work begins. You can also bring a specific research question to the Core Team for review.

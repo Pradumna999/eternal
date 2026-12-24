@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { site } from "@/content/site";
-import { communityUrl } from "@/lib/site";
 
 /**
  * The hero copy arrives on a CSS timeline, not JavaScript: it is the LCP
@@ -51,18 +50,12 @@ export function Hero() {
             </p>
 
             <div className="hero__settle col-span-12 mt-8 flex flex-wrap gap-3" style={delay(1100)}>
-              <Link href="/careers" className="btn btn--primary">
-                Apply Now
+              <Link href="/contact" className="btn btn--primary">
+                Apply Now &rarr;
               </Link>
-              {communityUrl ? (
-                <a href={communityUrl} className="btn btn--quiet" rel="noreferrer noopener">
-                  Join us on Discord
-                </a>
-              ) : (
-                <Link href="/community" className="btn btn--quiet">
-                  Join the community
-                </Link>
-              )}
+              <a href="#work" className="btn btn--quiet">
+                Explore Research &darr;
+              </a>
             </div>
 
             <nav

@@ -5,6 +5,7 @@
  */
 export const projectStatuses = [
   "idea",
+  "proposed",
   "in-development",
   "active",
   "published",
@@ -15,6 +16,7 @@ export type ProjectStatus = (typeof projectStatuses)[number];
 
 export const statusLabels: Record<ProjectStatus, string> = {
   idea: "Idea",
+  proposed: "Proposed \u00b7 Future scope",
   "in-development": "In development",
   active: "Active",
   published: "Published",

@@ -185,6 +185,19 @@ export const releaseStatus = [
 export const unpaidDisclosure =
   "All Eternal Labs roles are currently unpaid and voluntary. The lab does not offer a salary, stipend or benefits at this stage. If a paid arrangement is ever introduced, it will be agreed in writing before any work begins.";
 
+export const contributionsNoteHeading = "An Important Note About Contributions";
+
+export const contributionsNoteParagraphs = [
+  "At this stage, all positions and opportunities at Eternal Labs are unpaid and voluntary.",
+  "There is currently no salary, stipend or guaranteed financial compensation. Contributors participate voluntarily because they are interested in research, innovation, learning and building meaningful technology together.",
+  "We are committed to transparent recognition and attribution. Contributions will be credited appropriately according to the actual work contributed, including relevant project acknowledgements and research authorship where justified.",
+  "Our long-term intention is to establish Eternal Labs as an official company and, once the organisation secures investment, introduce performance-based compensation for contributors.",
+  "This is a future objective, not a current payment commitment or guarantee. Any future compensation will depend on funding, responsibilities and formal agreements.",
+] as const;
+
+export const contributionsNoteClosing =
+  "Please apply only if you are comfortable contributing voluntarily under the current arrangement.";
+
 export const organisationalModel =
   "The Core Team defines the research direction. Contributors are selected and assigned meaningful roles. Teams work together to research, engineer, test and develop substantial projects. Completed products are released as open-source resources for the wider public.";
 

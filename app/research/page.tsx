@@ -201,6 +201,12 @@ export default function ResearchPage() {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+                <Link
+                  href={`/projects/${initiative.slug}`}
+                  className="link mt-5 inline-block text-[0.9375rem]"
+                >
+                  Read the full proposal &rarr;
+                </Link>
               </article>
             ))}
           </div>

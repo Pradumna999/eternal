@@ -153,6 +153,82 @@ function ChangeFigure() {
   );
 }
 
+/* Amorphous network (static fallback) ------------------------------ */
+
+function seeded(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+}
+
+function buildAmorphousNetwork() {
+  const rand = seeded(7);
+  const centres: { x: number; y: number }[] = [];
+  let guard = 0;
+  while (centres.length < 12 && guard < 500) {
+    guard += 1;
+    const x = 34 + rand() * 232;
+    const y = 34 + rand() * 150;
+    if (centres.every((other) => Math.hypot(other.x - x, other.y - y) > 46)) {
+      centres.push({ x, y });
+    }
+  }
+
+  const bonds: { x1: number; y1: number; x2: number; y2: number }[] = [];
+  const oxygens: { x: number; y: number }[] = [];
+
+  centres.forEach((centre) => {
+    const base = rand() * Math.PI * 2;
+    for (let k = 0; k < 4; k += 1) {
+      const angle = base + (k * Math.PI) / 2 + (rand() - 0.5) * 0.45;
+      const length = 18 + rand() * 7;
+      const x = Math.min(294, Math.max(8, centre.x + Math.cos(angle) * length));
+      const y = Math.min(186, Math.max(8, centre.y + Math.sin(angle) * length));
+      oxygens.push({ x, y });
+      bonds.push({ x1: centre.x, y1: centre.y, x2: x, y2: y });
+    }
+  });
+
+  return { centres, oxygens, bonds };
+}
+
+const AMORPHOUS = buildAmorphousNetwork();
+
+function AmorphousFigure() {
+  return (
+    <div className="amorphous" aria-hidden="true">
+      <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">
+        {AMORPHOUS.bonds.map((bond, index) => (
+          <line
+            key={`b-${index}`}
+            className="amorphous__bond"
+            x1={bond.x1}
+            y1={bond.y1}
+            x2={bond.x2}
+            y2={bond.y2}
+          />
+        ))}
+        {AMORPHOUS.oxygens.map((atom, index) => (
+          <circle key={`o-${index}`} className="amorphous__o" cx={atom.x} cy={atom.y} r="2.1" />
+        ))}
+        {AMORPHOUS.centres.map((atom, index) => (
+          <circle key={`si-${index}`} className="amorphous__si" cx={atom.x} cy={atom.y} r="3.3" />
+        ))}
+      </svg>
+      <div className="amorphous__legend">
+        <span data-el="si">Si · silicon</span>
+        <span data-el="o">O · oxygen</span>
+      </div>
+      <p className="amorphous__pipeline">
+        select material → generate structures → reference data → MLIP training → validation →
+        evaluation → reproducibility
+      </p>
+    </div>
+  );
+}
+
 const captions: Record<ProjectVisualKind, string> = {
   conjunction:
     "Schematic: two objects on tilted orbits with their closest approach marked. Not to scale, and not a plot of live catalogue data.",
@@ -160,6 +236,8 @@ const captions: Record<ProjectVisualKind, string> = {
     "Schematic: known facts followed from FP16 through 4-bit round-to-nearest quantization and a LoRA repair step. Cell count is illustrative; the percentages are the measured values for Qwen2.5-1.5B.",
   change:
     "Schematic: two dates of the same area and the change mask between them. Not satellite imagery, and not a result from the current model.",
+  amorphous:
+    "Schematic: a disordered silicon–oxygen network and the proposed MLIP workflow. Illustrative only; not a relaxed structure, simulation output or result. The project is proposed and not active.",
 };
 
 export function ProjectVisual({ kind }: { kind: ProjectVisualKind }) {
@@ -168,6 +246,7 @@ export function ProjectVisual({ kind }: { kind: ProjectVisualKind }) {
       {kind === "conjunction" ? <ConjunctionFigure /> : null}
       {kind === "quantization" ? <QuantizationFigure /> : null}
       {kind === "change" ? <ChangeFigure /> : null}
+      {kind === "amorphous" ? <AmorphousFigure /> : null}
       <figcaption className="project-visual__caption">{captions[kind]}</figcaption>
     </figure>
   );

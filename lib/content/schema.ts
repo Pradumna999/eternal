@@ -70,7 +70,7 @@ export const domainContentSchema = z.object({
 });
 
 /* Projects ----------------------------------------------------------- */
-export const projectVisuals = ["conjunction", "quantization", "change"] as const;
+export const projectVisuals = ["conjunction", "quantization", "change", "amorphous"] as const;
 
 export const projectSchema = z.object({
   slug,

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContributionsNote } from "@/components/governance/contributions-note";
 import { ContributorJourney } from "@/components/governance/contributor-journey";
 import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
@@ -491,6 +492,8 @@ export default function CareersPage() {
         items={careersFaqs}
         surface="plain"
       />
+
+      <ContributionsNote id="careers-contributions" />
 
       <section className="section border-t border-twilight/70 bg-deep/65" aria-labelledby="apply">
         <div className="container-page grid gap-10 lg:grid-cols-12">

@@ -140,6 +140,45 @@ export const projects = [
     bodyPath: "projects/chronos.mdx",
   },
   {
+    slug: "amorphous-glassy-mlips",
+    title: "Amorphous & Glassy Material MLIPs",
+    summary:
+      "A proposed research direction on machine-learned interatomic potentials for disordered amorphous and glassy materials.",
+    domain: "materials",
+    status: "proposed",
+    visibility: "public",
+    featured: true,
+    startedAt: "2026-12-24",
+    tags: ["machine-learned interatomic potentials", "amorphous materials", "atomistic simulation"],
+    visual: "amorphous",
+    team: [],
+    openProblems: [
+      {
+        title: "Do crystal-trained potentials transfer to glasses?",
+        description:
+          "A model that fits ordered crystals can still miss the disordered state. Measure where transfer fails before choosing an architecture.",
+      },
+      {
+        title: "How much does thermal history matter?",
+        description:
+          "Glassy structures depend on how they were cooled. Decide which preparation histories a dataset must represent and report what it leaves out.",
+      },
+      {
+        title: "Which reference data can be used openly?",
+        description:
+          "Survey open amorphous and glassy datasets, check licensing and coverage, and state clearly where reference calculations must be generated.",
+      },
+    ],
+    updates: [
+      {
+        date: "2026-12-24",
+        title: "Proposal recorded",
+        body: "This research direction is published for discussion and collaboration. It is not active, and no data, code, model or results exist yet.",
+      },
+    ],
+    bodyPath: "projects/amorphous-glassy-mlips.mdx",
+  },
+  {
     slug: "q-scout",
     title: "Q-Scout",
     summary: "Forecasting calibration drift in quantum hardware before experiments degrade.",

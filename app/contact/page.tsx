@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/contact-form";
+import { ContributionsNote } from "@/components/governance/contributions-note";
 import { PageHeader } from "@/components/site/page-header";
 import { breadcrumbJsonLd, BROAD_DISCOVERY_KEYWORDS, SITE_LAST_UPDATED } from "@/lib/seo";
 import { absoluteUrl, communityUrl, contactEmail } from "@/lib/site";
@@ -66,6 +67,8 @@ export default function ContactPage() {
           </p>
         }
       />
+
+      <ContributionsNote id="contact-contributions" />
 
       <section className="container-page py-[clamp(2.5rem,5vw,4rem)]">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">

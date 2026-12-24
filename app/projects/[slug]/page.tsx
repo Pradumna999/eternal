@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { DraftMarker, StatusMarker } from "@/components/projects/status-marker";
 import { ProjectFactSheet } from "@/components/projects/project-fact-sheet";
 import { ProjectRow } from "@/components/projects/project-row";
-import { ProjectVisual } from "@/components/projects/project-visual";
+import { ProjectDemo } from "@/components/projects/interactive/project-demo";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getDomainByKey } from "@/content/domains";
 import {
@@ -140,7 +140,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
               <p className="meta">
-                Started <span className="data">{project.startedAt}</span> · Updated{" "}
+                {project.status === "proposed" ? "Record opened" : "Started"}{" "}
+                <span className="data">{project.startedAt}</span> · Updated{" "}
                 <time dateTime={lastUpdated} className="data">
                   {lastUpdated}
                 </time>
@@ -148,7 +149,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <p className="meta mt-1">
                 {team.length > 0
                   ? `Worked on by ${team.map((entry) => entry.member.name).join(", ")}`
-                  : "Team to be listed"}
+                  : project.status === "proposed"
+                    ? "No team assigned yet (proposed)"
+                    : "Team to be listed"}
               </p>
             </div>
           </div>
@@ -173,9 +176,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
+      {project.status === "proposed" ? (
+        <div className="container-page mt-8">
+          <p className="max-w-[64ch] border-l border-foil/55 pl-5 text-[0.9375rem] leading-[1.72] text-starlight/85">
+            Proposed research / future scope. This direction is not active. The Core Team has not
+            opened it, and no data, code, model, results or partner laboratory exist yet.
+          </p>
+        </div>
+      ) : null}
+
       {project.visual ? (
         <div className="container-page mt-8">
-          <ProjectVisual kind={project.visual} />
+          <ProjectDemo kind={project.visual} />
         </div>
       ) : null}
 
@@ -237,7 +249,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </p>
             <div className="mt-5 flex flex-wrap gap-5">
               <Link href={`/contact?role=${encodeURIComponent(`Contributor — ${project.title}`)}`} className="link inline-block text-[0.9375rem]">
-                Join this project
+                {project.status === "proposed" ? "Register interest" : "Join this project"}
               </Link>
               <Link href="/careers" className="link inline-block text-[0.9375rem]">
                 Open roles

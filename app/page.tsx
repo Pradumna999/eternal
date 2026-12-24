@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContributionsNote } from "@/components/governance/contributions-note";
 import { ContributorJourney } from "@/components/governance/contributor-journey";
 import { OpenSourceSection } from "@/components/governance/open-source-section";
 import { OperatingModel } from "@/components/governance/operating-model";
 import { CommunitySection } from "@/components/home/community-section";
 import { DomainBands } from "@/components/home/domain-bands";
+import { FindYourPlace } from "@/components/home/find-your-place";
 import { Hero } from "@/components/home/hero";
 import { JoinSection } from "@/components/home/join-section";
 import { LogSection } from "@/components/home/log-section";
 import { MissionSection } from "@/components/home/mission-section";
 import { ProjectsPreview } from "@/components/home/projects-preview";
 import { QuotesSection } from "@/components/home/quotes-section";
+import { ResearchDemos, type DemoItem } from "@/components/home/research-demos";
+import { StayConnected } from "@/components/home/stay-connected";
 import { TeamSection } from "@/components/home/team-section";
 import { VisionSection } from "@/components/home/vision-section";
 import { AscentScroll } from "@/components/scroll/ascent-scroll";
 import { FaqSection } from "@/components/seo/faq-section";
 import { Sky } from "@/components/sky/sky";
 import { site } from "@/content/site";
+import { projectsVisible } from "@/lib/content";
+import { statusLabels } from "@/lib/content/status";
 import {
   BROAD_DISCOVERY_KEYWORDS,
   founderEntity,
@@ -32,7 +38,7 @@ export const metadata: Metadata = {
     absolute: "Space, Science & AI Research Lab for Youth — Eternal Labs",
   },
   description:
-    "Eternal Labs, founded by Pradumna Singh, advances Space, Materials Discovery, and AI with young innovators worldwide. Explore Astral or join our team today.",
+    "Eternal Labs, founded by Pradumna Singh, advances Space, Materials Discovery, and AI with young innovators worldwide. Explore Astral, Chronos and LoRA research, or apply today.",
   alternates: { canonical: "/" },
   keywords: [...GLOBAL_SEO_KEYWORDS, "infinite cosmos research", "eternal future of humanity"],
 };
@@ -51,7 +57,7 @@ const homeFaqs: readonly FaqItem[] = [
   {
     question: "What projects has Eternal Labs built so far?",
     answer:
-      "Eternal Labs has published three flagship initiatives: Astral (neural-physics orbital conjunction screening), Does LoRA repair what quantization breaks? (a 14,263-question per-fact LLM compression study), and Chronos (bitemporal satellite change detection separating construction from clouds and seasons).",
+      "Eternal Labs has published three flagship initiatives: Astral (neural-physics orbital conjunction screening), Does LoRA repair what quantization breaks? (a 14,263-question per-fact LLM compression study), and Chronos (bitemporal satellite change detection separating construction from clouds and seasons). A fourth direction, Amorphous & Glassy Material MLIPs, is published as a proposal only and is not active.",
   },
   {
     question: "Who can join Eternal Labs and how are projects assigned?",
@@ -64,6 +70,8 @@ const homeFaqs: readonly FaqItem[] = [
       "Eternal Labs intends to release completed products, tools and eligible research outputs as open-source resources. Today, the website source is public on GitHub under the Apache License 2.0. Astral, Chronos and the LoRA Repair study do not yet have public repositories, licences or releases, and are not described as open source until they do.",
   },
 ];
+
+const demoOrder = ["astral", "chronos", "lora-repair", "amorphous-glassy-mlips"] as const;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -85,6 +93,21 @@ const structuredData = {
 };
 
 export default function HomePage() {
+  const demos: DemoItem[] = demoOrder.flatMap((slug) => {
+    const project = projectsVisible.find((candidate) => candidate.slug === slug);
+    if (!project || !project.visual) return [];
+    return [
+      {
+        slug: project.slug,
+        title: project.title,
+        summary: project.summary,
+        kind: project.visual,
+        status: statusLabels[project.status],
+        href: `/projects/${project.slug}`,
+      },
+    ];
+  });
+
   return (
     <>
       <script
@@ -95,17 +118,20 @@ export default function HomePage() {
       <AscentScroll />
       <div data-ascent-zone>
         <Hero />
-        <VisionSection />
       </div>
+      <ProjectsPreview />
+      {demos.length > 0 ? <ResearchDemos demos={demos} /> : null}
+      <FindYourPlace />
+      <VisionSection />
       <MissionSection />
       <QuotesSection />
       <DomainBands />
-      <ProjectsPreview />
       <OperatingModel id="how-we-build" />
       <ContributorJourney id="contributor-journey" />
       <OpenSourceSection id="open-source" />
       <LogSection />
       <CommunitySection />
+      <StayConnected />
       <TeamSection />
 
       {/* Direct-answer summary & structured FAQs for AI search and visitors */}
@@ -141,11 +167,15 @@ export default function HomePage() {
               <Link href="/projects/lora-repair" className="link">
                 per-fact LLM quantization &amp; LoRA repair research
               </Link>
-              , and{" "}
+              ,{" "}
               <Link href="/projects/chronos" className="link">
                 Chronos Earth-observation change detection
               </Link>
-              , alongside cosmic data exploration and open scientific tooling.{" "}
+              , and a proposed{" "}
+              <Link href="/projects/amorphous-glassy-mlips" className="link">
+                amorphous and glassy materials MLIPs
+              </Link>{" "}
+              direction, alongside cosmic data exploration and open scientific tooling.{" "}
               <Link href="/careers" className="link">
                 Explore open roles
               </Link>{" "}
@@ -167,6 +197,7 @@ export default function HomePage() {
         items={homeFaqs}
         surface="plain"
       />
+      <ContributionsNote id="home-contributions" />
       <JoinSection />
     </>
   );

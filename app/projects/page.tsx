@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     absolute: "Open Space, AI & Science Projects — Eternal Labs",
   },
   description:
-    "Explore Eternal Labs projects built with founder Pradumna Singh: Astral orbital triage, LoRA quantization research, and Chronos satellite vision. Join today.",
+    "Explore Eternal Labs projects: Astral orbital triage, LoRA quantization research, Chronos satellite vision, and proposed amorphous materials MLIPs research. Join today.",
   keywords: [
     ...BROAD_DISCOVERY_KEYWORDS,
     "Eternal Labs projects",
@@ -120,7 +120,7 @@ export default function ProjectsPage() {
           <div className="container-page">
             <p className="data text-foil/95 uppercase">Quick Comparison</p>
             <h2 id="project-matrix" className="h-section mt-3">
-              Active initiatives at a glance
+              Project records at a glance
             </h2>
             <div className="mt-8 overflow-x-auto border-t border-twilight/70">
               <table className="w-full min-w-[640px] border-collapse text-left text-[0.9375rem]">

@@ -30,7 +30,7 @@ export function ProjectFactSheet({
           </dd>
         </div>
         <div className="fact">
-          <dt>Started</dt>
+          <dt>{project.status === "proposed" ? "Record opened" : "Started"}</dt>
           <dd className="data">{project.startedAt}</dd>
         </div>
         <div className="fact">

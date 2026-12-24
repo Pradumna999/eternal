@@ -135,10 +135,20 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            {communityUrl ? (
+              <a
+                href={communityUrl}
+                className="nav-link"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Discord
+              </a>
+            ) : null}
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link href="/careers" className="btn btn--primary hidden h-10 min-h-10 lg:inline-flex">
+            <Link href="/contact" className="btn btn--primary hidden h-10 min-h-10 lg:inline-flex">
               Apply Now
             </Link>
             <button
@@ -209,12 +219,17 @@ export function SiteHeader() {
               </nav>
 
               <div className="mt-10 flex flex-col gap-4">
-                <Link href="/careers" onClick={closeMenu} className="btn btn--primary w-full">
+                <Link href="/contact" onClick={closeMenu} className="btn btn--primary w-full">
                   Apply Now
                 </Link>
                 {communityUrl ? (
-                  <a href={communityUrl} className="btn btn--quiet w-full" rel="noreferrer noopener">
-                    Join us on Discord
+                  <a
+                    href={communityUrl}
+                    className="btn btn--quiet w-full"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    Join Our Discord Community
                   </a>
                 ) : (
                   <Link href="/community" onClick={closeMenu} className="btn btn--quiet w-full">

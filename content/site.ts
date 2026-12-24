@@ -14,7 +14,7 @@ export const site = {
     "Eternal Labs is an independent research and technology organization building software, scientific tools, and AI models across Space Technology and Science — welcoming young innovators, students, professionals, and independent thinkers worldwide.",
   /** The founding call on the home page and in the footer. */
   statusLine:
-    "Founded for the next generation. Our Core Team sets the mission; contributors across every discipline step into clear roles to build, publish, and deploy.",
+    "Founded for the next generation. Our Core Team sets the mission; contributors across every discipline step into clear roles to build, publish, and deploy. All current positions are unpaid and voluntary.",
   missionLine:
     "A parent foundry for humanity's next frontier — uniting Space, Science, and AI to turn rigorous research into enduring products.",
   heroHeadline: "Humanity's horizon was never meant to end at one sky.",
