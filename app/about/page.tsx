@@ -15,6 +15,7 @@ import {
   founderEntity,
   organizationEntity,
   SITE_LAST_UPDATED,
+  socialMetadata,
   type FaqItem,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -36,16 +37,11 @@ export const metadata: Metadata = {
     "infinite universe vision",
   ],
   alternates: { canonical: "/about" },
-  openGraph: {
+  ...socialMetadata({
     title: "About Eternal Labs & Founder Pradumna Singh",
     description: "Our vision, commitments, and founder Pradumna Singh's mission for humanity.",
-    url: "/about",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Eternal Labs & Founder Pradumna Singh",
-    description: "Space, Science, and AI built with the next generation of young innovative minds.",
-  },
+    path: "/about",
+  }),
 };
 
 const aboutFaqs: readonly FaqItem[] = [
@@ -72,10 +68,21 @@ export default function AboutPage() {
     "@graph": [
       {
         "@type": "AboutPage",
+        "@id": absoluteUrl("/about#webpage"),
         name: "About Eternal Labs & Founder Pradumna Singh",
+        description:
+          "Discover Eternal Labs, founded by independent researcher Pradumna Singh to build Space, Materials, and AI technology with young minds.",
         url: absoluteUrl("/about"),
         dateModified: SITE_LAST_UPDATED,
+        inLanguage: "en-GB",
+        isPartOf: { "@id": absoluteUrl("/#website") },
         mainEntity: { "@id": absoluteUrl("/#organization") },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: absoluteUrl("/opengraph-image"),
+          width: 1200,
+          height: 630,
+        },
       },
       organizationEntity(false),
       founderEntity(false),

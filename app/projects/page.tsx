@@ -6,7 +6,12 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { domains, getDomainByKey } from "@/content/domains";
 import { projectsVisible } from "@/lib/content";
 import { statusLabels } from "@/lib/content/status";
-import { breadcrumbJsonLd, BROAD_DISCOVERY_KEYWORDS, SITE_LAST_UPDATED } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  SITE_LAST_UPDATED,
+  socialMetadata,
+} from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,16 +30,12 @@ export const metadata: Metadata = {
     "open space and AI software",
   ],
   alternates: { canonical: "/projects" },
-  openGraph: {
+  ...socialMetadata({
     title: "Open Space, AI & Science Projects — Eternal Labs",
-    description: "Milestone projects and future products led by our Core Team.",
-    url: "/projects",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Open Space, AI & Science Projects — Eternal Labs",
-    description: "Explore Astral, LoRA quantization repair, and Chronos at Eternal Labs.",
-  },
+    description:
+      "Explore Eternal Labs projects: Astral orbital triage, LoRA quantization research, Chronos satellite vision, and proposed amorphous materials MLIPs research.",
+    path: "/projects",
+  }),
 };
 
 export default function ProjectsPage() {
@@ -43,11 +44,26 @@ export default function ProjectsPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": absoluteUrl("/projects#webpage"),
     name: "Open Space, AI & Science Projects — Eternal Labs",
+    description:
+      "Explore Eternal Labs projects: Astral orbital triage, LoRA quantization research, Chronos satellite vision, and proposed amorphous materials MLIPs research.",
     url: absoluteUrl("/projects"),
     dateModified: SITE_LAST_UPDATED,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/opengraph-image"),
+      width: 1200,
+      height: 630,
+    },
     mainEntity: {
       "@type": "ItemList",
+      name: "Eternal Labs projects",
+      numberOfItems: projects.length,
       itemListElement: projects.map((project, index) => ({
         "@type": "ListItem",
         position: index + 1,

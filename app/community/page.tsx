@@ -12,9 +12,10 @@ import {
   breadcrumbJsonLd,
   BROAD_DISCOVERY_KEYWORDS,
   SITE_LAST_UPDATED,
+  socialMetadata,
   type FaqItem,
 } from "@/lib/seo";
-import { communityUrl } from "@/lib/site";
+import { absoluteUrl, communityUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -31,16 +32,11 @@ export const metadata: Metadata = {
     "independent researcher community",
   ],
   alternates: { canonical: "/community" },
-  openGraph: {
+  ...socialMetadata({
     title: "Global Science, Space & AI Youth Community — Eternal Labs",
     description: "Uniting the next generation across borders to build for humanity.",
-    url: "/community",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Global Science, Space & AI Youth Community — Eternal Labs",
-    description: "Global collaboration across Space, Science, and AI.",
-  },
+    path: "/community",
+  }),
 };
 
 const communityFaqs: readonly FaqItem[] = [
@@ -57,6 +53,25 @@ const communityFaqs: readonly FaqItem[] = [
 ];
 
 export default function CommunityPage() {
+  const communityJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": absoluteUrl("/community#webpage"),
+    name: "Global Science, Space & AI Youth Community — Eternal Labs",
+    description:
+      "Connect with young innovators, school and college students, and researchers across Space, Science, and AI in Eternal Labs' global collaborative community.",
+    url: absoluteUrl("/community"),
+    dateModified: SITE_LAST_UPDATED,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/opengraph-image"),
+      width: 1200,
+      height: 630,
+    },
+  };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Community", path: "/community" },
@@ -64,6 +79,10 @@ export default function CommunityPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(communityJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}

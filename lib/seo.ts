@@ -1,7 +1,57 @@
 import { site } from "@/content/site";
 import { absoluteUrl, communityUrl, contactEmail } from "@/lib/site";
 
-export const SITE_LAST_UPDATED = "2026-12-17";
+export const SITE_LAST_UPDATED = "2026-12-24";
+
+export const DEFAULT_OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Eternal Labs — Space, Science, and AI with the Next Generation",
+  type: "image/png",
+} as const;
+
+export type SocialImage = {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  type: string;
+};
+
+export function socialMetadata({
+  title,
+  description,
+  path,
+  type = "website",
+  images = [DEFAULT_OG_IMAGE],
+}: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article" | "profile";
+  images?: readonly SocialImage[];
+}) {
+  const resolvedImages = [...images];
+
+  return {
+    openGraph: {
+      type,
+      siteName: site.name,
+      locale: "en_GB",
+      title,
+      description,
+      url: path,
+      images: resolvedImages,
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: resolvedImages,
+    },
+  };
+}
 
 export const FOUNDER_GITHUB_URL = "https://github.com/Pradumna999";
 export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/pradumna-s-989177344/";
@@ -122,6 +172,18 @@ export function organizationEntity(includeContext = false) {
     description:
       "Eternal Labs is an independent research organization and collaborative platform founded by Pradumna Singh, advancing Space Technology, Science & Materials Discovery, and Artificial Intelligence toward an infinite cosmic horizon with the next generation of young innovators.",
     founder: { "@id": absoluteUrl("/team#pradumna") },
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/icon.svg"),
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "recruitment",
+        email: contactEmail,
+        availableLanguage: ["English"],
+      },
+    ],
     knowsAbout: [
       "Eternal Labs",
       "Space",
@@ -140,6 +202,20 @@ export function organizationEntity(includeContext = false) {
       "Open Science & Youth Innovation",
     ],
     sameAs: orgLinks,
+  };
+}
+
+export function websiteEntity(includeContext = false) {
+  return {
+    ...(includeContext ? { "@context": "https://schema.org" } : {}),
+    "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
+    name: site.name,
+    alternateName: ["Eternal", "Eternal Labs AI", "Eternal Space & AI"],
+    url: absoluteUrl("/"),
+    description: site.description,
+    publisher: { "@id": absoluteUrl("/#organization") },
+    inLanguage: "en-GB",
   };
 }
 

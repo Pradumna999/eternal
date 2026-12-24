@@ -5,7 +5,12 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { StarField } from "@/components/sky/star-field";
 import { site } from "@/content/site";
-import { GLOBAL_SEO_KEYWORDS } from "@/lib/seo";
+import {
+  DEFAULT_OG_IMAGE,
+  GLOBAL_SEO_KEYWORDS,
+  organizationEntity,
+  websiteEntity,
+} from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -61,11 +66,13 @@ export const metadata: Metadata = {
     description: defaultDescription,
     url: "/",
     locale: "en_GB",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
@@ -79,6 +86,16 @@ export const metadata: Metadata = {
     },
   },
   formatDetection: { email: false, address: false, telephone: false },
+  appleWebApp: {
+    capable: true,
+    title: site.name,
+    statusBarStyle: "black-translucent",
+  },
+};
+
+const siteGraphJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [organizationEntity(false), websiteEntity(false)],
 };
 
 export const viewport: Viewport = {
@@ -92,6 +109,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphJsonLd) }}
+        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

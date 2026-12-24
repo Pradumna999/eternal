@@ -10,6 +10,7 @@ import {
   breadcrumbJsonLd,
   BROAD_DISCOVERY_KEYWORDS,
   SITE_LAST_UPDATED,
+  socialMetadata,
   type FaqItem,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -30,16 +31,11 @@ export const metadata: Metadata = {
     "materials discovery research",
   ],
   alternates: { canonical: "/research" },
-  openGraph: {
-    title: "Independent AI, Space & Materials Research — Eternal Labs",
-    description: "Papers, preprints, and active empirical studies at Eternal Labs.",
-    url: "/research",
-  },
-  twitter: {
-    card: "summary_large_image",
+  ...socialMetadata({
     title: "Independent AI, Space & Materials Research — Eternal Labs",
     description: "Papers, preprints, and research notes from Eternal Labs.",
-  },
+    path: "/research",
+  }),
 };
 
 const researchFaqs: readonly FaqItem[] = [
@@ -83,9 +79,22 @@ export default function ResearchPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": absoluteUrl("/research#webpage"),
     name: "Independent AI, Space & Materials Research — Eternal Labs",
+    description:
+      "Explore independent research by Pradumna Singh and Eternal Labs across AI quantization, LoRA repair, orbital triage, and materials science.",
     url: absoluteUrl("/research"),
     dateModified: SITE_LAST_UPDATED,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/opengraph-image"),
+      width: 1200,
+      height: 630,
+    },
   };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },

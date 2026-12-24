@@ -13,6 +13,7 @@ import {
   breadcrumbJsonLd,
   BROAD_DISCOVERY_KEYWORDS,
   SITE_LAST_UPDATED,
+  socialMetadata,
   type FaqItem,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -135,16 +136,11 @@ export async function generateMetadata({
       ...BROAD_DISCOVERY_KEYWORDS,
     ],
     alternates: { canonical: `/${domain.path}` },
-    openGraph: {
+    ...socialMetadata({
       title,
       description,
-      url: `/${domain.path}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
+      path: `/${domain.path}`,
+    }),
   };
 }
 
@@ -189,11 +185,37 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
 
   const domainJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "CollectionPage",
+    "@id": absoluteUrl(`/${domain.path}#webpage`),
     name: `${domain.name} — Eternal Labs`,
     description: domain.summary,
     dateModified: SITE_LAST_UPDATED,
     url: absoluteUrl(`/${domain.path}`),
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@type": "Thing", name: domain.name, description: domain.tagline },
+    publisher: { "@id": absoluteUrl("/#organization") },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/opengraph-image"),
+      width: 1200,
+      height: 630,
+    },
+    ...(projects.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            name: `${domain.name} projects`,
+            numberOfItems: projects.length,
+            itemListElement: projects.map((project, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: project.title,
+              url: absoluteUrl(`/projects/${project.slug}`),
+            })),
+          },
+        }
+      : {}),
   };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },

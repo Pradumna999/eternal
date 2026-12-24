@@ -40,6 +40,18 @@ export async function generateMetadata({
   if (!project) return {};
 
   const fullTitle = `${project.title} — Eternal Labs`;
+  const authors = getProjectTeam(project).map((entry) => entry.member.name);
+  const modified =
+    [...(project.updates ?? [])].map((update) => update.date).sort().pop() ??
+    project.startedAt ??
+    SITE_LAST_UPDATED;
+  const socialImage = {
+    url: `/projects/${project.slug}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: fullTitle,
+    type: "image/png",
+  };
 
   return {
     title: project.title,
@@ -53,16 +65,21 @@ export async function generateMetadata({
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
+      siteName: "Eternal Labs",
+      locale: "en_GB",
       title: fullTitle,
       description: project.summary,
       url: `/projects/${project.slug}`,
+      images: [socialImage],
       publishedTime: project.startedAt,
-      authors: ["Pradumna Singh"],
+      modifiedTime: modified,
+      ...(authors.length > 0 ? { authors } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description: project.summary,
+      images: [socialImage],
     },
   };
 }
@@ -82,20 +99,37 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const projectJsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
+    "@id": absoluteUrl(`/projects/${project.slug}#article`),
     headline: project.title,
     description: project.summary,
     datePublished: project.startedAt,
     dateModified: lastUpdated,
     url: absoluteUrl(`/projects/${project.slug}`),
-    author: team.map((entry) => ({
-      "@type": "Person",
-      name: entry.member.name,
-      url: absoluteUrl(`/team#${entry.member.slug}`),
-    })),
+    mainEntityOfPage: absoluteUrl(`/projects/${project.slug}`),
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    articleSection: domain?.name ?? project.domain,
+    about: domain
+      ? { "@type": "Thing", name: domain.name, url: absoluteUrl(`/${domain.path}`) }
+      : { "@id": absoluteUrl("/#organization") },
+    image: [absoluteUrl(`/projects/${project.slug}/opengraph-image`)],
+    author:
+      team.length > 0
+        ? team.map((entry) => ({
+            "@type": "Person",
+            name: entry.member.name,
+            url: absoluteUrl(`/team#${entry.member.slug}`),
+          }))
+        : { "@id": absoluteUrl("/#organization") },
     publisher: {
       "@type": "Organization",
+      "@id": absoluteUrl("/#organization"),
       name: "Eternal Labs",
       url: absoluteUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/icon.svg"),
+      },
     },
     keywords: [...project.tags, ...(project.stack ?? [])].join(", "),
   };

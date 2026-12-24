@@ -12,6 +12,7 @@ import {
   founderEntity,
   organizationEntity,
   SITE_LAST_UPDATED,
+  socialMetadata,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -33,18 +34,13 @@ export const metadata: Metadata = {
     "independent builder Space Science AI",
   ],
   alternates: { canonical: "/team" },
-  openGraph: {
+  ...socialMetadata({
     type: "profile",
     title: "Pradumna Singh & Eternal Labs Founding Team",
     description:
       "Meet founder Pradumna Singh and the collaborators building Space, Science, and AI at Eternal Labs.",
-    url: "/team",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Pradumna Singh & Eternal Labs Founding Team",
-    description: "Founder Pradumna Singh and the structured teams building Eternal Labs.",
-  },
+    path: "/team",
+  }),
 };
 
 export default function TeamPage() {
@@ -59,10 +55,21 @@ export default function TeamPage() {
       {
         "@type": "ProfilePage",
         "@id": absoluteUrl("/team#profilepage"),
+        name: "Pradumna Singh & Eternal Labs Founding Team",
+        description:
+          "Meet founder Pradumna Singh (GitHub Pradumna999) and the Eternal Labs team building Astral, LoRA quantization research, and Space, Science, and AI tools.",
         dateModified: SITE_LAST_UPDATED,
         url: absoluteUrl("/team"),
+        inLanguage: "en-GB",
+        isPartOf: { "@id": absoluteUrl("/#website") },
         mainEntity: { "@id": absoluteUrl("/team#pradumna") },
         about: { "@id": absoluteUrl("/#organization") },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: absoluteUrl("/opengraph-image"),
+          width: 1200,
+          height: 630,
+        },
       },
       organizationEntity(false),
       founderEntity(false),

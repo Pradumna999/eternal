@@ -11,6 +11,7 @@ import {
   breadcrumbJsonLd,
   BROAD_DISCOVERY_KEYWORDS,
   SITE_LAST_UPDATED,
+  socialMetadata,
   type FaqItem,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -42,18 +43,12 @@ export const metadata: Metadata = {
     "youth research jobs",
   ],
   alternates: { canonical: "/careers" },
-  openGraph: {
+  ...socialMetadata({
     title: "Careers — Eternal Labs",
     description:
       "Built for the next generation of young innovative minds — welcoming school, college, working professionals, and independent innovators across structured roles.",
-    url: "/careers",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Careers — Eternal Labs",
-    description:
-      "Structured roles across Leadership, Science & Research, Engineering, Analytics, Community, and Equal-Opportunity Student Pathways.",
-  },
+    path: "/careers",
+  }),
 };
 
 const operatingPrinciples = [
@@ -261,24 +256,64 @@ export default function CareersPage() {
     }))
     .filter((group) => group.roles.length > 0);
 
+  const careersPageJsonLd = {
+    "@type": "CollectionPage",
+    "@id": absoluteUrl("/careers#webpage"),
+    name: "Space, Science & AI Careers for Youth — Eternal Labs",
+    description:
+      "Apply to Eternal Labs across open roles in leadership, AI and ML, Space, science and materials, engineering, analytics, community and student pathways.",
+    url: absoluteUrl("/careers"),
+    dateModified: SITE_LAST_UPDATED,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/opengraph-image"),
+      width: 1200,
+      height: 630,
+    },
+  };
   const jobsJsonLd = {
     "@context": "https://schema.org",
-    "@graph": careersOpen.map((role) => ({
-      "@type": "JobPosting",
-      title: role.title,
-      description: `${role.summary} Role & Responsibilities: ${role.responsibilities.join(" ")}`,
-      employmentType: role.commitment.toUpperCase().includes("PART-TIME")
-        ? "PART_TIME"
-        : "FULL_TIME",
-      jobLocationType: "TELECOMMUTE",
-      hiringOrganization: {
-        "@type": "Organization",
-        name: "Eternal Labs",
-        sameAs: absoluteUrl("/"),
-      },
-      url: absoluteUrl(`/careers#${role.slug}`),
-      industry: role.area,
-    })),
+    "@graph": [
+      careersPageJsonLd,
+      ...careersOpen.map((role) => ({
+        "@type": "JobPosting",
+        "@id": absoluteUrl(`/careers#${role.slug}`),
+        identifier: {
+          "@type": "PropertyValue",
+          name: "Eternal Labs",
+          value: role.slug,
+        },
+        title: role.title,
+        description: `${role.summary} Role & Responsibilities: ${role.responsibilities.join(" ")} Expectations: ${role.requirements.join(" ")} All roles are currently unpaid and voluntary.`,
+        datePosted: SITE_LAST_UPDATED,
+        employmentType: "VOLUNTEER",
+        directApply: true,
+        jobLocationType: "TELECOMMUTE",
+        applicantLocationRequirements: [
+          {
+            "@type": "Country",
+            name: "Worldwide",
+          },
+        ],
+        jobBenefits:
+          "Unpaid and voluntary role with full visible credit for contributions. No salary, stipend or benefits at this stage.",
+        hiringOrganization: {
+          "@type": "Organization",
+          "@id": absoluteUrl("/#organization"),
+          name: "Eternal Labs",
+          url: absoluteUrl("/"),
+          logo: {
+            "@type": "ImageObject",
+            url: absoluteUrl("/icon.svg"),
+          },
+        },
+        url: absoluteUrl(`/careers#${role.slug}`),
+        industry: role.area,
+      })),
+    ],
   };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },

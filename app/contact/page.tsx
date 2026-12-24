@@ -3,7 +3,12 @@ import Link from "next/link";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ContributionsNote } from "@/components/governance/contributions-note";
 import { PageHeader } from "@/components/site/page-header";
-import { breadcrumbJsonLd, BROAD_DISCOVERY_KEYWORDS, SITE_LAST_UPDATED } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  SITE_LAST_UPDATED,
+  socialMetadata,
+} from "@/lib/seo";
 import { absoluteUrl, communityUrl, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,25 +27,33 @@ export const metadata: Metadata = {
     "STEM student collaboration",
   ],
   alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Apply & Collaborate with Eternal Labs — Contact Us",
-    description: "Take your seat in Eternal Labs. One click sends everything directly to our team.",
-    url: "/contact",
-  },
-  twitter: {
-    card: "summary_large_image",
+  ...socialMetadata({
     title: "Apply & Collaborate with Eternal Labs — Contact Us",
     description: "Introduce yourself and apply to co-build Space, Science, and AI at Eternal Labs.",
-  },
+    path: "/contact",
+  }),
 };
 
 export default function ContactPage() {
   const contactJsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
+    "@id": absoluteUrl("/contact#webpage"),
     name: "Apply & Collaborate with Eternal Labs",
+    description:
+      "Apply to Eternal Labs or introduce yourself to founder Pradumna Singh. Choose your Space, Science, or AI role and upload an optional resume.",
     url: absoluteUrl("/contact"),
     dateModified: SITE_LAST_UPDATED,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
+    mainEntity: { "@id": absoluteUrl("/#organization") },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/opengraph-image"),
+      width: 1200,
+      height: 630,
+    },
   };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },

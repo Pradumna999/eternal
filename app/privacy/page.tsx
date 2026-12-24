@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/site/page-header";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
-import { contactEmail } from "@/lib/site";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED, socialMetadata } from "@/lib/seo";
+import { absoluteUrl, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   description:
     "How Eternal Labs collects, uses, and protects your introduction, application details, and optional PDF or DOCX resume. Simple, human, and transparent.",
   alternates: { canonical: "/privacy" },
-  openGraph: {
+  ...socialMetadata({
     title: "Privacy Policy — Eternal Labs",
     description: "How Eternal Labs handles application forms, emails, and resumes.",
-    url: "/privacy",
-  },
+    path: "/privacy",
+  }),
 };
 
 const policyItems = [
@@ -46,6 +46,18 @@ const policyItems = [
 ];
 
 export default function PrivacyPage() {
+  const pageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": absoluteUrl("/privacy#webpage"),
+    name: "Privacy Policy — Eternal Labs",
+    description: "How Eternal Labs handles application forms, emails, and resumes.",
+    url: absoluteUrl("/privacy"),
+    dateModified: SITE_LAST_UPDATED,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+  };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Privacy Policy", path: "/privacy" },
@@ -53,6 +65,10 @@ export default function PrivacyPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}

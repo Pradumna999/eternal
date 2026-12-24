@@ -24,11 +24,12 @@ import { site } from "@/content/site";
 import { projectsVisible } from "@/lib/content";
 import { statusLabels } from "@/lib/content/status";
 import {
-  BROAD_DISCOVERY_KEYWORDS,
   founderEntity,
   GLOBAL_SEO_KEYWORDS,
   organizationEntity,
   SITE_LAST_UPDATED,
+  socialMetadata,
+  websiteEntity,
   type FaqItem,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -41,6 +42,12 @@ export const metadata: Metadata = {
     "Eternal Labs, founded by Pradumna Singh, advances Space, Materials Discovery, and AI with young innovators worldwide. Explore Astral, Chronos and LoRA research, or apply today.",
   alternates: { canonical: "/" },
   keywords: [...GLOBAL_SEO_KEYWORDS, "infinite cosmos research", "eternal future of humanity"],
+  ...socialMetadata({
+    title: "Space, Science & AI Research Lab for Youth — Eternal Labs",
+    description:
+      "Eternal Labs, founded by Pradumna Singh, advances Space, Materials Discovery, and AI with young innovators worldwide. Explore Astral, Chronos and LoRA research, or apply today.",
+    path: "/",
+  }),
 };
 
 const homeFaqs: readonly FaqItem[] = [
@@ -78,16 +85,34 @@ const structuredData = {
   "@graph": [
     organizationEntity(false),
     founderEntity(false),
+    websiteEntity(false),
     {
-      "@type": "WebSite",
-      "@id": absoluteUrl("/#website"),
-      name: site.name,
-      alternateName: ["Eternal", "Eternity Labs", "Eternal Space & AI"],
+      "@type": "WebPage",
+      "@id": absoluteUrl("/#webpage"),
       url: absoluteUrl("/"),
+      name: "Space, Science & AI Research Lab for Youth — Eternal Labs",
       description: site.description,
-      keywords: BROAD_DISCOVERY_KEYWORDS.join(", "),
-      publisher: { "@id": absoluteUrl("/#organization") },
+      dateModified: SITE_LAST_UPDATED,
       inLanguage: "en-GB",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      about: { "@id": absoluteUrl("/#organization") },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/opengraph-image"),
+        width: 1200,
+        height: 630,
+      },
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Eternal Labs research projects",
+        numberOfItems: projectsVisible.length,
+        itemListElement: projectsVisible.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: project.title,
+          url: absoluteUrl(`/projects/${project.slug}`),
+        })),
+      },
     },
   ],
 };

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/site/page-header";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
-import { contactEmail } from "@/lib/site";
+import { breadcrumbJsonLd, SITE_LAST_UPDATED, socialMetadata } from "@/lib/seo";
+import { absoluteUrl, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   description:
     "Terms of use, open scientific attribution rules, and computational research caveats for Eternal Labs projects, websites, and collaborations.",
   alternates: { canonical: "/terms" },
-  openGraph: {
+  ...socialMetadata({
     title: "Terms of Use — Eternal Labs",
     description: "Terms of use, attribution standards, and scientific caveats.",
-    url: "/terms",
-  },
+    path: "/terms",
+  }),
 };
 
 const termsItems = [
@@ -42,6 +42,18 @@ const termsItems = [
 ];
 
 export default function TermsPage() {
+  const pageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": absoluteUrl("/terms#webpage"),
+    name: "Terms of Use & Attribution — Eternal Labs",
+    description: "Terms of use, attribution standards, and scientific caveats.",
+    url: absoluteUrl("/terms"),
+    dateModified: SITE_LAST_UPDATED,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+  };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Terms of Use", path: "/terms" },
@@ -49,6 +61,10 @@ export default function TermsPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
