@@ -9,7 +9,12 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { domains, getDomainByPath } from "@/content/domains";
 import { getOpenProblems, getProjectsInDomain, projectsVisible } from "@/lib/content";
 import type { Project } from "@/lib/content/schema";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  SITE_LAST_UPDATED,
+  type FaqItem,
+} from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -73,6 +78,11 @@ const domainSeo: Record<
         answer:
           "We build reproducible dataset curation pipelines, structure-screening workflows, and hardware-drift diagnostic software designed so independent researchers and science students can test ideas without institutional barriers.",
       },
+      {
+        question: "Does Eternal Labs have a proposed amorphous and glassy materials MLIPs initiative?",
+        answer:
+          "Yes, as a proposal only. Amorphous & Glassy Material MLIPs is listed on the Research page as proposed and not yet active. The Core Team has not opened it, and no data, code, results or partner laboratory exist yet.",
+      },
     ],
   },
   "ai-ml": {
@@ -118,7 +128,12 @@ export async function generateMetadata({
   return {
     title: { absolute: title },
     description,
-    keywords: [domain.name, ...domain.highlights, ...(seo?.keywords ?? [])],
+    keywords: [
+      domain.name,
+      ...domain.highlights,
+      ...(seo?.keywords ?? []),
+      ...BROAD_DISCOVERY_KEYWORDS,
+    ],
     alternates: { canonical: `/${domain.path}` },
     openGraph: {
       title,

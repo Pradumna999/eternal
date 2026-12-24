@@ -138,8 +138,8 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link href="/community" className="btn btn--primary hidden h-10 min-h-10 lg:inline-flex">
-              Join the community
+            <Link href="/careers" className="btn btn--primary hidden h-10 min-h-10 lg:inline-flex">
+              Apply Now
             </Link>
             <button
               ref={triggerRef}
@@ -209,14 +209,18 @@ export function SiteHeader() {
               </nav>
 
               <div className="mt-10 flex flex-col gap-4">
-                <Link href="/community" onClick={closeMenu} className="btn btn--primary w-full">
-                  Join the community
+                <Link href="/careers" onClick={closeMenu} className="btn btn--primary w-full">
+                  Apply Now
                 </Link>
                 {communityUrl ? (
                   <a href={communityUrl} className="btn btn--quiet w-full" rel="noreferrer noopener">
-                    Open the community space
+                    Join us on Discord
                   </a>
-                ) : null}
+                ) : (
+                  <Link href="/community" onClick={closeMenu} className="btn btn--quiet w-full">
+                    Join the community
+                  </Link>
+                )}
                 <Link href="/contact" onClick={closeMenu} className="link self-start text-[0.9375rem]">
                   Get in touch
                 </Link>

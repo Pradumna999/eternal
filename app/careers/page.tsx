@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContributorJourney } from "@/components/governance/contributor-journey";
 import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { careersOpen } from "@/lib/content";
 import type { CareerRole } from "@/lib/content/schema";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  SITE_LAST_UPDATED,
+  type FaqItem,
+} from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,8 +19,9 @@ export const metadata: Metadata = {
     absolute: "Space, Science & AI Careers for Youth — Eternal Labs",
   },
   description:
-    "Apply to Eternal Labs across 18 roles: CTO, AI/ML, Aerospace, Full Stack, Physics/Math, Analysts, Testers, Social Media & Student Pathways. Join today.",
+    "Apply to Eternal Labs across open roles in leadership, AI and ML, Space, science and materials, engineering, analytics, community and student pathways. Join today.",
   keywords: [
+    ...BROAD_DISCOVERY_KEYWORDS,
     "Eternal Labs careers",
     "CTO Space AI startup",
     "AI ML Researcher",
@@ -30,12 +37,14 @@ export const metadata: Metadata = {
     "Community Builders Event Host Social Media",
     "School and Fresher College Student Research",
     "Commerce Science Arts Humanities Equal Opportunity",
+    "remote tech internships",
+    "youth research jobs",
   ],
   alternates: { canonical: "/careers" },
   openGraph: {
     title: "Careers — Eternal Labs",
     description:
-      "Built for the next generation of young innovative minds — welcoming school, college, working professionals, and independent innovators across 18 specialized roles.",
+      "Built for the next generation of young innovative minds — welcoming school, college, working professionals, and independent innovators across structured roles.",
     url: "/careers",
   },
   twitter: {
@@ -52,8 +61,8 @@ const operatingPrinciples = [
     body: "The next generation carries the imagination to reframe problems older institutions treat as settled. We give young thinkers real responsibility early — not passive observation.",
   },
   {
-    headline: "Core Team projects, clear role alignment.",
-    body: "Projects are defined and guided by our Core Team, and every contributor is assigned to a structured role matched to their title — ensuring focus, mentorship, and shared accountability.",
+    headline: "Core Team direction, clear role alignment.",
+    body: "Projects and research directions are decided by our Core Team. The Core Team reviews applications, assesses fit against project needs and available capacity, and assigns each accepted contributor a structured role with clear responsibilities.",
   },
   {
     headline: "Every stage of life is welcome.",
@@ -75,8 +84,8 @@ const studentStreams = [
   {
     stream: "Science Students",
     slug: "science-students-pathway",
-    headline: "Research, publish & launch independent projects",
-    body: "Conduct serious research across physics, mathematics, astronomy, materials, or AI — publish co-authored or independent findings under Eternal Labs, and launch your own scientific initiatives.",
+    headline: "Research, publish & co-build projects",
+    body: "Conduct serious research across physics, mathematics, astronomy, materials, or AI within Core Team projects — publish co-authored findings under Eternal Labs, and bring new research questions to the Core Team for review.",
   },
   {
     stream: "Arts & Humanities Students",
@@ -219,7 +228,17 @@ const careersFaqs: readonly FaqItem[] = [
   {
     question: "How are projects and responsibilities assigned?",
     answer:
-      "Projects are initiated and directed by our Core Team, and contributors are assigned structured responsibilities matched directly to their title (such as Aerospace Engineer, AI/ML Researcher, Full Stack Developer, Research Analyst, Tester, or Student Researcher).",
+      "Projects and research directions are decided by our Core Team. The Core Team reviews applications and assigns contributors to structured roles based on skills, interests, experience, learning goals, project needs and available capacity. Applying does not guarantee selection or a particular role.",
+  },
+  {
+    question: "Are Eternal Labs roles paid?",
+    answer:
+      "No. All roles are currently unpaid and voluntary. Eternal Labs does not offer a salary, stipend or benefits at this stage. If a paid arrangement is ever introduced, it will be agreed in writing before work begins.",
+  },
+  {
+    question: "Is the work at Eternal Labs open source?",
+    answer:
+      "Eternal Labs intends to release completed products and eligible research outputs as open-source resources. Today, the website source is public on GitHub under Apache-2.0. Astral, Chronos and the LoRA Repair study do not yet have public repositories, licences or releases.",
   },
   {
     question: "What equal opportunities exist for school and fresher college students?",
@@ -284,6 +303,10 @@ export default function CareersPage() {
               Projects are directed by our Core Team, and every member is assigned a clear role
               matched to their title — with full attribution for every contribution.
             </p>
+            <p>
+              All roles are currently unpaid and voluntary. Applying does not guarantee selection
+              or a particular role.
+            </p>
             <p className="data">
               Last updated: <time dateTime={SITE_LAST_UPDATED}>{SITE_LAST_UPDATED}</time>
             </p>
@@ -333,6 +356,8 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
+
+      <ContributorJourney id="careers-journey" showDisclosure />
 
       <section
         className="section border-t border-twilight/70 bg-deep/55"
@@ -482,7 +507,25 @@ export default function CareersPage() {
             </p>
             <p className="max-w-[60ch] text-[0.9375rem] leading-[1.7] text-dust">
               Every introduction is reviewed personally by our team — never discarded by an
-              automated filter.
+              automated filter. Applying does not automatically guarantee selection or a particular
+              role: the Core Team assigns suitable contributors according to project needs and
+              available capacity.
+            </p>
+            <p className="disclosure max-w-[60ch] text-[0.9375rem] leading-[1.7] text-starlight/85">
+              All roles are currently unpaid and voluntary. Eternal Labs does not offer a salary,
+              stipend or benefits at this stage. If a paid arrangement is ever introduced, it will
+              be agreed in writing before any work begins.
+            </p>
+            <p className="max-w-[60ch] text-[0.9375rem] leading-[1.7] text-dust">
+              Want to understand the process first?{" "}
+              <Link href="/#how-we-build" className="link">
+                Read how we build together
+              </Link>{" "}
+              and the{" "}
+              <Link href="/#open-source" className="link">
+                open-source commitment
+              </Link>
+              .
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link href="/contact" className="btn btn--primary">

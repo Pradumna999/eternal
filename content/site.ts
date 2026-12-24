@@ -70,8 +70,8 @@ export const site = {
       body: "We exist for young, innovative minds because they are the architects of tomorrow. School and college students work alongside experienced engineers and researchers, earning real authorship rather than watching from afar.",
     },
     {
-      title: "Independent & Open Inquiry",
-      body: "We foster serious, honest research across orbital mechanics, cosmic telescope data, quantum and materials science, and original AI/ML models. Science students are also supported in publishing findings and launching independent initiatives.",
+      title: "Open Inquiry within Shared Direction",
+      body: "We foster serious, honest research across orbital mechanics, cosmic telescope data, quantum and materials science, and original AI/ML models. Science students are supported in publishing findings and bringing new research questions to the Core Team for review.",
     },
     {
       title: "Full Attribution & Equal Opportunity",
@@ -84,8 +84,8 @@ export const site = {
       body: "Join an active initiative guided by our Core Team — across Astral, Chronos, cosmic archives, materials discovery, or AI model research — with clear expectations tied to your role.",
     },
     {
-      title: "Independent Science Initiatives",
-      body: "Science students and researchers can propose hypotheses, conduct guided or independent research, publish papers or technical notes, and launch original scientific projects.",
+      title: "Guided Research Tracks",
+      body: "Contributors can bring hypotheses and research questions to the Core Team. Approved ideas are shaped into scoped tasks inside a project, where contributors research, publish and co-author with visible credit.",
     },
     {
       title: "Cross-Disciplinary Circles",

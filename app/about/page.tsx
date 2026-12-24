@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OpenSourceSection } from "@/components/governance/open-source-section";
+import { OperatingModel } from "@/components/governance/operating-model";
 import { QuotesSection } from "@/components/home/quotes-section";
 import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
 import { site } from "@/content/site";
 import {
   breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  ETERNAL_GITHUB_REPO_URL,
+  FOUNDER_GITHUB_URL,
+  FOUNDER_LINKEDIN_URL,
   founderEntity,
   organizationEntity,
   SITE_LAST_UPDATED,
@@ -20,12 +26,14 @@ export const metadata: Metadata = {
   description:
     "Discover Eternal Labs, founded by independent researcher Pradumna Singh to build Space, Materials, and AI tech with young minds. Read our principles today.",
   keywords: [
+    ...BROAD_DISCOVERY_KEYWORDS,
     "About Eternal Labs",
     "Pradumna Singh founder",
     "Pradumna Singh independent researcher",
     "Astral satellite triage",
     "quantization and LoRA study",
     "next generation science collaboration",
+    "infinite universe vision",
   ],
   alternates: { canonical: "/about" },
   openGraph: {
@@ -49,7 +57,12 @@ const aboutFaqs: readonly FaqItem[] = [
   {
     question: "How does Eternal Labs structure its projects and credit?",
     answer:
-      "Core initiatives are defined and directed by the Core Team, and contributors step into dedicated roles matched to their titles. Every contributor — whether in Science, Engineering, Commerce, Arts, or Humanities — receives permanent, visible credit on public releases and papers.",
+      "Projects and research directions are decided by the Core Team. Contributors apply, are assessed against project needs and capacity, and receive an assigned project and role. Every contributor — whether in Science, Engineering, Commerce, Arts, or Humanities — receives visible credit on public releases and papers. All roles are currently unpaid and voluntary.",
+  },
+  {
+    question: "Is Eternal Labs open source?",
+    answer:
+      "Eternal Labs intends to release completed products and eligible research outputs as open-source resources. Today, the website source is public on GitHub under Apache-2.0. Astral, Chronos and the LoRA Repair study do not yet have public repositories, licences or releases.",
   },
 ];
 
@@ -146,6 +159,32 @@ export default function AboutPage() {
               . Eternal Labs extends that same build-first ethos into an open platform where young
               innovative minds can collaborate, publish, and deploy solutions together.
             </p>
+            <div className="flex flex-wrap gap-6 pt-1 text-[0.9375rem]">
+              <Link href="/team#pradumna" className="link">
+                Founder profile &rarr;
+              </Link>
+              <a
+                href={FOUNDER_GITHUB_URL}
+                className="link"
+                rel="me noopener noreferrer"
+              >
+                GitHub (@Pradumna999)
+              </a>
+              <a
+                href={FOUNDER_LINKEDIN_URL}
+                className="link"
+                rel="me noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={ETERNAL_GITHUB_REPO_URL}
+                className="link"
+                rel="noopener noreferrer"
+              >
+                Eternal Labs Repository
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -171,6 +210,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <OperatingModel id="operating-model" />
+      <OpenSourceSection id="about-open-source" />
 
       <section className="section container-page" aria-labelledby="principles">
         <div className="grid gap-10 lg:grid-cols-12">

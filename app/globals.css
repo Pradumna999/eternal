@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./cosmic.css";
+@import "./governance.css";
 
 /* ------------------------------------------------------------------ *
  * Design tokens. One place. Never hard-code a colour in a component.

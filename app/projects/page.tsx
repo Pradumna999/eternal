@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { domains, getDomainByKey } from "@/content/domains";
 import { projectsVisible } from "@/lib/content";
 import { statusLabels } from "@/lib/content/status";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
+import { breadcrumbJsonLd, BROAD_DISCOVERY_KEYWORDS, SITE_LAST_UPDATED } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   description:
     "Explore Eternal Labs projects built with founder Pradumna Singh: Astral orbital triage, LoRA quantization research, and Chronos satellite vision. Join today.",
   keywords: [
+    ...BROAD_DISCOVERY_KEYWORDS,
     "Eternal Labs projects",
     "Astral conjunction screening",
     "Chronos satellite change detection",

@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { StarField } from "@/components/sky/star-field";
 import { site } from "@/content/site";
+import { GLOBAL_SEO_KEYWORDS } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -50,23 +51,7 @@ export const metadata: Metadata = {
   creator: "Pradumna Singh",
   publisher: site.name,
   category: "Science & Technology",
-  keywords: [
-    "Eternal Labs",
-    "Pradumna Singh",
-    "Pradumna Singh Eternal Labs",
-    "space technology research lab",
-    "Astral satellite conjunction screening",
-    "LoRA quantization repair research",
-    "Kepler exoplanet discovery",
-    "Hubble Space Telescope data",
-    "Martian terrain analysis",
-    "Chronos Earth observation",
-    "computational materials discovery",
-    "scientific research tools",
-    "independent AI research lab",
-    "student research fellowship",
-    "young innovators space and AI",
-  ],
+  keywords: GLOBAL_SEO_KEYWORDS,
   alternates: { canonical: "/" },
   ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
   openGraph: {

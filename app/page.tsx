@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContributorJourney } from "@/components/governance/contributor-journey";
+import { OpenSourceSection } from "@/components/governance/open-source-section";
+import { OperatingModel } from "@/components/governance/operating-model";
 import { CommunitySection } from "@/components/home/community-section";
 import { DomainBands } from "@/components/home/domain-bands";
 import { Hero } from "@/components/home/hero";
@@ -15,7 +18,9 @@ import { FaqSection } from "@/components/seo/faq-section";
 import { Sky } from "@/components/sky/sky";
 import { site } from "@/content/site";
 import {
+  BROAD_DISCOVERY_KEYWORDS,
   founderEntity,
+  GLOBAL_SEO_KEYWORDS,
   organizationEntity,
   SITE_LAST_UPDATED,
   type FaqItem,
@@ -29,18 +34,7 @@ export const metadata: Metadata = {
   description:
     "Eternal Labs, founded by Pradumna Singh, advances Space, Materials Discovery, and AI with young innovators worldwide. Explore Astral or join our team today.",
   alternates: { canonical: "/" },
-  keywords: [
-    "Eternal Labs",
-    "Pradumna Singh",
-    "space technology research lab",
-    "Astral satellite conjunction screening",
-    "LoRA quantization repair",
-    "Kepler and Hubble astronomy",
-    "Martian terrain analysis",
-    "materials discovery research tools",
-    "independent AI research",
-    "student research collaboration",
-  ],
+  keywords: [...GLOBAL_SEO_KEYWORDS, "infinite cosmos research", "eternal future of humanity"],
 };
 
 const homeFaqs: readonly FaqItem[] = [
@@ -62,7 +56,12 @@ const homeFaqs: readonly FaqItem[] = [
   {
     question: "Who can join Eternal Labs and how are projects assigned?",
     answer:
-      "Everyone is welcome — including school students, fresher college students (across Science, Commerce, and Arts & Humanities), graduates, working professionals, and independent innovators. Core projects are directed by our Core Team, and contributors are assigned structured roles matched to their titles with full visible attribution.",
+      "Everyone is welcome — including school students, fresher college students (across Science, Commerce, and Arts & Humanities), graduates, working professionals, and independent innovators. Projects and research directions are decided by our Core Team. The Core Team reviews applications and assigns roles based on skills, interests, experience, learning goals and current project needs; applying does not guarantee selection or a particular role. All roles are currently unpaid and voluntary.",
+  },
+  {
+    question: "Is Eternal Labs open source?",
+    answer:
+      "Eternal Labs intends to release completed products, tools and eligible research outputs as open-source resources. Today, the website source is public on GitHub under the Apache License 2.0. Astral, Chronos and the LoRA Repair study do not yet have public repositories, licences or releases, and are not described as open source until they do.",
   },
 ];
 
@@ -75,8 +74,10 @@ const structuredData = {
       "@type": "WebSite",
       "@id": absoluteUrl("/#website"),
       name: site.name,
+      alternateName: ["Eternal", "Eternity Labs", "Eternal Space & AI"],
       url: absoluteUrl("/"),
       description: site.description,
+      keywords: BROAD_DISCOVERY_KEYWORDS.join(", "),
       publisher: { "@id": absoluteUrl("/#organization") },
       inLanguage: "en-GB",
     },
@@ -100,6 +101,9 @@ export default function HomePage() {
       <QuotesSection />
       <DomainBands />
       <ProjectsPreview />
+      <OperatingModel id="how-we-build" />
+      <ContributorJourney id="contributor-journey" />
+      <OpenSourceSection id="open-source" />
       <LogSection />
       <CommunitySection />
       <TeamSection />
@@ -123,8 +127,10 @@ export default function HomePage() {
               <Link href="/team#pradumna" className="link">
                 Pradumna Singh
               </Link>
-              , an independent builder, problem solver, and researcher dedicated to building
-              meaningful technology and giving young innovative minds a real platform to collaborate.
+              . Inspired by the infinite cosmos and humanity&apos;s enduring quest toward eternity
+              beyond a single world, Eternal Labs builds foundational technology in space
+              exploration, materials discovery, and artificial intelligence while giving young
+              innovative minds a real platform to collaborate.
             </p>
             <p className="max-w-[64ch] text-[0.9375rem] leading-[1.72] text-dust">
               Our existing work spans{" "}

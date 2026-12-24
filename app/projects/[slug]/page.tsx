@@ -17,7 +17,11 @@ import {
 import { isDraftVisible } from "@/lib/visibility";
 import { renderProjectBody } from "@/lib/content/mdx";
 import { sortByDateDesc } from "@/lib/format";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  SITE_LAST_UPDATED,
+} from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -42,8 +46,7 @@ export async function generateMetadata({
     description: project.summary,
     keywords: [
       project.title,
-      "Eternal Labs",
-      "Pradumna Singh",
+      ...BROAD_DISCOVERY_KEYWORDS,
       ...project.tags,
       ...(project.stack ?? []),
     ],

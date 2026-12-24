@@ -3,7 +3,16 @@ import Link from "next/link";
 import { PageHeader } from "@/components/site/page-header";
 import { JoinTile, LeadMember, MemberTile } from "@/components/team/team-blocks";
 import { leadTeam, teamGroups } from "@/lib/content";
-import { breadcrumbJsonLd, founderEntity, SITE_LAST_UPDATED } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  ETERNAL_GITHUB_REPO_URL,
+  FOUNDER_GITHUB_URL,
+  FOUNDER_LINKEDIN_URL,
+  founderEntity,
+  organizationEntity,
+  SITE_LAST_UPDATED,
+} from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,19 +20,24 @@ export const metadata: Metadata = {
     absolute: "Pradumna Singh & Eternal Labs Founding Team — Builders",
   },
   description:
-    "Meet founder Pradumna Singh and the team behind Eternal Labs — uniting young innovators, students, and researchers across Space, Science, and AI. Join today.",
+    "Meet founder Pradumna Singh (GitHub Pradumna999) and the Eternal Labs team — building Astral, LoRA quantization research, and Space, Science, and AI tools.",
   keywords: [
-    "Pradumna Singh",
+    ...BROAD_DISCOVERY_KEYWORDS,
     "Pradumna Singh Eternal Labs",
+    "Pradumna Singh GitHub",
+    "Pradumna Singh LinkedIn",
     "Eternal Labs team",
-    "Astral creator",
-    "LoRA quantization researcher",
-    "student and independent innovators",
+    "Astral satellite triage creator",
+    "LoRA quantization repair researcher",
+    "Chronos Earth observation",
+    "independent builder Space Science AI",
   ],
   alternates: { canonical: "/team" },
   openGraph: {
+    type: "profile",
     title: "Pradumna Singh & Eternal Labs Founding Team",
-    description: "Meet founder Pradumna Singh and the collaborators building Eternal Labs.",
+    description:
+      "Meet founder Pradumna Singh and the collaborators building Space, Science, and AI at Eternal Labs.",
     url: "/team",
   },
   twitter: {
@@ -39,12 +53,20 @@ export default function TeamPage() {
     (group) => group.key !== "founders" && group.members.length > 0,
   );
 
-  const profileJsonLd = {
+  const entityGraphJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    dateModified: SITE_LAST_UPDATED,
-    url: absoluteUrl("/team"),
-    mainEntity: founderEntity(false),
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": absoluteUrl("/team#profilepage"),
+        dateModified: SITE_LAST_UPDATED,
+        url: absoluteUrl("/team"),
+        mainEntity: { "@id": absoluteUrl("/team#pradumna") },
+        about: { "@id": absoluteUrl("/#organization") },
+      },
+      organizationEntity(false),
+      founderEntity(false),
+    ],
   };
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -55,7 +77,7 @@ export default function TeamPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(entityGraphJsonLd) }}
       />
       <script
         type="application/ld+json"
@@ -91,9 +113,9 @@ export default function TeamPage() {
             }
           >
             {leads.map((member) => (
-              <div key={member.slug} id={member.slug} className="scroll-mt-32">
+              <section key={member.slug} id={member.slug} className="scroll-mt-32">
                 <LeadMember member={member} />
-              </div>
+              </section>
             ))}
           </div>
         ) : (
@@ -103,7 +125,32 @@ export default function TeamPage() {
         )}
 
         <div className="mt-10 border-t border-twilight/60 pt-7">
-          <h3 className="h-sub text-starlight">Selected foundational work by Pradumna Singh</h3>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h3 className="h-sub text-starlight">Selected foundational work by Pradumna Singh</h3>
+            <div className="flex flex-wrap gap-5 text-[0.875rem]">
+              <a
+                href={FOUNDER_GITHUB_URL}
+                className="link"
+                rel="me noopener noreferrer"
+              >
+                GitHub (@Pradumna999)
+              </a>
+              <a
+                href={FOUNDER_LINKEDIN_URL}
+                className="link"
+                rel="me noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={ETERNAL_GITHUB_REPO_URL}
+                className="link"
+                rel="noopener noreferrer"
+              >
+                Eternal Labs Repository
+              </a>
+            </div>
+          </div>
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             <li className="border border-twilight/75 bg-deep/45 p-4">
               <p className="data text-foil/90">Space &amp; Neural Physics</p>

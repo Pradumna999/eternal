@@ -8,7 +8,12 @@ import { domains } from "@/content/domains";
 import { site } from "@/content/site";
 import { eventsUpcoming } from "@/lib/content";
 import { formatDateTime } from "@/lib/format";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  SITE_LAST_UPDATED,
+  type FaqItem,
+} from "@/lib/seo";
 import { communityUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,6 +23,7 @@ export const metadata: Metadata = {
   description:
     "Connect with young innovators, school and college students, and researchers across Space, Science, and AI in Eternal Labs' global collaborative community.",
   keywords: [
+    ...BROAD_DISCOVERY_KEYWORDS,
     "Eternal Labs community",
     "global student researchers",
     "open space and AI collaboration",
@@ -41,12 +47,12 @@ const communityFaqs: readonly FaqItem[] = [
   {
     question: "Is there any fee to join the Eternal Labs community?",
     answer:
-      "No. Collaboration at Eternal Labs is completely free and open across every time zone. Curiosity, integrity, and willingness to learn or contribute are the only entry requirements.",
+      "No. Collaboration at Eternal Labs is completely free and open across every time zone. All roles are currently unpaid and voluntary. Curiosity, integrity, and willingness to learn or contribute are the only entry requirements.",
   },
   {
     question: "How do I start collaborating today?",
     answer:
-      "Explore our active projects (Astral, Chronos, and LoRA quantization research), review open roles on the Careers page, and submit an introduction on our Contact page with your chosen domains and interests.",
+      "Explore our active projects (Astral, Chronos, and LoRA quantization research), review open roles on the Careers page, and submit an introduction on our Contact page with your chosen domains and interests. The Core Team reviews applications and assigns project roles according to needs and available capacity; applying does not guarantee selection or a particular role.",
   },
 ];
 
@@ -79,9 +85,20 @@ export default function CommunityPage() {
       />
 
       <section className="container-page py-[clamp(2.5rem,5vw,4rem)]" aria-labelledby="how">
-        <h2 id="how" className="h-section mb-8">
-          How collaboration works
-        </h2>
+        <div className="mb-8 grid gap-5 lg:grid-cols-12 lg:items-end">
+          <h2 id="how" className="h-section lg:col-span-5">
+            How collaboration works
+          </h2>
+          <p className="max-w-[54ch] text-[0.9375rem] leading-[1.7] text-dust lg:col-span-7">
+            Eternal Labs is a coordinated research and engineering ecosystem, not a discussion group
+            where everyone independently pursues unrelated ideas. The Core Team defines project
+            direction, contributors are assigned roles, and teams build together.{" "}
+            <Link href="/#how-we-build" className="link">
+              Read how we build together
+            </Link>
+            .
+          </p>
+        </div>
         <dl className="grid gap-x-12 gap-y-0 sm:grid-cols-2">
           {site.communityWays.map((way) => (
             <div key={way.title} className="border-t border-twilight/70 py-7">
@@ -102,24 +119,26 @@ export default function CommunityPage() {
             </h2>
             {communityUrl ? (
               <p className="mt-4 max-w-[50ch] text-[0.9375rem] leading-[1.7] text-dust">
-                Projects, questions and sessions live in the community space. It is where work in
-                progress gets discussed between calls.
+                Discord is the community space for announcements and collaboration. Projects,
+                questions and sessions are discussed there between calls. Project work itself
+                happens in assigned teams under Core Team coordination.
               </p>
             ) : (
               <p className="mt-4 max-w-[50ch] text-[0.9375rem] leading-[1.7] text-dust">
-                The community space is being set up. The link will be posted here when it exists,
-                and the newsletter is the other way to hear about it first.
+                Discord will be the community space for announcements and collaboration. The invite
+                link will be posted here when it exists, and the newsletter is the other way to hear
+                about it first. Project work happens in assigned teams under Core Team coordination.
               </p>
             )}
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             {communityUrl ? (
               <a href={communityUrl} className="btn btn--primary" rel="noreferrer noopener">
-                Open the community space
+                Join us on Discord
               </a>
             ) : (
-              <Link href="/contact" className="btn btn--primary">
-                Ask to be introduced
+              <Link href="/careers" className="btn btn--primary">
+                Apply Now
               </Link>
             )}
             <Link href="/contact" className="btn btn--quiet">

@@ -1,0 +1,452 @@
+/* ------------------------------------------------------------------ *
+ * Operating model, process diagram, contributor journey and releases.
+ * Same palette, restrained motion, editorial rules and figures.
+ * ------------------------------------------------------------------ */
+
+/* Bullet list used by the operating model --------------------------- */
+.bull-list li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--dust);
+}
+
+.bull-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.05rem;
+  width: 5px;
+  height: 5px;
+  background-color: var(--foil);
+}
+
+/* Process diagram --------------------------------------------------- */
+.process {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background:
+    radial-gradient(
+      70% 105% at 50% 0%,
+      color-mix(in oklab, var(--limb) 8%, transparent),
+      transparent 65%
+    ),
+    color-mix(in oklab, var(--deep) 55%, transparent);
+  overflow: hidden;
+}
+
+.process__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding: 0.85rem clamp(1rem, 2.4vw, 1.6rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.process__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 2.4vw, 1.6rem) clamp(1rem, 2vw, 1.5rem);
+}
+
+.process__track::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(1rem, 2.4vw, 1.6rem) + 5px);
+  right: calc(clamp(1rem, 2.4vw, 1.6rem) + 5px);
+  top: calc(clamp(1.25rem, 3vw, 2.25rem) + 5px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--limb) 58%, transparent) 0%,
+    color-mix(in oklab, var(--limb) 30%, transparent) 100%
+  );
+}
+
+.process__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0 0.85rem 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--dust);
+  cursor: pointer;
+}
+
+.process__mark {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.process__dot {
+  width: 11px;
+  height: 11px;
+  border: 1px solid color-mix(in oklab, var(--limb) 74%, transparent);
+  border-radius: 50%;
+  background-color: var(--deep);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.process__node:hover .process__dot {
+  border-color: var(--starlight);
+}
+
+.process__node[data-active="true"] .process__dot {
+  border-color: var(--foil);
+  background-color: var(--foil);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--foil) 18%, transparent);
+}
+
+.process__num {
+  font-size: 0.72rem;
+  color: var(--dust);
+  transition: color 0.18s ease;
+}
+
+.process__node[data-active="true"] .process__num {
+  color: var(--foil);
+}
+
+.process__node-title {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  transition: color 0.18s ease;
+}
+
+.process__node:hover .process__node-title,
+.process__node[data-active="true"] .process__node-title {
+  color: var(--starlight);
+}
+
+.process__panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 15rem);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding: clamp(1.35rem, 3vw, 2.35rem) clamp(1rem, 2.4vw, 1.6rem) clamp(1.5rem, 3.2vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+  animation: process-reveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.process__index {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: color-mix(in oklab, var(--foil) 82%, var(--starlight));
+}
+
+.process__owner {
+  display: inline-block;
+  margin-top: 0.65rem;
+  padding: 0.22rem 0.45rem;
+  border: 1px solid var(--rule);
+  font-family: var(--font-plex);
+  font-size: 0.65rem;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--dust);
+  white-space: nowrap;
+}
+
+.process__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--starlight);
+}
+
+.process__summary {
+  margin-top: 0.7rem;
+  max-width: 52ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: color-mix(in oklab, var(--starlight) 90%, transparent);
+}
+
+.process__detail {
+  margin-top: 0.75rem;
+  max-width: 58ch;
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: var(--dust);
+}
+
+.process__outputs-title {
+  font-family: var(--font-plex);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--starlight) 80%, transparent);
+}
+
+.process__outputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.process__outputs li {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--dust);
+}
+
+.process__outputs li::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 0.5rem;
+  background-color: var(--foil);
+}
+
+@keyframes process-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Journey ----------------------------------------------------------- */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+
+.journey__step {
+  position: relative;
+  padding: 1.4rem 1.35rem 1.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.journey__step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background-color: var(--foil);
+}
+
+.journey__num {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--foil);
+}
+
+.journey__title {
+  margin-top: 0.55rem;
+  color: var(--starlight);
+}
+
+.journey__body {
+  margin-top: 0.5rem;
+  max-width: 38ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--dust);
+}
+
+/* Open source ------------------------------------------------------- */
+.opensource-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.opensource-list li {
+  position: relative;
+  padding: 0.6rem 0 0.6rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--dust);
+}
+
+.opensource-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.1rem;
+  width: 5px;
+  height: 5px;
+  background-color: var(--limb);
+}
+
+.principles-list {
+  border-top: 1px solid var(--rule);
+}
+
+.principles-list li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--dust);
+}
+
+.principles-list li .data {
+  padding-top: 0.15rem;
+  color: var(--foil);
+}
+
+.release {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 1.5rem;
+}
+
+.release-row {
+  display: grid;
+  gap: 0.4rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.release-status {
+  font-family: var(--font-plex);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.release-status--public {
+  color: var(--limb-ink);
+}
+
+.release-status--pending {
+  color: var(--dust);
+}
+
+@media (min-width: 760px) {
+  .release-row {
+    grid-template-columns: minmax(11rem, 14rem) 9rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+/* Unpaid and voluntary disclosure ---------------------------------- */
+.disclosure {
+  border: 1px solid color-mix(in oklab, var(--foil) 36%, var(--rule));
+  background-color: color-mix(in oklab, var(--deep) 72%, transparent);
+  padding: 1.1rem 1.25rem;
+}
+
+/* Responsive -------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey__step:nth-child(odd) {
+    padding-right: 1.5rem;
+  }
+
+  .journey__step:nth-child(even) {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .journey__step:nth-child(even)::before {
+    left: 1.25rem;
+  }
+}
+
+@media (max-width: 759px) {
+  .process__track {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 1rem;
+  }
+
+  .process__track::before {
+    left: calc(clamp(1rem, 2.4vw, 1.6rem) + 5px);
+    right: auto;
+    top: 1.55rem;
+    bottom: 1.55rem;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--limb) 58%, transparent) 0%,
+      color-mix(in oklab, var(--limb) 22%, transparent) 100%
+    );
+  }
+
+  .process__node {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+  }
+
+  .process__mark {
+    flex: none;
+  }
+
+  .process__panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .process__index {
+    font-size: 2.1rem;
+  }
+
+  .process__owner {
+    margin-top: 0.4rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey__step,
+  .journey__step:nth-child(odd),
+  .journey__step:nth-child(even) {
+    padding: 1.25rem 0 1.4rem 1.1rem;
+    border-left: 0;
+  }
+
+  .journey__step::before,
+  .journey__step:nth-child(even)::before {
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process__panel {
+    animation: none;
+  }
+}

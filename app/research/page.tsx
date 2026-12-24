@@ -3,9 +3,15 @@ import Link from "next/link";
 import { FaqSection } from "@/components/seo/faq-section";
 import { PageHeader } from "@/components/site/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
+import { proposedInitiatives } from "@/content/governance";
 import { publicationsAll, teamAll } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED, type FaqItem } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  BROAD_DISCOVERY_KEYWORDS,
+  SITE_LAST_UPDATED,
+  type FaqItem,
+} from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,6 +21,7 @@ export const metadata: Metadata = {
   description:
     "Explore independent research by Pradumna Singh and Eternal Labs across AI quantization, LoRA repair, orbital triage, and materials science. Join today.",
   keywords: [
+    ...BROAD_DISCOVERY_KEYWORDS,
     "Eternal Labs research",
     "Pradumna Singh research",
     "independent AI research",
@@ -163,6 +170,41 @@ export default function ResearchPage() {
             or join us as a co-author to help bring them across the finish line.
           </EmptyState>
         )}
+      </section>
+
+      <section className="section border-t border-twilight/70 bg-deep/40" aria-labelledby="proposed">
+        <div className="container-page">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="data text-foil/95 uppercase">Proposed Initiative</p>
+              <h2 id="proposed" className="h-section mt-3 max-w-[16ch]">
+                On the table, not yet opened.
+              </h2>
+            </div>
+            <p className="max-w-[52ch] text-[0.9375rem] leading-[1.7] text-dust lg:col-span-6 lg:justify-self-end">
+              Ideas under consideration. A proposed initiative is not an active project and has no
+              team, data, code or results to report.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-8">
+            {proposedInitiatives.map((initiative) => (
+              <article key={initiative.slug} className="border-t border-twilight/70 pt-7">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                  <h3 className="h-sub text-starlight">{initiative.title}</h3>
+                  <p className="data text-dust">{initiative.status}</p>
+                </div>
+                <p className="mt-4 max-w-[64ch] text-[1.0625rem] leading-[1.72] text-starlight/85">
+                  {initiative.summary}
+                </p>
+                <ul className="bull-list mt-6 grid gap-x-10 lg:grid-cols-2">
+                  {initiative.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="section border-t border-twilight/70 bg-deep/55" aria-labelledby="kinds">

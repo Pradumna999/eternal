@@ -88,7 +88,7 @@ export const careers = [
       "B.Tech / B.Sc Honors",
     ],
     summary:
-      "Conduct original, independent machine learning research — inventing new model architectures, studying compression and reliability, and authoring open scientific papers.",
+      "Conduct original machine learning research within Core Team projects — designing model architectures, studying compression and reliability, and authoring open scientific papers.",
     responsibilities: [
       "Formulate original research hypotheses in deep learning, model calibration, quantization, or scientific ML.",
       "Design controlled experiments with rigorous baselines, ablations, and transparent failure reporting.",
@@ -491,11 +491,11 @@ export const careers = [
       "B.Tech Freshers",
     ],
     summary:
-      "Open to school and fresher college science students: conduct real research, publish your findings with visible authorship, and launch independent scientific projects with support.",
+      "Open to school and fresher college science students: conduct real research within Core Team projects, publish findings with visible authorship, and bring new scientific questions to the Core Team for review.",
     responsibilities: [
       "Join guided research work in astronomy, physics, mathematics, materials discovery, or scientific AI alongside mentors.",
       "Write up experiments, literature studies, and results toward open research notes and co-authored publications.",
-      "Propose and launch your own independent scientific project under Eternal Labs' open collaborative umbrella.",
+      "Bring research ideas to the Core Team; approved ideas are scoped into tasks inside an existing project with mentorship and review.",
     ],
     requirements: [
       "Currently in school (Science stream) or a fresher in B.Sc, B.Tech, or foundational science undergraduate programs.",

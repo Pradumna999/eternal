@@ -13,6 +13,10 @@ export const team = [
     kind: "founder",
     bio: "Founder of Eternal Labs. An independent builder, problem solver, and researcher working across Space Technology, Science, and Artificial Intelligence. He built Astral for neural-physics satellite close-approach triage, authored the per-fact study on whether LoRA repairs quantization damage, and leads Chronos — building platforms where the next generation of minds can collaborate on real breakthroughs.",
     domains: ["ai-ml", "space"],
+    links: {
+      github: "https://github.com/Pradumna999",
+      linkedin: "https://www.linkedin.com/in/pradumna-s-989177344/",
+    },
     visibility: "public",
   },
   {

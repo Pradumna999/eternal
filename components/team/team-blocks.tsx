@@ -47,7 +47,7 @@ function MemberMeta({ member }: { member: TeamMember }) {
     <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.8125rem] text-dust">
       {domains ? <span>{domains}</span> : null}
       {links.map((link) => (
-        <a key={link.label} href={link.href} className="link" rel="noreferrer noopener">
+        <a key={link.label} href={link.href} className="link" rel="me noopener noreferrer">
           {link.label}
         </a>
       ))}
@@ -64,7 +64,7 @@ export function LeadMember({ member }: { member: TeamMember }) {
           {member.name}
         </h3>
         <p className="meta mt-2 text-foil/90">{member.role}</p>
-        <p className="mt-4 max-w-[46ch] text-[0.9375rem] leading-relaxed text-dust">{member.bio}</p>
+        <p className="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-dust">{member.bio}</p>
         <MemberMeta member={member} />
       </div>
     </article>

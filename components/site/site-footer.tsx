@@ -11,6 +11,7 @@ const siteLinks = [
   { href: "/community", label: "Community" },
   { href: "/team", label: "Team" },
   { href: "/about", label: "About" },
+  { href: "/about#operating-model", label: "How we operate" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Use" },
@@ -59,12 +60,39 @@ export function SiteFooter() {
             <h2 className="meta text-starlight/80">Elsewhere</h2>
             <ul className="mt-4 flex flex-col gap-2.5 text-[0.9375rem]">
               <li>
+                <a
+                  href="https://github.com/Pradumna999/eternal"
+                  className="link"
+                  rel="noreferrer noopener"
+                >
+                  GitHub Repository
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Pradumna999"
+                  className="link"
+                  rel="me noreferrer noopener"
+                >
+                  Founder GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/pradumna-s-989177344/"
+                  className="link"
+                  rel="me noreferrer noopener"
+                >
+                  Founder LinkedIn
+                </a>
+              </li>
+              <li>
                 {communityUrl ? (
                   <a href={communityUrl} className="link" rel="noreferrer noopener">
-                    Community space
+                    Join us on Discord
                   </a>
                 ) : (
-                  <span className="text-dust">Community link soon</span>
+                  <span className="text-dust">Discord invite soon</span>
                 )}
               </li>
               <li>

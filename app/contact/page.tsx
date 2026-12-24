@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageHeader } from "@/components/site/page-header";
-import { breadcrumbJsonLd, SITE_LAST_UPDATED } from "@/lib/seo";
+import { breadcrumbJsonLd, BROAD_DISCOVERY_KEYWORDS, SITE_LAST_UPDATED } from "@/lib/seo";
 import { absoluteUrl, communityUrl, contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Apply to Eternal Labs or introduce yourself to founder Pradumna Singh. Choose your Space, Science, or AI role and upload an optional resume in one click.",
   keywords: [
+    ...BROAD_DISCOVERY_KEYWORDS,
     "Apply to Eternal Labs",
     "Contact Eternal Labs",
     "Pradumna Singh contact",

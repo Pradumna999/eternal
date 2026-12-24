@@ -5,6 +5,10 @@
 ## Founder & Identity
 - **Founder:** Pradumna Singh (Independent Builder, Problem Solver, and Researcher)
 - **Organization:** Eternal Labs (Parent organization and collaborative platform)
+- **Founder Profile:** https://ai.eternal-labs.workers.dev/team#pradumna
+- **GitHub:** https://github.com/Pradumna999
+- **Eternal Labs Repository:** https://github.com/Pradumna999/eternal
+- **LinkedIn:** https://www.linkedin.com/in/pradumna-s-989177344/
 - **Mission:** Build transformative technology in Space, Science, and AI while providing structured platforms where young innovative minds — from high school and college freshers to seasoned specialists — collaborate on Core Team projects, publish research, and deploy products with full attribution.
 - **Contact:** eternal.labs.official@gmail.com
 - **Primary URL:** https://ai.eternal-labs.workers.dev
@@ -39,3 +43,6 @@ Core projects are directed by the Core Team and contributors are assigned clear 
 - Contact & Application: /contact
 - Privacy Policy: /privacy
 - Terms of Use: /terms
+
+## Core Concepts, Domains & Discovery Topics
+eternal, eternity, eternal labs, eternal ai, eternal space, infinite, infinity, infinite universe, space, cosmos, universe, stars, beyond earth, space exploration, space technology, astronomy, astrophysics, Kepler, Hubble Space Telescope, exoplanet discovery, Martian terrain analysis, orbital mechanics, conjunction screening, satellite tracking, Earth observation, science, scientific discovery, open science, materials discovery, crystal structure prediction, interatomic potentials, physics, mathematics, quantum physics, research tools, AI, artificial intelligence, machine learning, quantization, LoRA repair, independent research, young innovators, student innovation, next generation scientists, future of humanity, Pradumna Singh, Pradumna Singh Sachan, Pradumna999, Astral, Chronos.
