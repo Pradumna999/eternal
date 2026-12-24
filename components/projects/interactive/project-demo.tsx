@@ -1,23 +1,80 @@
 "use client";
 
-import { useEffect, useState, type ComponentType } from "react";
+import dynamic from "next/dynamic";
+import { Component, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { ProjectVisual } from "@/components/projects/project-visual";
 import type { ProjectVisualKind } from "@/lib/content/schema";
 
 type ViewProps = { onError: () => void };
 type ViewComponent = ComponentType<ViewProps>;
 
-const loaders: Record<ProjectVisualKind, () => Promise<ViewComponent>> = {
-  conjunction: () =>
-    import("@/components/projects/interactive/astral-view").then((module) => module.AstralView),
-  quantization: () =>
-    import("@/components/projects/interactive/lora-flow").then((module) => module.LoraFlow),
-  change: () =>
-    import("@/components/projects/interactive/chronos-compare").then(
-      (module) => module.ChronosCompare,
-    ),
-  amorphous: () =>
-    import("@/components/projects/interactive/mlip-view").then((module) => module.MlipView),
+function LoadingFigure({ kind }: { kind: ProjectVisualKind }) {
+  return (
+    <>
+      <ProjectVisual kind={kind} />
+      <p className="demo-shell__status" role="status">
+        Loading interactive view…
+      </p>
+    </>
+  );
+}
+
+function FailedFigure({ kind }: { kind: ProjectVisualKind }) {
+  return (
+    <>
+      <ProjectVisual kind={kind} />
+      <p className="demo-shell__status">
+        The interactive view is not available on this device. The static figure above still
+        explains the method.
+      </p>
+    </>
+  );
+}
+
+class ViewErrorBoundary extends Component<
+  { kind: ProjectVisualKind; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (this.state.failed) return <FailedFigure kind={this.props.kind} />;
+    return this.props.children;
+  }
+}
+
+/**
+ * `next/dynamic` with `ssr: false` keeps Three.js and the browser-only views
+ * out of the server bundle. The server renders the static drawn figure only.
+ */
+const views: Record<ProjectVisualKind, ViewComponent> = {
+  conjunction: dynamic(
+    () =>
+      import("@/components/projects/interactive/astral-view").then(
+        (module) => module.AstralView,
+      ),
+    { ssr: false, loading: () => <LoadingFigure kind="conjunction" /> },
+  ),
+  quantization: dynamic(
+    () =>
+      import("@/components/projects/interactive/lora-flow").then((module) => module.LoraFlow),
+    { ssr: false, loading: () => <LoadingFigure kind="quantization" /> },
+  ),
+  change: dynamic(
+    () =>
+      import("@/components/projects/interactive/chronos-compare").then(
+        (module) => module.ChronosCompare,
+      ),
+    { ssr: false, loading: () => <LoadingFigure kind="change" /> },
+  ),
+  amorphous: dynamic(
+    () => import("@/components/projects/interactive/mlip-view").then((module) => module.MlipView),
+    { ssr: false, loading: () => <LoadingFigure kind="amorphous" /> },
+  ),
 };
 
 /**
@@ -32,37 +89,16 @@ export function ProjectDemo({
   kind: ProjectVisualKind;
   autoLoad?: boolean;
 }) {
-  const [View, setView] = useState<ViewComponent | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
   const [requested, setRequested] = useState(false);
-
-  function begin() {
-    if (requested || loading || View) return;
-    setRequested(true);
-    setLoading(true);
-    loaders[kind]()
-      .then((component) => {
-        if (typeof component !== "function") {
-          setFailed(true);
-          return;
-        }
-        setView(() => component);
-      })
-      .catch(() => {
-        setFailed(true);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }
+  const [failed, setFailed] = useState(false);
+  const View = views[kind];
 
   useEffect(() => {
     if (!autoLoad) return;
     let cancelled = false;
 
     const start = () => {
-      if (!cancelled) begin();
+      if (!cancelled) setRequested(true);
     };
     if (typeof queueMicrotask === "function") queueMicrotask(start);
     else void Promise.resolve().then(start);
@@ -70,35 +106,25 @@ export function ProjectDemo({
     return () => {
       cancelled = true;
     };
-    // Mount-only: the interactive chunk is loaded once per figure instance.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoLoad, kind]);
 
   return (
     <div className="demo-shell">
-      {View ? (
-        <View
-          onError={() => {
-            setFailed(true);
-            setView(null);
-          }}
-        />
+      {failed ? (
+        <FailedFigure kind={kind} />
+      ) : requested ? (
+        <ViewErrorBoundary key={kind} kind={kind}>
+          <View onError={() => setFailed(true)} />
+        </ViewErrorBoundary>
       ) : (
         <>
           <ProjectVisual kind={kind} />
-          {loading ? (
-            <p className="demo-shell__status" role="status">
-              Loading interactive view…
-            </p>
-          ) : null}
-          {failed ? (
-            <p className="demo-shell__status">
-              The interactive view is not available on this device. The static figure above still
-              explains the method.
-            </p>
-          ) : null}
-          {!autoLoad && !requested ? (
-            <button type="button" className="btn btn--quiet demo-shell__open" onClick={begin}>
+          {!autoLoad ? (
+            <button
+              type="button"
+              className="btn btn--quiet demo-shell__open"
+              onClick={() => setRequested(true)}
+            >
               Open interactive view
             </button>
           ) : null}

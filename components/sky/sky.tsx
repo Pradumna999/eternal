@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { StarField } from "@/components/sky/star-field";
-import { prefersReducedMotion, subscribeAscent } from "@/lib/ascent";
 
 type Mode = "pending" | "webgl" | "fallback";
+
+const SkyWebGL = dynamic(
+  () => import("@/components/sky/sky-webgl").then((module) => module.SkyWebGL),
+  { ssr: false },
+);
 
 function hasWebGL(): boolean {
   try {
@@ -27,42 +32,19 @@ function isConstrainedDevice(): boolean {
 }
 
 export function Sky() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [mode, setMode] = useState<Mode>("pending");
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
     let disposed = false;
-    let destroy: (() => void) | undefined;
-    let unsubscribed: (() => void) | undefined;
 
-    // Decide and load after first paint; the headline is the LCP element.
+    // Decide and mount after first paint; the headline is the LCP element.
     const start = () => {
       if (disposed) return;
-      const reduced = prefersReducedMotion();
-
       if (isConstrainedDevice() || !hasWebGL()) {
         setMode("fallback");
         return;
       }
-
-      void import("@/components/sky/hero-scene")
-        .then(({ createSkyScene }) => {
-          if (disposed) return;
-          try {
-            const scene = createSkyScene(canvas, { reducedMotion: reduced });
-            destroy = scene.destroy;
-            unsubscribed = subscribeAscent((value) => scene.setAscent(value));
-            setMode("webgl");
-          } catch {
-            setMode("fallback");
-          }
-        })
-        .catch(() => {
-          if (!disposed) setMode("fallback");
-        });
+      setMode("webgl");
     };
 
     let cancel = () => {};
@@ -77,8 +59,6 @@ export function Sky() {
     return () => {
       disposed = true;
       cancel();
-      unsubscribed?.();
-      destroy?.();
     };
   }, []);
 
@@ -90,11 +70,7 @@ export function Sky() {
           <div className="sky__glow" />
         </>
       ) : null}
-      <canvas
-        ref={canvasRef}
-        className="sky__canvas"
-        style={{ opacity: mode === "webgl" ? 1 : 0 }}
-      />
+      {mode === "webgl" ? <SkyWebGL onFail={() => setMode("fallback")} /> : null}
     </div>
   );
 }
